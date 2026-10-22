@@ -9,6 +9,8 @@ for (const path of [
   "20261022175243_initial_membership.sql",
   "20261022181218_practice_and_settings.sql",
   "20261022181757_capacity_controls.sql",
+  "20261022182711_private_admin_allowlist.sql",
+  "20261022183816_review_integrity.sql",
 ])
   await db.exec(await readFile(`supabase/migrations/${path}`, "utf8"));
 await db.exec(`insert into auth.users select ('00000000-0000-4000-8000-'||lpad(i::text,12,'0'))::uuid,'synthetic'||i||'@miet.ac.in' from generate_series(1,5000)i;
@@ -34,17 +36,20 @@ if (payload >= 30000) throw new Error("Public payload budget exceeded");
 const times: number[] = [];
 let errors = 0;
 const start = performance.now();
+const end = start + 60_000;
 // One embedded PostgreSQL connection queues these requests. This is a local query benchmark, not a hosted load claim.
 await Promise.all(
   Array.from({ length: 100 }, async () => {
-    const t = performance.now();
-    try {
-      const result = await db.query(sql);
-      if (result.rows.length !== 50) errors++;
-    } catch {
-      errors++;
+    while (performance.now() < end) {
+      const t = performance.now();
+      try {
+        const result = await db.query(sql);
+        if (result.rows.length !== 50) errors++;
+      } catch {
+        errors++;
+      }
+      times.push(performance.now() - t);
     }
-    times.push(performance.now() - t);
   }),
 );
 times.sort((a, b) => a - b);
@@ -52,7 +57,7 @@ const p95 = times[Math.floor(times.length * 0.95)];
 if (errors || p95 >= 1000)
   throw new Error(`Reader target failed: ${errors} errors, p95 ${p95}`);
 await mkdir("docs/verification", { recursive: true });
-const report = `# Local free-tier capacity experiment\n\n5,000 synthetic registered members; 20,000 shared problem definitions; 1,000 current solved IDs per member. No synthetic users were created in hosted Supabase.\n\n- Local PostgreSQL engine: PGlite 0.5.11 (single embedded WASM connection).\n- Measured database footprint: ${bytes.toLocaleString()} bytes (${(bytes / 1024 / 1024).toFixed(2)} MiB), including the local fixture auth table; hosted Supabase has additional auth/system overhead.\n- Ranked members: 5,000, verified without a 1,000-row API default.\n- First 50-row public payload: ${payload} bytes before compression.\n- 100 simultaneous local queued SQL readers: ${errors} errors, p50 ${times[50].toFixed(1)} ms, p95 ${p95.toFixed(1)} ms, total ${(performance.now() - start).toFixed(1)} ms.\n\nThese results verify this dataset and local SQL model. They do not establish hosted Supabase shared-CPU performance, 60-second sustained load, 3,000 concurrent sign-ins, a complete hosted Auth schema size or a service-level guarantee. Hosted smoke checks are recorded separately. The registration target is 3,000+, subject to measured storage and usage budgets.\n`;
+const report = `# Local free-tier capacity experiment\n\n5,000 synthetic registered members; 20,000 shared problem definitions; 1,000 current solved IDs per member. No synthetic users were created in hosted Supabase.\n\n- Local PostgreSQL engine: PGlite 0.5.11 (single embedded WASM connection).\n- Measured database footprint: ${bytes.toLocaleString()} bytes (${(bytes / 1024 / 1024).toFixed(2)} MiB), including the local fixture auth table; hosted Supabase has additional auth/system overhead.\n- Ranked members: 5,000, verified without a 1,000-row API default.\n- First 50-row public payload: ${payload} bytes before compression.\n- 100 simultaneous local queued SQL readers over 60 seconds (${times.length} completed queries): ${errors} errors, p50 ${times[Math.floor(times.length * 0.5)].toFixed(1)} ms, p95 ${p95.toFixed(1)} ms, total ${(performance.now() - start).toFixed(1)} ms.\n\nThese results verify this dataset and local SQL model. They do not establish hosted Supabase shared-CPU performance, sustained HTTP traffic, 3,000 concurrent sign-ins, a complete hosted Auth schema size or a service-level guarantee. Hosted smoke checks are recorded separately. The registration target is 3,000+, subject to measured storage and usage budgets.\n`;
 await writeFile("docs/verification/capacity.md", report);
 console.log(report);
 await db.close();

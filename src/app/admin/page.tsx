@@ -60,6 +60,8 @@ export default async function Page({
             </a>
             <form action="/api/admin/verification" method="post">
               <input type="hidden" name="memberId" value={l.member_id} />
+              <input type="hidden" name="username" value={l.username} />
+              <input type="hidden" name="requestedAt" value={l.requested_at} />
               <p>
                 <label className="checkbox-label">
                   <input name="control" type="checkbox" /> I verified that the

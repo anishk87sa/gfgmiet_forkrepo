@@ -6,9 +6,10 @@ type Identity = {
   identities?: { provider?: string }[];
 };
 export function admittedIdentity(user: Identity, adminEmail?: string): boolean {
-  const email=(user.email||'').trim().toLowerCase();
+  const email = (user.email || "").trim().toLowerCase();
   return (
-    (isMietEmail(email) || (!!adminEmail && email===adminEmail.trim().toLowerCase())) &&
+    (isMietEmail(email) ||
+      (!!adminEmail && email === adminEmail.trim().toLowerCase())) &&
     !!user.email_confirmed_at &&
     user.app_metadata?.provider === "google" &&
     !!user.identities?.some((i) => i.provider === "google")

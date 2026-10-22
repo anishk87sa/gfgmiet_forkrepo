@@ -32,10 +32,20 @@ test("origin validation rejects cross-site and malformed mutations", () => {
   ).toBe(false);
   expect(validMutationOrigin(null, "https://gfgmiet.vercel.app")).toBe(false);
 });
-test('private admin allowlist is the only non-MIET admission exception',()=>{
-  const admin={...user,email:'private-admin@example.com'};
-  expect(admittedIdentity(admin,'private-admin@example.com')).toBe(true);
+test("private admin allowlist is the only non-MIET admission exception", () => {
+  const admin = { ...user, email: "private-admin@example.com" };
+  expect(admittedIdentity(admin, "private-admin@example.com")).toBe(true);
   expect(admittedIdentity(admin)).toBe(false);
-  expect(admittedIdentity({...admin,email:'attacker@example.com'},'private-admin@example.com')).toBe(false);
-  expect(admittedIdentity({...admin,email_confirmed_at:undefined},'private-admin@example.com')).toBe(false);
+  expect(
+    admittedIdentity(
+      { ...admin, email: "attacker@example.com" },
+      "private-admin@example.com",
+    ),
+  ).toBe(false);
+  expect(
+    admittedIdentity(
+      { ...admin, email_confirmed_at: undefined },
+      "private-admin@example.com",
+    ),
+  ).toBe(false);
 });

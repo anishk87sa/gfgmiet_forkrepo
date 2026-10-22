@@ -18,14 +18,43 @@ beforeAll(async () => {
       "utf8",
     ),
   );
-  await db.exec(await readFile('supabase/migrations/20261022182711_private_admin_allowlist.sql','utf8'));
+  await db.exec(
+    await readFile(
+      "supabase/migrations/20261022182711_private_admin_allowlist.sql",
+      "utf8",
+    ),
+  );
 }, 30000);
+beforeAll(async () => {
+  await db.exec(
+    await readFile(
+      "supabase/migrations/20261022183816_review_integrity.sql",
+      "utf8",
+    ),
+  );
+});
 afterAll(() => db.close());
-test('private admin admission is configured without exposing the allowlist',async()=>{
-  const exists=await db.query<{ok:boolean}>("select to_regclass('private.admin_allowlist') is not null as ok");expect(exists.rows[0].ok).toBe(true);
-  await db.exec("insert into private.admin_allowlist values ('private-admin@example.com')");
-  const allowed=await db.query<{result:object}>('select private.before_user_created($1::jsonb) result',[JSON.stringify({user:{email:'private-admin@example.com'}})]);expect(allowed.rows[0].result).toEqual({});
-  await db.exec('set role anon');try{await expect(db.query('select * from private.admin_allowlist')).rejects.toThrow();}finally{await db.exec('reset role');}
+test("private admin admission is configured without exposing the allowlist", async () => {
+  const exists = await db.query<{ ok: boolean }>(
+    "select to_regclass('private.admin_allowlist') is not null as ok",
+  );
+  expect(exists.rows[0].ok).toBe(true);
+  await db.exec(
+    "insert into private.admin_allowlist values ('private-admin@example.com')",
+  );
+  const allowed = await db.query<{ result: object }>(
+    "select private.before_user_created($1::jsonb) result",
+    [JSON.stringify({ user: { email: "private-admin@example.com" } })],
+  );
+  expect(allowed.rows[0].result).toEqual({});
+  await db.exec("set role anon");
+  try {
+    await expect(
+      db.query("select * from private.admin_allowlist"),
+    ).rejects.toThrow();
+  } finally {
+    await db.exec("reset role");
+  }
 });
 test("database admission hook is installed and rejects non-MIET signups", async () => {
   const check = await db.query<{ exists: boolean }>(
@@ -156,4 +185,62 @@ test("compact snapshot saves exact solved sets beyond 1000 and refresh lease is 
     ["00000000-0000-4000-8000-000000000004"],
   );
   expect(second.rows[0].claimed).toBe(false);
+});
+test("stale review requests cannot approve a different profile link", async () => {
+  const id = "00000000-0000-4000-8000-000000000006",
+    admin = "00000000-0000-4000-8000-000000000001";
+  await db.query("update public.members set is_admin=true where id=$1", [
+    admin,
+  ]);
+  await db.query(
+    "update public.gfg_links set username='changed_6',status='pending',control_verified=false,email_verified=false where member_id=$1",
+    [id],
+  );
+  await expect(
+    db.query("select public.review_link($1,$2,$3,$4,$5,$6,$7,$8)", [
+      admin,
+      id,
+      "approved",
+      true,
+      true,
+      "Reviewed account settings",
+      "test_6",
+      new Date().toISOString(),
+    ]),
+  ).rejects.toThrow(/changed|current|stale/i);
+});
+test("lower totals preserve last-good history and unapproved relinks reject snapshots", async () => {
+  const id = "00000000-0000-4000-8000-000000000004";
+  await expect(
+    db.query("select public.store_snapshot($1,$2,$3,$4,$5,$6)", [
+      id,
+      "test_4",
+      0,
+      0,
+      "{}",
+      "[]",
+    ]),
+  ).rejects.toThrow(/decreased/i);
+  expect(
+    (
+      await db.query<{ solved: number }>(
+        "select solved from public.gfg_stats where member_id=$1",
+        [id],
+      )
+    ).rows[0].solved,
+  ).toBe(1201);
+  await db.query(
+    "update public.gfg_links set status='pending' where member_id=$1",
+    [id],
+  );
+  await expect(
+    db.query("select public.store_snapshot($1,$2,$3,$4,$5,$6)", [
+      id,
+      "test_4",
+      1300,
+      0,
+      "{}",
+      "[]",
+    ]),
+  ).rejects.toThrow(/current|verified|approved/i);
 });

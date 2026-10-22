@@ -21,3 +21,17 @@ test("cancelled OAuth gives a local retry path", async ({ page }) => {
     page.getByRole("heading", { name: "Welcome back, builder." }),
   ).toBeVisible();
 });
+test("membership deletion outcomes remain visible after redirect", async ({
+  page,
+}) => {
+  await page.goto(
+    "/join?error=Profile%20data%20removed%2C%20but%20account%20removal%20needs%20an%20organizer.",
+  );
+  await expect(page.getByRole("alert")).toContainText(
+    "account removal needs an organizer",
+  );
+  await page.goto("/join?saved=1");
+  await expect(page.getByRole("status").first()).toContainText(
+    "membership has been removed",
+  );
+});

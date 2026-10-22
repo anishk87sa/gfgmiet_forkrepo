@@ -14,7 +14,12 @@ export async function saveGfgSnapshot(memberId: string, snapshot: GfgSnapshot) {
     p_difficulty: snapshot.difficulty,
     p_problems: snapshot.problems,
   });
-  if (error) throw new Error("Could not save the updated GFG snapshot.");
+  if (error)
+    throw new Error(
+      error.message.includes("decreased")
+        ? "GFG totals decreased. Saved progress was retained; organizer review is required."
+        : "Could not save the updated GFG snapshot.",
+    );
 }
 export async function refreshMember(
   member: Member,

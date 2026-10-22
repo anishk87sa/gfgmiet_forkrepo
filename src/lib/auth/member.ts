@@ -10,7 +10,8 @@ export async function getMember(): Promise<Member | null> {
     data: { user },
     error,
   } = await client.auth.getUser();
-  if (error || !user || !admittedIdentity(user, process.env.ADMIN_EMAIL)) return null;
+  if (error || !user || !admittedIdentity(user, process.env.ADMIN_EMAIL))
+    return null;
   const { data: member, error: readError } = await client
     .from("members")
     .select("id,display_name,is_admin,public_visible,active")
@@ -46,7 +47,13 @@ export async function admitMember() {
     ).slice(0, 80);
     const { error: insertError } = await admin
       .from("members")
-      .insert({ id: user.id, display_name: label, is_admin: !!process.env.ADMIN_EMAIL && user.email?.toLowerCase() === process.env.ADMIN_EMAIL.toLowerCase() });
+      .insert({
+        id: user.id,
+        display_name: label,
+        is_admin:
+          !!process.env.ADMIN_EMAIL &&
+          user.email?.toLowerCase() === process.env.ADMIN_EMAIL.toLowerCase(),
+      });
     if (insertError && insertError.code !== "23505")
       throw new Error("Could not create your membership.");
   }

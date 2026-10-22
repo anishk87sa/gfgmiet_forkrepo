@@ -3,11 +3,27 @@ import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { authReady } from "@/lib/config";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Join the community" };
-export default function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ saved?: string; error?: string }>;
+}) {
+  const params = await searchParams;
   const ready = authReady();
   return (
     <main id="main" className="container page-main">
       <div className="auth-card">
+        {params.saved && (
+          <div className="notice" role="status">
+            Your website membership has been removed.
+          </div>
+        )}
+        {params.error && (
+          <div className="notice" role="alert">
+            {params.error.slice(0, 180)} Contact gfg@miet.ac.in if account
+            cleanup needs help.
+          </div>
+        )}
         <ShieldCheck size={30} color="var(--green)" />
         <span className="eyebrow" style={{ marginTop: 25 }}>
           THE NEXT CHAPTER STARTS HERE

@@ -18,12 +18,16 @@ export async function POST(request: Request) {
       p_control: data.get("control") === "on",
       p_email: data.get("email") === "on",
       p_method: method,
+      p_username: data.get("username"),
+      p_requested_at: data.get("requestedAt"),
     });
     if (error)
       throw new Error(
         error.code === "23505"
           ? "This GFG account is already verified for another member."
-          : "Both profile control and matching college email must be verified before approval.",
+          : error.message.includes("changed")
+            ? "Profile review changed. Reload the queue and verify the current request."
+            : "Both profile control and matching college email must be verified before approval.",
       );
   });
 }

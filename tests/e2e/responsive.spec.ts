@@ -99,3 +99,22 @@ test("homepage loads without console errors or failed local assets", async ({
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(errors).toEqual([]);
 });
+test("mobile practice illustration does not obscure the heading", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const overlaps = await page.locator(".practice-main").evaluate((el) => {
+    const a = el.querySelector("h3")!.getBoundingClientRect(),
+      art = el.querySelector(".podium-art")!,
+      b = art.getBoundingClientRect();
+    return (
+      getComputedStyle(art).display !== "none" &&
+      a.left < b.right &&
+      a.right > b.left &&
+      a.top < b.bottom &&
+      a.bottom > b.top
+    );
+  });
+  expect(overlaps).toBe(false);
+});
