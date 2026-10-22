@@ -2,7 +2,36 @@
 
 Checked: 22 October 2026. This file distinguishes confirmed provider documentation from proposed architecture and unproven dependencies.
 
-## Firebase recommendation
+## Updated decision after the free-only requirement
+
+The user approved the visual/product direction, required all services to be free for 2,000–3,000+ registered students, and delegated Firebase versus Supabase selection. Select Supabase Free with college Google OAuth. The following initial Firebase assessment is retained as comparison research, not the selected implementation.
+
+Supabase Free includes 50,000 monthly active users, 500 MB database storage, 5 GB egress and 1 GB object storage. Shared compute, traffic and dataset size remain limits. Free projects may pause after a week of inactivity. The Before User Created PostgreSQL hook is available on Free, permitting exact-domain rejection before account creation.
+
+- [Supabase pricing](https://supabase.com/pricing)
+- [Free authentication hooks](https://supabase.com/docs/guides/auth/auth-hooks)
+- [Before User Created hook](https://supabase.com/docs/guides/auth/auth-hooks/before-user-created-hook)
+
+The built-in SMTP service is intended for testing, sends only to preauthorized organization team addresses, and currently permits 2 messages/hour. Therefore email/password verification is not the selected campus registration path. College Google OAuth avoids application verification emails; request only basic identity scopes. Use an external production audience, not an OAuth testing audience limited to manually added test users. Verify actual access with MIET accounts and college policy before claiming it works.
+
+- [Supabase SMTP limits](https://supabase.com/docs/guides/auth/auth-smtp)
+- [Supabase Google OAuth setup](https://supabase.com/docs/guides/auth/social-login/auth-google)
+- [Google OIDC verification](https://developers.google.com/identity/openid-connect/openid-connect)
+
+Live DNS lookup on 22 October 2026 returned Google MX hosts for `miet.ac.in`. This is evidence of mail routing, not proof of campus OAuth policy or every student's account availability.
+
+The connected Supabase organization is Free and initially had StarAct and miet-love-point active. The user explicitly chose **Pause StarAct and use its free slot**. The pause returned success and a subsequent project read reported StarAct `INACTIVE`; miet-love-point was left running. Supabase's two-free-project limit applies across eligible organizations; creating a second organization is not a workaround. Paused projects do not count against that limit.
+
+- [Free project allowance](https://supabase.com/docs/guides/platform/billing-on-supabase)
+
+The current changelog was reviewed. The relevant announced transport change removes outdated CBC TLS 1.2 suites from project HTTP APIs starting no earlier than 10 November 2026; use supported modern desktop/Android browsers and current runtimes. No affected legacy client is a project requirement.
+
+- [Supabase changelog](https://supabase.com/changelog)
+- [TLS cipher deprecation](https://supabase.com/changelog/cbc-tls-ciphers-deprecated)
+
+No gfgmiet project has been created yet. The implementation must require a $0 project quote in the existing Free organization, prohibit paid add-ons, and test measured capacity with isolated synthetic data. See `docs/architecture/2026-10-22-free-tier-capacity.md`.
+
+## Initial Firebase assessment
 
 Firebase Spark can support a modest campus membership database when read volume is bounded and public data is cached. Firestore Standard currently includes 1 GiB storage, 50,000 reads/day, 20,000 writes/day and 20,000 deletes/day. This is a quota, not a guarantee of zero-cost operation at arbitrary scale. Use Vercel for application server routes and keep site images as repository assets.
 
@@ -51,6 +80,8 @@ The requested production hostname is `gfgmiet.vercel.app`; availability has not 
 [21st.dev](https://21st.dev/) was reviewed as an inspiration source for hero composition, cards, navigation and motion. Select and inspect specific source components only after the design is accepted. Check their individual license, keyboard/touch behavior, reduced-motion support and dependency cost before reuse. The supplied private references stay local.
 
 ## Access and manual dependencies
+
+Supabase connector access is now verified, including organization plan and project status. It is the selected backend; the Firebase access note below records the initial comparison only.
 
 The Firebase plugin is installed and enabled, with CLI-oriented skills available. No Firebase MCP execution tools were exposed in the current tool inventory; CLI is the available fallback. Authentication/project access still needs live verification. Browser Google sign-in and any billing activation cannot truthfully be completed on the user's behalf without the required account interaction.
 
