@@ -92,7 +92,7 @@ test("homepage loads without console errors or failed local assets", async ({
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("response", (r) => {
-    if (r.url().startsWith("http://localhost:3100") && r.status() >= 400)
+    if (r.url().startsWith(process.env.BASE_URL || "http://localhost:3100") && r.status() >= 400)
       errors.push(`${r.status()} ${r.url()}`);
   });
   await page.goto("/");
