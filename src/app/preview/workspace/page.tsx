@@ -1,0 +1,90 @@
+import { notFound } from "next/navigation";
+import { WorkspaceView } from "@/components/workspace/view";
+import type { WorkspaceData } from "@/lib/workspace-types";
+export const dynamic = "force-dynamic";
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string; q?: string; state?: string }>;
+}) {
+  if (process.env.NODE_ENV !== "development") notFound();
+  const params = await searchParams;
+  const data: WorkspaceData = {
+    member: {
+      id: "development-preview",
+      display_name: "Demo student",
+      is_admin: params.state === "admin",
+      public_visible: false,
+      active: true,
+    },
+    link: {
+      username: "demo_student",
+      status: "approved",
+      control_verified: true,
+      email_verified: true,
+    },
+    stats: {
+      score: 718,
+      solved: 246,
+      difficulty: { School: 8, Basic: 25, Easy: 117, Medium: 78, Hard: 18 },
+      fetched_at: new Date().toISOString(),
+      status: "ok",
+      last_error: null,
+    },
+    history: Array.from({ length: 24 }, (_, i) => {
+      const date = new Date();
+      date.setUTCDate(date.getUTCDate() - 23 + i);
+      return {
+        day: date.toISOString().slice(0, 10),
+        score: 350 + i * 16,
+        solved: 131 + i * 5,
+      };
+    }),
+    problems: [
+      { title: "Two Sum", slug: "key-pair5616", difficulty: "Easy" },
+      {
+        title: "Reverse a Linked List",
+        slug: "reverse-a-linked-list",
+        difficulty: "Easy",
+      },
+      {
+        title: "Longest Common Subsequence",
+        slug: "longest-common-subsequence",
+        difficulty: "Medium",
+      },
+      {
+        title: "Merge K Sorted Lists",
+        slug: "merge-k-sorted-linked-lists",
+        difficulty: "Hard",
+      },
+    ].filter((p) =>
+      p.title.toLowerCase().includes((params.q || "").toLowerCase()),
+    ),
+    offset: 0,
+    query: params.q || "",
+    dataError: false,
+    historyError: false,
+    problemsError: false,
+  };
+  if (
+    params.state === "empty" ||
+    params.state === "pending" ||
+    params.state === "rejected"
+  ) {
+    data.stats = null;
+    data.history = [];
+    data.problems = [];
+    data.link =
+      params.state === "empty"
+        ? null
+        : {
+            username: "demo_student",
+            status: params.state,
+            control_verified: false,
+            email_verified: false,
+          };
+  }
+  return (
+    <WorkspaceView data={data} profile={params.view === "profile"} preview />
+  );
+}
