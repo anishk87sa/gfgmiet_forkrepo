@@ -1,0 +1,19 @@
+import { test, expect } from '@playwright/test';
+test('completed event contains confirmed participation and tied winners', async ({ page }) => {
+  await page.goto('/events/geeks2code-2026');
+  for (const fact of ['2,250', '731', 'Runtime Rebel', 'Cincinnati kids', 'TBD', 'Xenonites404']) await expect(page.getByText(fact, { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('Registration closed', { exact: true })).toBeVisible();
+});
+test('team has independent accessible core and volunteer rows', async ({ page }) => {
+  await page.goto('/team');
+  await expect(page.getByRole('heading', { name: 'Core team', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Volunteers', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Pause core team' }).click();
+  await expect(page.getByRole('button', { name: 'Resume core team' })).toBeVisible();
+});
+test('resources can be filtered to development', async ({ page }) => {
+  await page.goto('/resources');
+  await page.getByRole('link', { name: 'Development', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'MDN Web Docs', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'GFG DSA tutorials', exact: true })).toHaveCount(0);
+});
