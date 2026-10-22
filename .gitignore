@@ -13,3 +13,6 @@ supabase/.temp/
 supabase/.branches/
 output/
 tmp/
+
+.vercel
+.env*

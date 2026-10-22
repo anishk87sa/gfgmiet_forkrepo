@@ -1,0 +1,10 @@
+.superpowers/
+tests/
+test-results/
+playwright-report/
+docs/
+supabase/
+scripts/
+*.log
+.env*
+!.env.example

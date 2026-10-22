@@ -207,3 +207,7 @@ Deployment and GitHub publication are already requested by the user; no addition
 - `docs/research/2026-10-22-integration-feasibility.md`: primary references and limits of current verification.
 - `docs/architecture/2026-10-22-free-tier-capacity.md`: zero-cost design, storage/traffic budget and measured acceptance targets.
 - `docs/superpowers/plans/2026-10-22-gfgmiet.md`: detailed RED → GREEN implementation and release plan, awaiting plan review and execution-method selection.
+
+## Confirmed private administrator exception
+
+The user designated a personal Google identity as the private administrator, separate from public support `gfg@miet.ac.in`. Store the admin identity only in a server environment variable and private database allowlist. Permit that explicit non-MIET exception through the signup hook, verify Google identity normally, and derive the admin role only from trusted server configuration/database fields. Do not render an admin link or email in public navigation, member projections or frontend bundles. Google consent support must remain the campus address, not the private administrator email.

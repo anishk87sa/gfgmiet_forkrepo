@@ -1,0 +1,4 @@
+{
+  "crons": [{ "path": "/api/cron/gfg", "schedule": "15 3 * * *" }],
+  "regions": ["bom1"]
+}
