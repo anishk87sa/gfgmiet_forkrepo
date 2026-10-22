@@ -1,4 +1,11 @@
 .superpowers/
+.git/
+node_modules/
+.next/
+.next-e2e/
+.vercel/
+output/
+tmp/
 tests/
 test-results/
 playwright-report/
