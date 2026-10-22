@@ -9,6 +9,7 @@ import {
   Trophy,
   BookOpen,
 } from "lucide-react";
+import { Reveal } from "@/components/motion";
 import { Hero } from "@/components/hero";
 import { SectionTitle } from "@/components/section-title";
 import { EventCard } from "@/components/event-card";
@@ -52,7 +53,7 @@ export default function Page() {
             team sport.
           </p>
         </div>
-        <div className="feature-grid">
+        <Reveal className="feature-grid">
           {[
             {
               n: "01",
@@ -95,7 +96,7 @@ export default function Page() {
               </span>
             </Link>
           ))}
-        </div>
+        </Reveal>
       </section>
       <section className="section section-rule">
         <div className="container">
@@ -108,7 +109,9 @@ export default function Page() {
               All events <ArrowUpRight size={16} />
             </Link>
           </div>
-          <EventCard />
+          <Reveal>
+            <EventCard />
+          </Reveal>
         </div>
       </section>
       <section className="section container">
@@ -122,7 +125,7 @@ export default function Page() {
             campus grows together.
           </p>
         </div>
-        <div className="practice-grid">
+        <Reveal className="practice-grid">
           <div className="practice-main">
             <div className="square-icon">
               <Trophy size={25} />
@@ -177,7 +180,7 @@ export default function Page() {
               <span className="cursor" />
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
       <section className="section section-rule">
         <div className="container resource-preview">

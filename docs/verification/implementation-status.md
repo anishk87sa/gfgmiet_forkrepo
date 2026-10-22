@@ -16,7 +16,7 @@ GFG profile control and matching private email are independent from college Goog
 
 ## Deliberate implementation rulings
 
-- Work remains in the existing clean `main` checkout because the user explicitly requested commits/pushes to `main`.
+- The premium workspace refresh uses `codex/premium-dashboard`, as explicitly requested, before merging its history into `main`.
 - Local PGlite SQL/RLS checks replace unavailable local Docker/pgTAP; this verifies PostgreSQL policies and functions but not the entire Supabase gateway/Auth stack.
 - Solved-problem pages use bounded numeric offsets inside one member's maximum 20,000-ID set. Public rankings use deterministic keyset cursors and globally computed competition ranks.
 - Public leaderboard backend reads are cached for 60 seconds; mutation handlers expire the tag immediately for opt-out/deletion. Final HTML/API responses are not shared-cached, preventing an external CDN from retaining personal visibility changes.
