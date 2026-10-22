@@ -12,7 +12,7 @@ Implementation evidence (local, ignored output directory):
 - `output/redesign/home-desktop.png`, `home-mobile.png`
 - `output/redesign/empty-desktop.png`, `connection-drawer.png`
 
-Captured through the in-app browser at desktop 1440 × 1024 CSS px and mobile 390 × 844 CSS px, with 1 CSS-pixel screenshot density. The desktop screenshot content region excludes its scrollbar (1425 × 1013 captured px); mobile full-page output is longer than its viewport. The reference's outer presentation canvas is not app UI: its app frame is approximately 1336 × 844 px. Comparison is the approved responsive GFG adaptation, not a literal banking interface or a claim of pixel identity. Source and rendered desktop images were opened in the same comparison input. Labels and card structure were readable at native image size; separate crop comparisons were not necessary for this adaptation.
+Captured through the in-app browser with requested viewport overrides of desktop 1440 × 1024 and mobile 390 × 844 CSS px. Actual decoded screenshot dimensions: desktop workspace 1425 × 1013 px, mobile profile/home 375 × 811 px, and full-page mobile workspace 375 × 3015 px. The browser screenshot backend includes scaling/scrollbar differences, so these are visual composition comparisons rather than 1:1 pixel measurements. Screenshot bytes are browser-produced JPEG despite the local .png filenames; no resampling or image editing was performed. The reference's outer presentation canvas is not app UI: its app frame is approximately 1336 × 844 px. Comparison is the approved responsive GFG adaptation, not a literal banking interface or a claim of pixel identity. Source and rendered desktop images were opened in the same comparison input. Labels and card structure were readable at native image size; separate crop comparisons were not necessary for this adaptation.
 
 ## Required fidelity surfaces
 - **Typography:** Geist Variable body/UI and Plus Jakarta Sans Variable headings load locally. Tight but readable headings, clear numeric emphasis, consistent micro-labels. Long problem titles remain readable on mobile. No garbled hero separator remains.
@@ -35,9 +35,17 @@ Captured through the in-app browser at desktop 1440 × 1024 CSS px and mobile 39
 - Reduced motion preserves content and stops continuous team motion.
 - Responsive checks cover 360, 390, 768, 1280 and 1440 px public pages; workspace accessibility/overflow checks cover 360, 390, 768 and 1440 px.
 - Local full browser suite: 29 passed before adding the production-only exclusion check. Production build suite: 23 passed, 7 development-fixture tests intentionally skipped.
-- No browser runtime errors were observed during local visual inspection. The smooth-scroll warning was addressed as above.
+- No browser runtime errors occurred in the final production-build/hosted browser checks. Switching the running development checkout briefly exposed the prior branch font import before the merge completed; the merged source and production build are clean. The smooth-scroll warning was addressed as above.
 - Production build returns 404 for `/preview/workspace`; private `/profile` redirects signed-out visitors.
 - Static review found no remaining important issues after fixes.
 
 ## Follow-up / verification boundary
 Real hosted MIET OAuth and reviewed GFG linking require the eligible campus consent-support configuration. This does not block visual acceptance, but student enrollment and real member progress journeys are not claimed verified. No remaining actionable P0/P1/P2 design finding.
+
+## Hosted release verification
+- Deployed application merge: `a13f120655adac8f33d050b7df8cb185e6cf9e89`; feature commit `3f0a66846405b2b16bf0844c77ef79576b328d6e`.
+- Vercel deployment `dpl_2d3PDdNpR4qKdSSqnSNiBLigDcza` reached READY and aliases `https://gfgmiet.vercel.app`.
+- Hosted browser suite: 23 passed; 7 development-only fixture tests intentionally skipped. Production sample route returned 404, signed-out profile redirects, public privacy/API/auth-denial checks passed.
+- Hosted in-app browser verified the interactive workspace preview dialog and clean console. Screenshot: `output/redesign/home-live.png` (1265 × 712 px, natural page capture).
+- Local unit/SQL suite: 32 passed, one opt-in public GFG integration test skipped. Lint, TypeScript and production build passed. Production dependency audit: zero vulnerabilities.
+- GitHub visibly attributes the feature commit to d1vyom; repository remains Private; remote default branch is main; pushed main and local main match. No claim that GitHub's contribution graph has already refreshed.
