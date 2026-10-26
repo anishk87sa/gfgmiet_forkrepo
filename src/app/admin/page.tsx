@@ -1,3 +1,5 @@
+import {getCorrections} from "@/lib/gfg/corrections";
+import {CorrectionReview} from "@/components/workspace/correction-review";
 import { WorkspaceShell } from "@/components/workspace/shell";
 import { requireAdmin } from "@/lib/auth/member";
 import { adminClient } from "@/lib/supabase/admin";
@@ -16,6 +18,7 @@ export default async function Page({
     .order("requested_at")
     .limit(50);
   const params = await searchParams;
+  let corrections;try{corrections=await getCorrections(member);}catch{corrections=null;}
   return (
     <WorkspaceShell member={member} active="admin">
       <main id="main" className="container page-main workspace-settings">
@@ -104,6 +107,7 @@ export default async function Page({
             </article>
           ))
         )}
+        {corrections ? <CorrectionReview items={corrections}/> : <p className="notice">Correction service is awaiting its database setup.</p>}
       </main>
     </WorkspaceShell>
   );
