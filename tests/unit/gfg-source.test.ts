@@ -1,4 +1,4 @@
-import { test, expect } from "vitest";
+import { test, expect, vi, afterEach } from "vitest";
 import { parseGfgSnapshot } from "@/lib/gfg/parse";
 const profile = { data: { score: 12, total_problems_solved: 2 } };
 const submissions = {
@@ -44,4 +44,17 @@ test("negative metrics, unknown schema and oversized problem sets fail", () => {
       result: { Easy: { one: { slug: "bad?url=1", pname: "Bad" } } },
     }),
   ).toThrow();
+});
+
+import {fetchGfgSnapshot} from "@/lib/gfg/source";
+afterEach(()=>vi.unstubAllGlobals());
+test("upstream HTML and declared or streamed oversized bodies are rejected", async()=>{
+ for(const mode of ["html","declared","streamed"]){
+  vi.stubGlobal("fetch",vi.fn(async()=>mode==="html"?new Response("<html>challenge</html>",{headers:{"content-type":"text/html"}}):mode==="declared"?new Response("{}",{headers:{"content-type":"application/json","content-length":"999999999"}}):new Response(new ReadableStream({start(c){c.enqueue(new Uint8Array(270000));c.close();}}),{headers:{"content-type":"application/json"}})));
+  await expect(fetchGfgSnapshot("student",AbortSignal.timeout(1000))).rejects.toThrow(/response|large|format/i);
+ }
+});
+test("rate-limited upstream response keeps the saved-data error actionable",async()=>{
+ vi.stubGlobal("fetch",vi.fn(async()=>new Response("",{status:429})));
+ await expect(fetchGfgSnapshot("student",AbortSignal.timeout(1000))).rejects.toThrow(/temporarily|rate/i);
 });
