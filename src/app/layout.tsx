@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/plus-jakarta-sans";
+import "@/styles/tokens.css";
 import "./globals.css";
+import "@/styles/public.css";
+import "@/styles/workspace.css";
+import "@/styles/learning.css";
 import { SiteFrame } from "@/components/site-frame";
-import "./premium.css";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://gfgmiet.vercel.app"),
   title: {

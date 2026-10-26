@@ -20,7 +20,7 @@ export default async function Page({
         )}
         {params.error && (
           <div className="notice" role="alert">
-            {params.error.slice(0, 180)} Contact gfg@miet.ac.in if account
+            {params.error.slice(0, 180)} Contact gfg.campus.body.miet@gmail.com if account
             cleanup needs help.
           </div>
         )}

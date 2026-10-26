@@ -18,6 +18,8 @@ export function SiteFooter() {
             <span className="eyebrow">EXPLORE</span>
             <Link href="/events">Our events</Link>
             <Link href="/team">Meet the team</Link>
+            <Link href="/roadmaps">Learning roadmaps</Link>
+            <Link href="/courses">Free courses</Link>
             <Link href="/resources">Learning resources</Link>
           </div>
           <div>
@@ -31,7 +33,7 @@ export function SiteFooter() {
               Practice on GFG <ArrowUpRight size={13} />
             </a>
             <Link href="/join">Become a member</Link>
-            <a href="mailto:gfg@miet.ac.in">gfg@miet.ac.in</a>
+            <a href="mailto:gfg.campus.body.miet@gmail.com">gfg.campus.body.miet@gmail.com</a>
           </div>
         </div>
         <div className="footer-bottom">

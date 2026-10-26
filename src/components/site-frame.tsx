@@ -10,6 +10,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       "/profile",
       "/settings",
       "/admin",
+      "/learning",
       "/preview/workspace",
     ].includes(path);
   return (

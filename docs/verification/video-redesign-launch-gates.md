@@ -24,3 +24,8 @@ Build approval: direct user execution instruction on26 October2026. Branch: `cod
 
 ## Service identities
 Supabase `bzrgpcokupledlqlvkxn`; Google `nomadic-groove-512418-b7`; Vercel `prj_uvItVkP0QN7DTbSOPAmKMN21N2So`. Other projects remain out of scope.
+
+## User steering during execution
+- Public support changed by explicit user instruction to `gfg.campus.body.miet@gmail.com`; it replaces the campus-address eligibility requirement. Private administrator remains separate.
+- Google project was reverified in Cloud Resource Manager under display name GFG MIET. New support Gmail was not signed into Chrome; Google is awaiting owner password/verification in a handoff tab. No password/code requested in chat.
+- User has no confirmed GFG provider authorization and requests an alternative. Add reviewed student-supplied complete snapshot import with visible Verified import provenance; automatic adapter remains gated. Manual verification and genuine college login remain required.

@@ -47,7 +47,7 @@ export default function Page() {
         <h2>Questions and support</h2>
         <p>
           Contact the campus body at{" "}
-          <a href="mailto:gfg@miet.ac.in">gfg@miet.ac.in</a> for membership and
+          <a href="mailto:gfg.campus.body.miet@gmail.com">gfg.campus.body.miet@gmail.com</a> for membership and
           privacy questions.
         </p>
         <h2>Public pages</h2>
