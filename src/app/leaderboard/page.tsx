@@ -54,8 +54,8 @@ export default async function Page({
           </Link>
         </nav>
         <span className="eyebrow">
-          {result?.updatedAt
-            ? `DATA UPDATED ${new Date(result.updatedAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}`
+          {result?.latestUpdatedAt
+            ? `NEWEST DISPLAYED SYNC ${new Date(result.latestUpdatedAt!).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}`
             : "VERIFIED CAMPUS MEMBERS"}
         </span>
       </div>
@@ -135,7 +135,7 @@ export default async function Page({
       )}
       <div className="quiet-note">
         This ranks participating website members, not the full GFG institute
-        leaderboard. Equal metrics share a rank. Public visibility is optional.
+        leaderboard. Equal values in the selected metric share a rank. Rows then sort by the other metric and handle. Public visibility is optional.
       </div>
     </main>
   );

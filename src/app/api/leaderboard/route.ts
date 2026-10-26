@@ -10,10 +10,10 @@ export async function GET(request: Request) {
       ),
       { headers: { "Cache-Control": "no-store" } },
     );
-  } catch {
+  } catch (error) {
     return NextResponse.json(
-      { error: "Leaderboard temporarily unavailable." },
-      { status: 503 },
+      { error: error instanceof Error && error.message === "Invalid page cursor." ? "Invalid page cursor. Reset the ranking filter." : "Leaderboard temporarily unavailable." },
+      { status: error instanceof Error && error.message === "Invalid page cursor." ? 400 : 503, headers:{"Cache-Control":"no-store"} },
     );
   }
 }
