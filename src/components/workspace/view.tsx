@@ -2,29 +2,26 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
-  ArrowRight,
   Code2,
   Trophy,
-  CalendarDays,
-  ShieldCheck,
-  RefreshCw,
-  Link2,
-  Search,
-  CheckCircle2,
-  ExternalLink,
-  ChevronRight,
   BookOpen,
   Settings2,
+  ShieldCheck,
+  Link2,
+  ArrowRight,
+  Compass,
+  ExternalLink,
 } from "lucide-react";
 import type { WorkspaceData } from "@/lib/workspace-types";
-import { progressSummary } from "@/lib/progress";
 import { WorkspaceShell } from "./shell";
 import { ProgressChart } from "./progress-chart";
 import { Difficulty } from "./difficulty";
 import { Dialog } from "../dialog";
+import { StatCard } from "../ui/stat-card";
+import { ConnectionPanel, connectionLabel } from "./connection-panel";
+import { SolvedProblems } from "./solved-problems";
 export function WorkspaceView({
   data,
   profile = false,
@@ -35,77 +32,15 @@ export function WorkspaceView({
   preview?: boolean;
 }) {
   const [connection, setConnection] = useState(false),
-    router = useRouter(),
-    reduced = useReducedMotion();
+    router = useRouter();
   const { member, link, stats, history } = data,
     verified =
       link?.status === "approved" &&
       link.control_verified &&
       link.email_verified,
-    summary = progressSummary(
-      history,
-      30,
-      new Date().toISOString().slice(0, 10),
-    ),
     rejected = link?.status === "rejected",
-    connectionLabel = verified
-      ? "GFG connected"
-      : rejected
-        ? "GFG review not approved"
-        : link
-          ? "GFG review pending"
-          : "Connect GFG",
-    profileUrl = preview ? "/preview/workspace?view=profile" : "/profile",
-    problemsPath = preview
-      ? "/preview/workspace"
-      : profile
-        ? "/profile"
-        : "/dashboard",
-    pageUrl = (offset: number) =>
-      `${problemsPath}?${new URLSearchParams({ ...(preview && profile ? { view: "profile" } : {}), offset: String(offset), q: data.query })}`;
-  const cards = [
-    {
-      label: "PROBLEMS SOLVED",
-      value: stats?.solved,
-      icon: Code2,
-      caption: "Your all-time GFG practice",
-      gain: summary.solvedGain,
-    },
-    {
-      label: "CODING SCORE",
-      value: stats?.score,
-      icon: Trophy,
-      caption: "Fetched from your GFG account",
-      gain: summary.scoreGain,
-    },
-    {
-      label: "TRACKED DAYS",
-      value: history.length || null,
-      icon: CalendarDays,
-      caption: "Saved daily snapshots",
-      gain: null,
-    },
-    {
-      label: "GFG CONNECTION",
-      value: null,
-      icon: ShieldCheck,
-      caption: verified
-        ? "Profile and matching email verified"
-        : link
-          ? rejected
-            ? "Request a new organizer review"
-            : "Organizer review pending"
-          : "Link your account to begin",
-      text: verified
-        ? "Verified"
-        : rejected
-          ? "Not approved"
-          : link
-            ? "In review"
-            : "Not linked",
-      gain: null,
-    },
-  ];
+    profileUrl = preview ? "/preview/workspace?view=profile" : "/profile";
+  const progress = data.learningSummary;
   return (
     <WorkspaceShell
       member={member}
@@ -126,7 +61,7 @@ export function WorkspaceView({
             <p>
               {profile
                 ? "A profile built around the work you put in."
-                : `Welcome back, ${member.display_name.split(" ")[0]}. Small steps. Stronger foundations.`}
+                : `Welcome back, ${member.display_name.split(" ")[0]}. Make room for your next breakthrough.`}
             </p>
           </div>
           <div className="workspace-title-actions">
@@ -143,7 +78,7 @@ export function WorkspaceView({
               onClick={() => setConnection(true)}
             >
               <Link2 size={16} />
-              {connectionLabel}
+              {connectionLabel(link)}
             </button>
           </div>
         </div>
@@ -156,9 +91,9 @@ export function WorkspaceView({
           </div>
         )}
         {data.dataError && (
-          <div className="workspace-notice warning">
-            Some profile data is temporarily unavailable. We haven&apos;t
-            replaced it with sample numbers.
+          <div className="workspace-notice warning" role="status">
+            Some profile data is temporarily unavailable. Retry shortly to see
+            your saved progress.
           </div>
         )}
         {profile && (
@@ -190,7 +125,7 @@ export function WorkspaceView({
                 {link
                   ? `@${link.username}`
                   : "Your GFG handle will appear here."}{" "}
-                <span>·</span> Your college email is private
+                <span>·</span> Your email stays private
               </p>
             </div>
             <div className="profile-identity-actions">
@@ -212,41 +147,53 @@ export function WorkspaceView({
           </section>
         )}
         <div className="workspace-stat-grid">
-          {cards.map((c, i) => (
-            <motion.section
-              className="workspace-stat"
-              key={c.label}
-              initial={false}
-              whileHover={reduced ? {} : { y: -4 }}
-              transition={{ duration: 0.2 }}
-            >
-              <div className="stat-top">
-                <span>
-                  <c.icon size={15} />
-                  {c.label}
-                </span>
-                <span className={`stat-arrow ${i === 0 ? "accent" : ""}`}>
-                  <ArrowUpRight size={15} />
-                </span>
-              </div>
-              <div className="stat-number">
-                {c.text ??
-                  (c.value === null || c.value === undefined
-                    ? "—"
-                    : c.value.toLocaleString("en-IN"))}
-                {c.gain !== null && c.gain !== 0 && (
-                  <span className="gain">
-                    {c.gain > 0 ? "+" : ""}
-                    {c.gain}
-                  </span>
-                )}
-              </div>
-              <p>{c.caption}</p>
-            </motion.section>
-          ))}
+          <StatCard
+            label="GFG CODING SCORE"
+            value={stats?.score ?? null}
+            note={
+              stats?.source === "verified_import"
+                ? "Organizer-verified profile import"
+                : "Your saved GFG coding score"
+            }
+            icon={<Trophy size={16} />}
+            status="is-highlight"
+          />
+          <StatCard
+            label="PROBLEMS SOLVED"
+            value={stats?.solved ?? null}
+            note="Your all-time verified practice"
+            icon={<Code2 size={16} />}
+          />
+          <StatCard
+            label="CAMPUS RANK"
+            value={
+              data.myRank?.scoreRank ??
+              (member.public_visible ? "Not ranked" : "Private")
+            }
+            note={
+              data.myRank
+                ? "Ranked by GFG coding score"
+                : "Choose leaderboard visibility in Settings"
+            }
+            icon={<Compass size={16} />}
+          />
+          <StatCard
+            label="LEARNING PROGRESS"
+            value={
+              progress
+                ? `${progress.completed}/${progress.total}`
+                : "Choose a path"
+            }
+            note="Your self-reported roadmap checkpoints"
+            icon={<BookOpen size={16} />}
+          />
         </div>
         <div className="workspace-analytics">
-          <ProgressChart history={history} unavailable={data.historyError} />
+          <ProgressChart
+            history={history}
+            todayUtc={data.todayUtc}
+            unavailable={data.historyError}
+          />
           <Difficulty
             values={stats?.difficulty || {}}
             total={stats?.solved ?? null}
@@ -266,8 +213,8 @@ export function WorkspaceView({
               with one problem.
             </h2>
             <p>
-              Take your momentum back to GFG. We&apos;ll keep your progress in
-              one place.
+              Take your momentum back to GFG. Keep your learning and progress
+              close.
             </p>
             <a
               href="https://www.geeksforgeeks.org/explore"
@@ -277,90 +224,31 @@ export function WorkspaceView({
               Start practicing <ArrowUpRight size={19} />
             </a>
           </section>
-          <section className="workspace-panel connection-panel">
-            <div className="panel-heading">
-              <div>
-                <span className="micro-label">CONNECTED, NOT COMPLICATED</span>
-                <h2>Your GFG account</h2>
-              </div>
-              <span
-                className={`connection-dot ${verified ? "verified" : ""}`}
-              />
-            </div>
-            <div className="connection-handle">
-              <span className="connection-mark">
-                <Code2 size={25} />
-              </span>
-              <div>
-                <strong>{link ? `@${link.username}` : "Make it yours."}</strong>
-                <span>
-                  {verified
-                    ? "Verified profile connection"
-                    : link
-                      ? rejected
-                        ? "Review not approved"
-                        : "Verification in progress"
-                      : "No GFG profile linked yet"}
-                </span>
-              </div>
-            </div>
-            <div className="connection-checks">
-              <span>
-                <ShieldCheck size={14} />
-                {verified ? "Ownership verified" : "Ownership check pending"}
-              </span>
-              <span>
-                <CheckCircle2 size={14} />
-                {link?.email_verified
-                  ? "Matching email verified"
-                  : "Matching email check pending"}
-              </span>
-            </div>
-            <div className="sync-line">
-              <span>
-                {stats
-                  ? `Last sync: ${new Date(stats.fetched_at).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" })} IST`
-                  : "Your first sync starts after verification."}
-              </span>
-              {verified && !preview && (
-                <form action="/api/gfg/refresh" method="post">
-                  <button className="icon-button" aria-label="Sync GFG now">
-                    <RefreshCw size={16} />
-                  </button>
-                </form>
-              )}
-            </div>
-            {stats?.status === "stale" && (
-              <p className="sync-warning">
-                {stats.last_error ||
-                  "GFG sync is unavailable. Your saved statistics are shown."}
-              </p>
-            )}
-            <button
-              className="panel-action"
-              aria-label="Manage GFG connection"
-              onClick={() => setConnection(true)}
-            >
-              Manage GFG connection <ArrowRight size={15} />
-            </button>
-          </section>
+          <ConnectionPanel
+            data={data}
+            profile={profile}
+            preview={preview}
+            onManage={() => setConnection(true)}
+          />
           <section className="workspace-panel next-step-panel">
             <span className="micro-label">KEEP THE MOMENTUM</span>
             <h2>
-              A little direction.
-              <br />A lot of possibility.
+              {progress?.nextTitle ||
+                "A little direction. A lot of possibility."}
             </h2>
-            <Link href="/resources?track=dsa">
+            <Link href={progress?.nextHref || "/roadmaps"}>
               <span>
-                <Code2 size={18} />
-                DSA essentials
+                <BookOpen size={18} />
+                {progress
+                  ? "Continue learning"
+                  : "Find your next learning path"}
               </span>
               <ArrowUpRight size={16} />
             </Link>
-            <Link href="/resources?track=development">
+            <Link href="/learning">
               <span>
-                <BookOpen size={18} />
-                Build something new
+                <ShieldCheck size={18} />
+                Your saved learning
               </span>
               <ArrowUpRight size={16} />
             </Link>
@@ -371,137 +259,12 @@ export function WorkspaceView({
               </span>
               <ArrowUpRight size={16} />
             </Link>
+            <small className="quiet-note">
+              Learning checkpoints never change your GFG score.
+            </small>
           </section>
         </div>
-        <section className="workspace-panel problems-panel">
-          <div className="panel-heading">
-            <div>
-              <span className="micro-label">THE WORK YOU’VE PUT IN</span>
-              <h2>Solved problems</h2>
-            </div>
-            <form className="workspace-search" action={problemsPath}>
-              {preview && profile && (
-                <input type="hidden" name="view" value="profile" />
-              )}
-              <Search size={16} />
-              <label className="sr-only" htmlFor="problem-search">
-                Search solved problems
-              </label>
-              <input
-                id="problem-search"
-                name="q"
-                placeholder="Search your problems"
-                defaultValue={data.query}
-                maxLength={100}
-              />
-              <button type="submit" aria-label="Search solved problems">
-                <ArrowRight size={15} />
-              </button>
-            </form>
-          </div>
-          {data.problemsError ? (
-            <div className="workspace-empty">
-              <p>We couldn’t load this list. Your saved progress is safe.</p>
-            </div>
-          ) : data.problems.length ? (
-            <>
-              <div className="workspace-table">
-                <table>
-                  <caption className="sr-only">
-                    Your solved GFG problems
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th>PROBLEM</th>
-                      <th>DIFFICULTY</th>
-                      <th>STATUS</th>
-                      <th>
-                        <span className="sr-only">Open problem</span>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.problems.map((p) => (
-                      <tr key={p.slug}>
-                        <td>
-                          <a
-                            href={`https://www.geeksforgeeks.org/problems/${p.slug}/1`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {p.title}
-                          </a>
-                        </td>
-                        <td>
-                          <span
-                            className={`difficulty-tag ${p.difficulty.toLowerCase()}`}
-                          >
-                            {p.difficulty}
-                          </span>
-                        </td>
-                        <td>
-                          <span className="solved-tag">
-                            <CheckCircle2 size={13} /> Solved
-                          </span>
-                        </td>
-                        <td>
-                          <a
-                            href={`https://www.geeksforgeeks.org/problems/${p.slug}/1`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Open ${p.title} on GFG`}
-                          >
-                            <ArrowUpRight size={17} />
-                          </a>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <div className="workspace-pagination">
-                <span>
-                  Showing {data.offset + 1}–{data.offset + data.problems.length}
-                  {preview ? " · sample problems" : ""}
-                </span>
-                <div>
-                  {data.offset > 0 && (
-                    <Link href={pageUrl(Math.max(0, data.offset - 50))}>
-                      Previous
-                    </Link>
-                  )}
-                  {data.problems.length === 50 && (
-                    <Link href={pageUrl(data.offset + 50)}>
-                      Next 50 <ChevronRight size={14} />
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </>
-          ) : (
-            <div className="workspace-empty">
-              <Code2 size={26} />
-              <h3>
-                {data.query
-                  ? "No matching problems."
-                  : "Your next solved problem belongs here."}
-              </h3>
-              <p>
-                {data.query
-                  ? "Try another search."
-                  : "Connect and sync your verified GFG account to bring your practice into focus."}
-              </p>
-              <a
-                className="text-link"
-                href="https://www.geeksforgeeks.org/explore"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Find your next challenge <ArrowUpRight size={15} />
-              </a>
-            </div>
-          )}
-        </section>
+        <SolvedProblems data={data} profile={profile} preview={preview} />
       </main>
       <Dialog
         title="Your GFG connection"
@@ -519,40 +282,41 @@ export function WorkspaceView({
             One connected home.
           </h3>
           <p>
-            Use the GFG profile you made with your college email. We fetch your
-            available public coding score and solved-problem list.
+            Use the GFG account made with your college email. Profile control
+            and matching email are checked independently.
           </p>
-          <div className="verification-step">
-            <span>01</span>
-            <div>
-              <strong>College membership</strong>
-              <p>Your verified account is the starting point.</p>
+          {[
+            {
+              title: "Verify your profile",
+              text: "Request a link review. An organizer checks that this is your own GFG account.",
+            },
+            {
+              title: "Bring your progress",
+              text: "Submit a complete profile import for review, or refresh when automatic sync is configured.",
+            },
+            {
+              title: "Keep going",
+              text: "Saved snapshots build your chart. You choose whether your verified stats appear publicly.",
+            },
+          ].map((step, i) => (
+            <div className="verification-step" key={step.title}>
+              <span>0{i + 1}</span>
+              <div>
+                <strong>{step.title}</strong>
+                <p>{step.text}</p>
+              </div>
             </div>
-          </div>
-          <div className="verification-step">
-            <span>02</span>
-            <div>
-              <strong>Link your GFG handle</strong>
-              <p>Request profile control and matching-email verification.</p>
-            </div>
-          </div>
-          <div className="verification-step">
-            <span>03</span>
-            <div>
-              <strong>Sync and see your progress</strong>
-              <p>
-                Daily snapshots build your progress chart. Refreshes are limited
-                to once every 30 minutes.
-              </p>
-            </div>
-          </div>
-          <Link className="button" href={preview ? "/join" : "/settings"}>
+          ))}
+          <Link
+            className="button"
+            href={preview ? "/join" : "/settings#gfg-connection"}
+          >
             {link ? "Review account settings" : "Connect your GFG profile"}
-            <ArrowUpRight size={16} />
+            <ArrowRight size={17} />
           </Link>
           <small>
-            Never share GFG passwords, cookies or one-time codes. Public
-            leaderboard visibility stays your choice.
+            Never share passwords, cookies or one-time codes. Your college email
+            stays private.
           </small>
         </div>
       </Dialog>

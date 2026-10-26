@@ -170,3 +170,7 @@ test("production never serves the sample student workspace", async ({request}) =
   expect(response.status()).toBe(404);
   expect(await response.text()).not.toContain("demo_student");
 });
+
+test("workspace offers truthful rank and learning cards with accessible saved values",async({page})=>{
+ test.skip(!!process.env.BASE_URL);await page.goto("/preview/workspace");await expect(page.getByText("CAMPUS RANK",{exact:true})).toBeVisible();await expect(page.getByText("LEARNING PROGRESS",{exact:true})).toBeVisible();await page.getByText("View saved values",{exact:true}).click();await expect(page.getByRole("table",{name:"Daily saved snapshots in UTC"})).toBeVisible();
+});

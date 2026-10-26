@@ -78,7 +78,7 @@ export default async function Page({
             </div>
           </form>
         </section>
-        <section className="content-panel">
+        <section className="content-panel" id="gfg-connection">
           <ShieldCheck color="var(--green)" />
           <h2 style={{ marginTop: 20 }}>Your GFG connection</h2>
           {link && (

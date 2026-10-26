@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   distDir: process.env.E2E === "1" ? ".next-e2e" : ".next",
   poweredByHeader: false,
+  devIndicators: process.env.E2E === "1" ? false : { position: "bottom-right" },
   async headers() {
     return [
       {

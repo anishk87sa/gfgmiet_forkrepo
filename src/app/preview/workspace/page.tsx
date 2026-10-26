@@ -10,6 +10,15 @@ export default async function Page({
   if (process.env.NODE_ENV !== "development") notFound();
   const params = await searchParams;
   const data: WorkspaceData = {
+    todayUtc: new Date().toISOString().slice(0, 10),
+    myRank: null,
+    learningSummary: null,
+    sync: {
+      status: "blocked",
+      lastSyncedAt: null,
+      nextAllowedAt: null,
+      message: "Development sample. No live student data.",
+    },
     member: {
       id: "development-preview",
       display_name: "Demo student",
