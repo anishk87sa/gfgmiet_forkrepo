@@ -1,3 +1,5 @@
+import { ImportPanel } from "@/components/workspace/import-panel";
+import { WorkspaceShell } from "@/components/workspace/shell";
 import { notFound } from "next/navigation";
 import { WorkspaceView } from "@/components/workspace/view";
 import type { WorkspaceData } from "@/lib/workspace-types";
@@ -93,6 +95,14 @@ export default async function Page({
             email_verified: false,
           };
   }
+  if (params.view === "import")
+    return (
+      <WorkspaceShell member={data.member} active="profile" preview>
+        <main id="main" className="workspace-main">
+          <ImportPanel username="demo_student" verified status={null} />
+        </main>
+      </WorkspaceShell>
+    );
   return (
     <WorkspaceView data={data} profile={params.view === "profile"} preview />
   );

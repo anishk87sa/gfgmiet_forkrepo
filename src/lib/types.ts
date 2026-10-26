@@ -27,6 +27,7 @@ export type PublicLeaderboardRow = {
   score_rank: number;
   solved_rank: number;
   updated_at: string;
+  source?: "gfg_sync" | "verified_import";
 };
 export type Page<T> = {
   items: T[];

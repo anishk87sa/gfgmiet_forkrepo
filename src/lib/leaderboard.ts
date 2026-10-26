@@ -4,7 +4,7 @@ import {canonicalUsername} from "./auth/domain";
 import type {PublicLeaderboardRow,Page} from "./types";
 type Order="score"|"solved";
 type Cursor={order:Order;a:number;b:number;u:string};
-const fields="display_name,username,score,solved,score_rank,solved_rank,updated_at";
+const fields="display_name,username,score,solved,score_rank,solved_rank,updated_at,source";
 export function decodeLeaderboardCursor(cursor:string|null,order:Order):Cursor|null{
  if(!cursor)return null;
  try{if(cursor.length>500)throw new Error();const c=JSON.parse(Buffer.from(cursor,"base64url").toString());if(!c||c.order!==order||!Number.isSafeInteger(c.a)||!Number.isSafeInteger(c.b)||c.a<0||c.b<0||c.a>100000000||c.b>100000000||typeof c.u!=="string"||!/^[a-z0-9_-]{2,50}$/.test(c.u))throw new Error();return c;}catch{throw new Error("Invalid page cursor.");}

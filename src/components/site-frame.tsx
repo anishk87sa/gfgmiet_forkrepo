@@ -12,7 +12,7 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       "/admin",
       "/learning",
       "/preview/workspace",
-    ].includes(path);
+    ].some((root) => path === root || path.startsWith(root + "/"));
   return (
     <MotionProvider>
       {!workspace && <SiteHeader />}

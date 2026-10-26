@@ -1,3 +1,4 @@
+import { canonicalUsername } from "@/lib/auth/domain";
 import type { GfgSnapshot, Problem } from "@/lib/types";
 function record(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value))
@@ -68,4 +69,61 @@ export function parseGfgSnapshot(
     fetchedAt: new Date().toISOString(),
     complete: unique.size === solved,
   };
+}
+
+export function parseImportedSnapshot(input: unknown): GfgSnapshot {
+  const value = record(input);
+  if (
+    Object.keys(value).some(
+      (k) => !["username", "score", "solved", "problems"].includes(k),
+    )
+  )
+    throw new Error(
+      "The import contains unsupported or private fields. Use only username, score, solved and problems.",
+    );
+  if (
+    typeof value.username !== "string" ||
+    !Array.isArray(value.problems) ||
+    value.problems.length > 20000
+  )
+    throw new Error(
+      "Use a valid username and complete problem list (maximum20,000).",
+    );
+  const grouped: Record<
+      string,
+      Record<string, { slug: string; pname: string }>
+    > = {},
+    seen = new Set<string>();
+  for (const item of value.problems) {
+    const p = record(item);
+    if (
+      Object.keys(p).some(
+        (k) => !["slug", "title", "difficulty"].includes(k),
+      ) ||
+      typeof p.difficulty !== "string" ||
+      !["School", "Basic", "Easy", "Medium", "Hard"].includes(p.difficulty) ||
+      typeof p.slug !== "string" ||
+      typeof p.title !== "string"
+    )
+      throw new Error(
+        "The import problem fields must be slug, title and a supported difficulty.",
+      );
+    if (seen.has(p.slug))
+      throw new Error("The import contains duplicate problems.");
+    seen.add(p.slug);
+    (grouped[p.difficulty] ??= {})[String(seen.size)] = {
+      slug: p.slug,
+      pname: p.title,
+    };
+  }
+  const snapshot = parseGfgSnapshot(
+    canonicalUsername(value.username),
+    { data: { score: value.score, total_problems_solved: value.solved } },
+    { result: grouped },
+  );
+  if (!snapshot.complete)
+    throw new Error(
+      "The complete problem list must match the solved count. Nothing was imported.",
+    );
+  return snapshot;
 }

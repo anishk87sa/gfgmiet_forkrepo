@@ -1,3 +1,5 @@
+import { ImportPanel } from "@/components/workspace/import-panel";
+import { getImportStatus } from "@/lib/gfg/imports";
 import { WorkspaceShell } from "@/components/workspace/shell";
 import { requireMember } from "@/lib/auth/member";
 import { serverClient } from "@/lib/supabase/server";
@@ -18,6 +20,13 @@ export default async function Page({
     .eq("member_id", member.id)
     .maybeSingle();
   const params = await searchParams;
+  let importStatus = null,
+    importUnavailable = false;
+  try {
+    importStatus = await getImportStatus(member);
+  } catch {
+    importUnavailable = true;
+  }
   return (
     <WorkspaceShell member={member} active="settings">
       <main id="main" className="container page-main workspace-settings">
@@ -127,6 +136,20 @@ export default async function Page({
             </div>
           )}
         </section>
+        {!member.is_admin && (
+          <ImportPanel
+            username={link?.username || "your_gfg_handle"}
+            verified={
+              !!(
+                link?.status === "approved" &&
+                link.control_verified &&
+                link.email_verified
+              )
+            }
+            status={importStatus}
+            unavailable={importUnavailable}
+          />
+        )}
         <section className="content-panel">
           <h2>Delete website membership</h2>
           <p>

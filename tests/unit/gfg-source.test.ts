@@ -58,3 +58,8 @@ test("rate-limited upstream response keeps the saved-data error actionable",asyn
  vi.stubGlobal("fetch",vi.fn(async()=>new Response("",{status:429})));
  await expect(fetchGfgSnapshot("student",AbortSignal.timeout(1000))).rejects.toThrow(/temporarily|rate/i);
 });
+
+import {parseImportedSnapshot} from "@/lib/gfg/parse";
+const imported={username:"student",score:12,solved:2,problems:[{slug:"two-sum",title:"Two Sum",difficulty:"Easy"},{slug:"reverse-list",title:"Reverse List",difficulty:"Medium"}]};
+test("a prepared profile import becomes a complete candidate, not trusted live data",()=>{const x=parseImportedSnapshot(imported);expect(x.username).toBe("student");expect(x.score).toBe(12);expect(x.complete).toBe(true);expect(x.problems).toHaveLength(2);});
+test("profile imports reject private fields, duplicates and incomplete lists",()=>{expect(()=>parseImportedSnapshot({...imported,email:"private@miet.ac.in"})).toThrow(/field|email|private/i);expect(()=>parseImportedSnapshot({...imported,problems:[imported.problems[0],imported.problems[0]]})).toThrow(/duplicate/i);expect(()=>parseImportedSnapshot({...imported,solved:3})).toThrow(/complete|count|list/i);});

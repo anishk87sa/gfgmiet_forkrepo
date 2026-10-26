@@ -1274,3 +1274,5 @@
     transform: rotate(360deg);
   }
 }
+
+.import-template{border:0;background:transparent;cursor:pointer}.import-outcome{margin-top:16px;font-size:14px}.import-queue-row{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--line);padding:20px 0}.import-queue-row p{font-size:13px;margin:6px 0 0}.content-panel>.square-icon{margin-bottom:24px}input[type=file]{width:100%;font-size:13px}@media(max-width:767px){.import-queue-row{align-items:flex-start;flex-direction:column}}

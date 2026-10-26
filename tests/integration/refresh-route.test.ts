@@ -56,3 +56,5 @@ test("profile form refresh returns to the profile instead of the dashboard", asy
   );
   expect(new URL(r.headers.get("location")!).pathname).toBe("/profile");
 });
+
+test("membership outage is not misreported as an authorization failure",async()=>{mocks.getMember.mockRejectedValue(new Error("backend detail"));expect((await POST(req())).status).toBe(503);});

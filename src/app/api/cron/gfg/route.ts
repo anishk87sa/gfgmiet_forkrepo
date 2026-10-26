@@ -19,6 +19,7 @@ export async function GET(request: Request) {
   try {
     const admin = adminClient();
     const cleanup=await admin.rpc("cleanup_gfg_corrections");if(cleanup.error)throw cleanup.error;
+    const importCleanup=await admin.rpc("cleanup_gfg_imports");if(importCleanup.error)throw importCleanup.error;
     if(!gfgSyncEnabled())return NextResponse.json({processed:0,reason:"GFG sync awaiting setup."});
     const usage = await admin.rpc("database_usage_bytes");
     if (usage.error) throw usage.error;
