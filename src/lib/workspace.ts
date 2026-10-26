@@ -3,8 +3,9 @@ import { serverClient } from "@/lib/supabase/server";
 import type { WorkspaceData } from "./workspace-types";
 export async function loadWorkspace(
   params: { offset?: string; q?: string; saved?: string; error?: string } = {},
+  returnTo: "/dashboard" | "/profile" = "/dashboard",
 ): Promise<WorkspaceData> {
-  const member = await requireMember(),
+  const member = await requireMember(returnTo),
     client = (await serverClient())!,
     offset = Math.max(
       0,

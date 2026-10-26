@@ -10,7 +10,7 @@ export default async function Page({
 }: {
   searchParams: Promise<{ saved?: string; error?: string }>;
 }) {
-  const member = await requireMember();
+  const member = await requireMember("/settings");
   const client = await serverClient();
   const { data: link } = await client!
     .from("gfg_links")

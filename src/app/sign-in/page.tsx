@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { ArrowUpRight, Terminal } from "lucide-react";
+import { safeReturnPath } from "@/lib/auth/domain";
 import { authReady } from "@/lib/config";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Sign in" };
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; next?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error, next } = await searchParams;
   return (
     <main id="main" className="container page-main">
       <div className="auth-card">
@@ -26,7 +27,7 @@ export default async function Page({
           </div>
         )}
         {authReady() ? (
-          <a className="button" href="/auth/sign-in">
+          <a className="button" href={`/auth/sign-in?next=${encodeURIComponent(safeReturnPath(next || null))}`}>
             Continue with college Google <ArrowUpRight size={17} />
           </a>
         ) : (

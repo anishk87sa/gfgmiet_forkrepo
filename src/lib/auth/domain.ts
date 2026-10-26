@@ -2,7 +2,7 @@ export function isMietEmail(email: string): boolean {
   return /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@miet\.ac\.in$/i.test(email.trim());
 }
 export function safeReturnPath(value: string | null): string {
-  return value && ["/dashboard", "/settings", "/admin"].includes(value)
+  return value && ["/dashboard", "/profile", "/learning", "/settings", "/admin"].includes(value)
     ? value
     : "/dashboard";
 }
