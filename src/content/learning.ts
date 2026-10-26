@@ -1,0 +1,118 @@
+import type { LearningItem } from "@/lib/learning/types";
+export const learningItems: LearningItem[] = [
+  {
+    id: "gfg-dsa",
+    title: "GFG DSA tutorials",
+    provider: "GeeksforGeeks",
+    kind: "tutorial",
+    track: "dsa",
+    level: "beginner",
+    prerequisites: ["Basic programming"],
+    summary:
+      "Understand data structures, algorithms and the choices behind a better solution.",
+    url: "https://www.geeksforgeeks.org/dsa/dsa-tutorial-learn-data-structures-and-algorithms/",
+    accessNote: "Free tutorial collection; optional paid courses are separate.",
+    reviewedAt: "2026-10-26",
+  },
+  {
+    id: "gfg-practice",
+    title: "GFG practice problems",
+    provider: "GeeksforGeeks",
+    kind: "practice",
+    track: "dsa",
+    level: "beginner",
+    prerequisites: ["A programming language"],
+    summary:
+      "Choose a topic, work through a problem and practice explaining your approach.",
+    url: "https://www.geeksforgeeks.org/explore",
+    accessNote: "Free practice; a GFG account may be required to submit.",
+    reviewedAt: "2026-10-26",
+  },
+  {
+    id: "cs50",
+    title: "CS50x",
+    provider: "Harvard CS50",
+    kind: "course",
+    track: "dsa",
+    level: "beginner",
+    prerequisites: [],
+    summary:
+      "Build a broad foundation in computer science through lectures, problem sets and a final project.",
+    url: "https://cs50.harvard.edu/x/",
+    accessNote:
+      "Course materials are free; optional verified certificates are paid.",
+    reviewedAt: "2026-10-26",
+  },
+  {
+    id: "mdn",
+    title: "MDN Web Docs",
+    provider: "MDN",
+    kind: "tutorial",
+    track: "development",
+    level: "beginner",
+    prerequisites: [],
+    summary:
+      "Learn HTML, CSS and JavaScript from reliable guides with practical exercises.",
+    url: "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+    accessNote: "Free documentation and learning modules.",
+    reviewedAt: "2026-10-26",
+  },
+  {
+    id: "react",
+    title: "React Learn",
+    provider: "React",
+    kind: "tutorial",
+    track: "development",
+    level: "intermediate",
+    prerequisites: ["JavaScript fundamentals"],
+    summary:
+      "Explore components, state and modern interface patterns with official interactive examples.",
+    url: "https://react.dev/learn",
+    accessNote: "Free official documentation and interactive examples.",
+    reviewedAt: "2026-10-26",
+  },
+  {
+    id: "fullstackopen",
+    title: "Full Stack Open",
+    provider: "University of Helsinki",
+    kind: "course",
+    track: "development",
+    level: "intermediate",
+    prerequisites: ["JavaScript", "Basic web development", "Git"],
+    summary:
+      "Build modern web applications and APIs while learning testing and full stack development.",
+    url: "https://fullstackopen.com/en/",
+    accessNote: "Free online course; prior programming knowledge recommended.",
+    reviewedAt: "2026-10-26",
+  },
+  {
+    id: "cs50-python",
+    title: "CS50 Python",
+    provider: "Harvard CS50",
+    kind: "course",
+    track: "dsa",
+    level: "beginner",
+    prerequisites: [],
+    summary:
+      "Learn Python with exercises covering functions, loops, errors, files and testing.",
+    url: "https://cs50.harvard.edu/python/",
+    accessNote:
+      "Course materials are free; optional verified certificates are paid.",
+    reviewedAt: "2026-10-26",
+  },
+  {
+    id: "git-book",
+    title: "Pro Git",
+    provider: "Git project",
+    kind: "tutorial",
+    track: "development",
+    level: "beginner",
+    prerequisites: [],
+    summary:
+      "Get comfortable with commits, branches, remotes and a dependable version-control workflow.",
+    url: "https://git-scm.com/book/en/v2",
+    accessNote:
+      "The online book and ebook are free; print editions are separate.",
+    reviewedAt: "2026-10-26",
+  },
+];
