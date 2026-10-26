@@ -62,6 +62,7 @@ export function SiteHeader() {
               <LearningLinks />
             </div>
           </details>
+          <Link href="/events">Events</Link>
           <Link href="/leaderboard">Leaderboard</Link>
         </nav>
         <div className="public-header-actions">

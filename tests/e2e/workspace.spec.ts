@@ -49,7 +49,7 @@ test("landing page workspace preview opens and closes without autoplay popups", 
   await page.goto("/");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page
-    .getByRole("button", { name: "Preview the workspace", exact: true })
+    .getByRole("button", { name: /Preview the workspace/ })
     .click();
   await expect(
     page.getByRole("dialog", { name: "Your coding workspace" }),
