@@ -2,10 +2,12 @@ export function SectionTitle({
   label,
   title,
   description,
+  as: Heading = "h2",
 }: {
   label: string;
   title: string;
   description?: string;
+  as?: "h1" | "h2";
 }) {
   return (
     <div className="section-title">
@@ -13,7 +15,7 @@ export function SectionTitle({
         <span className="label-line" />
         {label}
       </span>
-      <h2>{title}</h2>
+      <Heading>{title}</Heading>
       {description && <p>{description}</p>}
     </div>
   );

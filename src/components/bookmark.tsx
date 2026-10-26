@@ -1,41 +1,24 @@
 "use client";
-import { useSyncExternalStore } from "react";
 import { Bookmark as Icon } from "lucide-react";
-function subscribe(listener: () => void) {
-  window.addEventListener("bookmarks", listener);
-  window.addEventListener("storage", listener);
-  return () => {
-    window.removeEventListener("bookmarks", listener);
-    window.removeEventListener("storage", listener);
-  };
-}
-export function Bookmark({ slug }: { slug: string }) {
-  const saved = useSyncExternalStore(
-    subscribe,
-    () => {
-      try {
-        return localStorage.getItem(`gfgmiet:${slug}`) === "1";
-      } catch {
-        return false;
-      }
-    },
-    () => false,
-  );
+import { useLearning } from "./learning/provider";
+export function Bookmark({
+  slug,
+  title = "resource bookmark",
+}: {
+  slug: string;
+  title?: string;
+}) {
+  const l = useLearning(),
+    saved = l.state.bookmarkIds.includes(slug);
   return (
     <button
       className={`bookmark icon-button ${saved ? "saved" : ""}`}
-      aria-label={`${saved ? "Remove" : "Save"} resource bookmark`}
+      aria-label={`${saved ? "Unsave" : "Save"} ${title}`}
       aria-pressed={saved}
-      onClick={() => {
-        try {
-          localStorage.setItem(`gfgmiet:${slug}`, saved ? "0" : "1");
-          window.dispatchEvent(new Event("bookmarks"));
-        } catch {
-          /* Local bookmarks are optional when browser storage is unavailable. */
-        }
-      }}
+      disabled={!l.ready || l.pending}
+      onClick={() => void l.change("bookmarks", slug, !saved)}
     >
-      <Icon size={17} fill={saved ? "currentColor" : "none"} />
+      <Icon size={18} fill={saved ? "currentColor" : "none"} />
     </button>
   );
 }
