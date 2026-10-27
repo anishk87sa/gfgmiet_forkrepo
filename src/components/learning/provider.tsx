@@ -31,14 +31,22 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
     [message, setMessage] = useState("Loading your learning preferences…");
   const revision = useRef(0),
     busy = useRef(false),
+    recheckQueued = useRef(false),
+    reload = useRef<() => void>(() => {}),
     alive = useRef(true);
   useEffect(() => {
     alive.current = true;
     const controller = new AbortController();
     async function load() {
-      if (busy.current) return;
       const version = ++revision.current;
       setReady(false);
+      setState(emptyLearning());
+      setMessage("Checking your saved learning…");
+      if (busy.current) {
+        recheckQueued.current = true;
+        return;
+      }
+      recheckQueued.current = false;
       try {
         const r = await fetch("/api/learning/state", {
           cache: "no-store",
@@ -61,7 +69,11 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
             : "Learning stays in this browser until you choose to import it.",
         );
       } catch {
-        if (alive.current && !controller.signal.aborted) {
+        if (
+          alive.current &&
+          !controller.signal.aborted &&
+          version === revision.current
+        ) {
           setReady(false);
           setState(emptyLearning());
           setMessage(
@@ -70,6 +82,9 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
         }
       }
     }
+    reload.current = () => {
+      void load();
+    };
     void load();
     const visible = () => {
       if (document.visibilityState === "visible") void load();
@@ -79,6 +94,7 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
     document.addEventListener("visibilitychange", visible);
     return () => {
       alive.current = false;
+      reload.current = () => {};
       controller.abort();
       window.removeEventListener("pageshow", load);
       window.removeEventListener("storage", load);
@@ -94,7 +110,7 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
     if (!ready || busy.current) return;
     busy.current = true;
     setPending(true);
-    ++revision.current;
+    const version = ++revision.current;
     const previous = state;
     setState(next);
     try {
@@ -107,7 +123,7 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
         });
         const data = await r.json();
         if (!r.ok) throw new Error(data.message || "Could not save. Retry.");
-        if (!alive.current) return;
+        if (!alive.current || version !== revision.current) return;
         setState(data.state);
         setMessage("Saved to your account.");
         if (path === "progress" && (body as { completed?: boolean }).completed)
@@ -130,7 +146,7 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
           playInterfaceSound("complete");
       }
     } catch (e) {
-      if (alive.current) {
+      if (alive.current && version === revision.current) {
         setState(previous);
         setMessage(
           authenticated
@@ -142,7 +158,10 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
       }
     } finally {
       busy.current = false;
-      if (alive.current) setPending(false);
+      if (alive.current) {
+        setPending(false);
+        if (recheckQueued.current) reload.current();
+      }
     }
   }
   const change = (

@@ -19,7 +19,11 @@ export function CompareDialog({
   useEffect(() => {
     if (!open) return;
     const controller = new AbortController();
+    let generation = 0;
     async function load() {
+      const current = ++generation;
+      const isCurrent = () =>
+        !controller.signal.aborted && current === generation;
       setPending(true);
       setItems([]);
       setMessage("Checking current public visibility…");
@@ -30,7 +34,7 @@ export function CompareDialog({
         );
         const data = await r.json();
         if (!r.ok) throw new Error(data.message);
-        if (!controller.signal.aborted) {
+        if (isCurrent()) {
           setItems(data.items);
           setMessage(
             data.message ||
@@ -38,12 +42,12 @@ export function CompareDialog({
           );
         }
       } catch (e) {
-        if (!controller.signal.aborted)
+        if (isCurrent())
           setMessage(
             e instanceof Error ? e.message : "Comparison unavailable. Retry.",
           );
       } finally {
-        if (!controller.signal.aborted) setPending(false);
+        if (isCurrent()) setPending(false);
       }
     }
     void load();

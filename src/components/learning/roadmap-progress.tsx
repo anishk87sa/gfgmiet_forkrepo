@@ -10,17 +10,27 @@ export function RoadmapProgress({ roadmap }: { roadmap: Roadmap }) {
     summary = summarizeRoadmap(roadmap, l.state.completedIds);
   return (
     <>
-      <div className="roadmap-summary">
-        <strong>
-          {summary.completed} of {summary.total} milestones completed
-        </strong>
-        <span>{summary.percent}% · self-reported</span>
-        <progress
-          max={summary.total}
-          value={summary.completed}
-          aria-label="Roadmap completion"
-        />
-      </div>
+      {l.ready ? (
+        <div className="roadmap-summary">
+          <strong>
+            {summary.completed} of {summary.total} milestones completed
+          </strong>
+          <span>{summary.percent}% · self-reported</span>
+          <progress
+            max={summary.total}
+            value={summary.completed}
+            aria-label="Roadmap completion"
+          />
+        </div>
+      ) : (
+        <div className="roadmap-summary">
+          <strong>Saved progress not loaded</strong>
+          <span>
+            Your lessons remain available. No completion total is shown until
+            your saved state is confirmed.
+          </span>
+        </div>
+      )}
       <ol className="milestone-list">
         {roadmap.milestones.map((m, i) => (
           <li

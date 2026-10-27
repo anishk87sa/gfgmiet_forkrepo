@@ -17,24 +17,36 @@ export function ContinueLearning() {
             <article className="roadmap-card" key={r.slug}>
               <span className="eyebrow">{r.track}</span>
               <h2>{r.title}</h2>
-              <progress
-                max={p.total}
-                value={p.completed}
-                aria-label={`${r.title} completion`}
-              />
-              <span>
-                {p.completed}/{p.total} milestones · {p.percent}%
-              </span>
-              <p>
-                {next
-                  ? `Next: ${next.title}`
-                  : "All current milestones complete. Time to put them to work."}
-              </p>
+              {l.ready ? (
+                <>
+                  <progress
+                    max={p.total}
+                    value={p.completed}
+                    aria-label={`${r.title} completion`}
+                  />
+                  <span>
+                    {p.completed}/{p.total} milestones · {p.percent}%
+                  </span>
+                  <p>
+                    {next
+                      ? `Next: ${next.title}`
+                      : "All current milestones complete. Time to put them to work."}
+                  </p>
+                </>
+              ) : (
+                <p>
+                  Saved progress not loaded. You can still explore every lesson.
+                </p>
+              )}
               <Link
                 className="button secondary"
-                href={`/roadmaps/${r.slug}${next ? "#" + next.id : ""}`}
+                href={`/roadmaps/${r.slug}${l.ready && next ? "#" + next.id : ""}`}
               >
-                {p.completed ? "Continue learning" : "Start the roadmap"}
+                {!l.ready
+                  ? "Explore the roadmap"
+                  : p.completed
+                    ? "Continue learning"
+                    : "Start the roadmap"}
               </Link>
             </article>
           );
