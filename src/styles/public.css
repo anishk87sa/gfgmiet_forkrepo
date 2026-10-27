@@ -548,7 +548,7 @@ summary::-webkit-details-marker {
   position: absolute;
   right: 40px;
   top: 48px;
-  color: #6dbb8233;
+  color: #68836f;
   font-size: 120px;
   font-family: var(--heading);
   letter-spacing: -0.1em;
@@ -678,7 +678,7 @@ summary::-webkit-details-marker {
   align-items: center;
   justify-content: center;
   background: #1a2820;
-  color: #65816f;
+  color: var(--muted);
 }
 .portrait-number {
   position: absolute;
@@ -1039,7 +1039,7 @@ summary::-webkit-details-marker {
   font-size: 10px;
   margin-bottom: 12px;
 }
-.path-main-card h3 {
+.path-main-card h2 {
   font-size: 31px;
   letter-spacing: -0.04em;
 }
@@ -1314,7 +1314,7 @@ summary::-webkit-details-marker {
     padding: 24px;
     min-height: 330px;
   }
-  .path-main-card h3 {
+  .path-main-card h2 {
     font-size: 28px;
   }
   .path-main-card > p {

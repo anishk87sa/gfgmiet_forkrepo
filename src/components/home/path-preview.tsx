@@ -92,7 +92,7 @@ export function PathPreview() {
               <span className="pill neutral">{item.tag}</span>
             </div>
             <span className="micro-label">{item.label}</span>
-            <h3>{item.title}</h3>
+            <h2>{item.title}</h2>
             <p>{item.text}</p>
             <div className="path-topics">
               {item.topics.map((t) => (

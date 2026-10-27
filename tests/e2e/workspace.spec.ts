@@ -48,9 +48,7 @@ test("landing page workspace preview opens and closes without autoplay popups", 
 }) => {
   await page.goto("/");
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page
-    .getByRole("button", { name: /Preview the workspace/ })
-    .click();
+  await page.getByRole("button", { name: /Preview the workspace/ }).click();
   await expect(
     page.getByRole("dialog", { name: "Your coding workspace" }),
   ).toBeVisible();
@@ -163,14 +161,31 @@ test("organizer queue is discoverable only inside organizer workspaces", async (
   ).toHaveCount(0);
 });
 
-
-test("production never serves the sample student workspace", async ({request}) => {
-  test.skip(!process.env.BASE_URL, "Verify against a production build or hosted site");
-  const response = await request.get("/preview/workspace");
-  expect(response.status()).toBe(404);
-  expect(await response.text()).not.toContain("demo_student");
+test("production never serves the sample student workspace", async ({
+  request,
+}) => {
+  test.skip(
+    !process.env.BASE_URL,
+    "Verify against a production build or hosted site",
+  );
+  for (const path of ["/preview/workspace", "/preview/leaderboard"]) {
+    const response = await request.get(path);
+    expect(response.status()).toBe(404);
+    expect(await response.text()).not.toMatch(/demo_student|sample_one/);
+  }
 });
 
-test("workspace offers truthful rank and learning cards with accessible saved values",async({page})=>{
- test.skip(!!process.env.BASE_URL);await page.goto("/preview/workspace");await expect(page.getByText("CAMPUS RANK",{exact:true})).toBeVisible();await expect(page.getByText("LEARNING PROGRESS",{exact:true})).toBeVisible();await page.getByText("View saved values",{exact:true}).click();await expect(page.getByRole("table",{name:"Daily saved snapshots in UTC"})).toBeVisible();
+test("workspace offers truthful rank and learning cards with accessible saved values", async ({
+  page,
+}) => {
+  test.skip(!!process.env.BASE_URL);
+  await page.goto("/preview/workspace");
+  await expect(page.getByText("CAMPUS RANK", { exact: true })).toBeVisible();
+  await expect(
+    page.getByText("LEARNING PROGRESS", { exact: true }),
+  ).toBeVisible();
+  await page.getByText("View saved values", { exact: true }).click();
+  await expect(
+    page.getByRole("table", { name: "Daily saved snapshots in UTC" }),
+  ).toBeVisible();
 });

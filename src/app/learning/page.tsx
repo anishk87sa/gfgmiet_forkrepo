@@ -10,7 +10,7 @@ export default async function Page() {
   const member = await requireMember("/learning");
   return (
     <WorkspaceShell member={member} active="learning">
-      <section className="learning-workspace">
+      <main id="main" className="learning-workspace">
         <span className="eyebrow">ONE STEP AT A TIME</span>
         <h1>Pick up where you left off.</h1>
         <p>
@@ -21,7 +21,7 @@ export default async function Page() {
           <LearningStatus />
           <ContinueLearning />
         </LearningProvider>
-      </section>
+      </main>
     </WorkspaceShell>
   );
 }

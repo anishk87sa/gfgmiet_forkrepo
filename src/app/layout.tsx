@@ -1,12 +1,24 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/geist";
-import "@fontsource-variable/plus-jakarta-sans";
+import localFont from "next/font/local";
 import "@/styles/tokens.css";
 import "./globals.css";
 import "@/styles/public.css";
 import "@/styles/workspace.css";
 import "@/styles/learning.css";
 import { SiteFrame } from "@/components/site-frame";
+
+const geist = localFont({
+  src: "../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
+  variable: "--font-geist",
+  display: "swap",
+  weight: "100 900",
+});
+const jakarta = localFont({
+  src: "../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",
+  variable: "--font-jakarta",
+  display: "swap",
+  weight: "200 800",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gfgmiet.vercel.app"),
@@ -25,7 +37,11 @@ export const metadata: Metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${geist.variable} ${jakarta.variable}`}
+    >
       <body>
         <a className="skip-link" href="#main">
           Skip to content

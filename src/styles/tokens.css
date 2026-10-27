@@ -14,8 +14,8 @@
   --secondary: #b9c7bd;
   --warning: #f5c66a;
   --error: #ff9a9a;
-  --font: "Geist Variable", Arial, sans-serif;
-  --heading: "Plus Jakarta Sans Variable", "Geist Variable", sans-serif;
+  --font: var(--font-geist), Arial, sans-serif;
+  --heading: var(--font-jakarta), var(--font-geist), sans-serif;
   --radius: 24px;
   --shadow: 0 12px 32px #00000024;
 }
