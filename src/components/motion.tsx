@@ -13,12 +13,12 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduced ? false : { y: 18 }}
+      initial={reduced ? false : { y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{
-        duration: reduced ? 0 : 0.55,
-        delay,
+        duration: reduced ? 0 : 0.44,
+        delay: Math.min(delay, 0.28),
         ease: [0.2, 0.75, 0.25, 1],
       }}
     >

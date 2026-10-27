@@ -1,4 +1,5 @@
 "use client";
+import { playInterfaceSound } from "@/lib/interface-sounds";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import {
   emptyLearning,
@@ -109,6 +110,8 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
         if (!alive.current) return;
         setState(data.state);
         setMessage("Saved to your account.");
+        if (path === "progress" && (body as { completed?: boolean }).completed)
+          playInterfaceSound("complete");
         if (importing) {
           try {
             writeLocalLearning(localStorage, emptyLearning());
@@ -123,6 +126,8 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
         writeLocalLearning(localStorage, next);
         setLocal(next);
         setMessage("Saved in this browser.");
+        if (path === "progress" && (body as { completed?: boolean }).completed)
+          playInterfaceSound("complete");
       }
     } catch (e) {
       if (alive.current) {

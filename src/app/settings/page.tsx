@@ -1,3 +1,4 @@
+import { SoundToggle } from "@/components/preferences/sound-toggle";
 import { ImportPanel } from "@/components/workspace/import-panel";
 import { getImportStatus } from "@/lib/gfg/imports";
 import { WorkspaceShell } from "@/components/workspace/shell";
@@ -54,6 +55,10 @@ export default async function Page({
             {params.error.slice(0, 180)}
           </div>
         )}
+        <section className="content-panel">
+          <h2>Interface preferences</h2>
+          <SoundToggle />
+        </section>
         <section className="content-panel">
           <h2>Profile and public visibility</h2>
           <p>
