@@ -1,4 +1,15 @@
 {
-  "crons": [{ "path": "/api/cron/gfg", "schedule": "15 3 * * *" }],
-  "regions": ["bom1"]
+  "crons": [
+    {
+      "path": "/api/cron/gfg",
+      "schedule": "15 3 * * *"
+    }
+  ],
+  "regions": [
+    "bom1"
+  ],
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": false
+  }
 }

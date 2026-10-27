@@ -29,3 +29,13 @@ Supabase `bzrgpcokupledlqlvkxn`; Google `nomadic-groove-512418-b7`; Vercel `prj_
 - Public support changed by explicit user instruction to `gfg.campus.body.miet@gmail.com`; it replaces the campus-address eligibility requirement. Private administrator remains separate.
 - Google project was reverified in Cloud Resource Manager under display name GFG MIET. New support Gmail was not signed into Chrome; Google is awaiting owner password/verification in a handoff tab. No password/code requested in chat.
 - User has no confirmed GFG provider authorization and requests an alternative. Add reviewed student-supplied complete snapshot import with visible Verified import provenance; automatic adapter remains gated. Manual verification and genuine college login remain required.
+
+## Current checkpoint —27 October2026
+
+The rows above retain their original baseline timing. Current public support is gfg.campus.body.miet@gmail.com. Google branding/client/provider and exact production/controlled-test callbacks are configured; the user-approved External audience is In production. Supabase public settings confirm Google enabled, email/password and anonymous providers disabled. One real verified MIET Google identity completed admission. The private-admin and outside-domain genuine flows remain pending.
+
+Independent code review completed; all important findings fixed with delayed-response regressions.94 unit/SQL tests and48 browser tests pass; optimized build/lint/types pass. All5 reviewed additive migrations are applied and compatibility/grants checked. Current original production deployment and encrypted backup evidence are in video-redesign-release.md.
+
+The first genuine GFG account's control and matching email were checked in the consented live settings view. Its26 score/17 complete solved entries are prepared for reviewed import; no trusted stats/rank is claimed until the authenticated organizer workflow passes. Automatic provider reads stay disabled. Real private learning persistence, visibility/opt-out, second-account isolation, private workspace performance and final200% zoom/release smoke evidence are still pending. Public mobile Lighthouse is96/100/CLS0; LCP~2.8s misses the2.5s target and is disclosed.
+
+User's latest hosting choice keeps this release on Hobby without ads. Ad monetization is deferred; no paid hosting was activated. No new application release has been promoted.

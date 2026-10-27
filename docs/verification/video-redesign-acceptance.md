@@ -26,3 +26,12 @@ Checked 27 October 2026. Implementation branch `codex/video-redesign-build`; ori
 The optional sound implementation uses original Web Audio tones. Source-video soundtracks were not copied; their audio was not auditioned. Source videos and frame captures remain local and excluded from Git/deployment.
 
 Latest hosting steering: user chose to keep Vercel Hobby after clarifying ad revenue. This release is therefore ad-free; no ad network, billing upgrade or new hosting service is configured. Vercel's commercial-use restriction prevents an ad-revenue release on Hobby: https://vercel.com/docs/limits/fair-use-guidelines#commercial-usage .
+
+## Post-review checkpoint
+
+- Fresh independent whole-branch review completed; all3 Important findings and the false-zero summary finding (regraded Important) fixed with six browser regressions. See video-redesign-review.md.
+- Current full unit/SQL suite:94 passed,1 deliberate live-provider skip. Full development browser suite:48 passed,1 production-fixture check skipped there; that production-only check passed separately against an optimized build. Lint/types/build passed after fixes.
+- All5 additive migrations applied and hosted grants/compatibility reads verified. The earlier public API503 is resolved; both existing production and local new public endpoints return200.
+- One genuine verified MIET Google identity completed admission. Its live GFG account is d1vyom. The consented account-edit view showed a read-only email matching the admitted MIET identity and the same account handle; only verification outcomes were retained. No email-settings screenshot was saved.
+- Normal first-party GFG UI showed score26 and17 solved problems (Basic11/Easy6); all17 problem links were visible and a complete snapshot JSON was prepared locally. It is not yet an approved import or a public leaderboard row. The native Windows action-time confirmation and genuine private administrator sign-in are pending.
+- No new hosting service, ad integration or billing plan was enabled. Production readiness flags remain unchanged; only the controlled local process used AUTH_READY=true for the real sign-in test.
