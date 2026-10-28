@@ -13,8 +13,8 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduced ? false : { y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={false}
+      whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: [12, 0] }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{
         duration: reduced ? 0 : 0.44,

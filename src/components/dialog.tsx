@@ -49,8 +49,8 @@ export function Dialog({
         initial={false}
         animate={{
           opacity: open ? 1 : 0,
-          x: !reduced && drawer && !open ? 8 : 0,
-          y: !reduced && !drawer && !open ? 8 : 0,
+          x: !reduced && drawer && open ? [8, 0] : 0,
+          y: !reduced && !drawer && open ? [8, 0] : 0,
         }}
         transition={{ duration: reduced ? 0 : 0.24 }}
       >

@@ -59,6 +59,9 @@ test("quick navigation and learning stay silent even with an old enabled sound p
 test("reduced motion keeps essential content and navigation usable", async ({
   page,
 }) => {
+  const errors: string[] = [];
+  page.on("console", message => {if(message.type()==="error")errors.push(message.text());});
+  page.on("pageerror", error => errors.push(error.message));
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -70,4 +73,5 @@ test("reduced motion keeps essential content and navigation usable", async ({
   await expect(
     page.getByRole("button", { name: "Open quick navigation", exact: true }),
   ).toBeFocused();
+  expect(errors).toEqual([]);
 });
