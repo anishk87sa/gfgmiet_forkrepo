@@ -35,3 +35,23 @@ Latest hosting steering: user chose to keep Vercel Hobby after clarifying ad rev
 - One genuine verified MIET Google identity completed admission. Its live GFG account is d1vyom. The consented account-edit view showed a read-only email matching the admitted MIET identity and the same account handle; only verification outcomes were retained. No email-settings screenshot was saved.
 - Normal first-party GFG UI showed score26 and17 solved problems (Basic11/Easy6); all17 problem links were visible and a complete snapshot JSON was prepared locally. It is not yet an approved import or a public leaderboard row. The native Windows action-time confirmation and genuine private administrator sign-in are pending.
 - No new hosting service, ad integration or billing plan was enabled. Production readiness flags remain unchanged; only the controlled local process used AUTH_READY=true for the real sign-in test.
+
+## Latest verified checkpoint —28 October2026
+
+This section supersedes the historical pending states above; it does not certify a Vercel launch.
+
+| Check | Actual environment | Current evidence |
+|---|---|---|
+| Full automated checks | Local application / Vitest / PGlite / Chromium |94 passed,2 deliberate opt-in skips;48 browser passed,1 production-only skip on dev; build/lint/types passed |
+| Hosted ranking RPC | Existing Supabase Data API |1 opt-in test passed; observed error21000 before the safeupdate fix; practice totals unchanged |
+| Genuine student and organizer admission | Real Google identities, local application, hosted Supabase |1 MIET student and1 private allowlisted organizer; distinct sessions and membership; student has no organizer navigation |
+| GFG connection and import | Consented first-party GFG view + genuine student/organizer UI |Both checks verified; all17 source problems reviewed; score26, solved17; one approved import/audit; retained payload cleared |
+| Public ranking/comparison | Anonymous local application → hosted Supabase |Score and solved endpoints200/no-store, Verified import26/17, rank1/1; administrator excluded; no private fields |
+| Private learning isolation | Genuine organizer and student sessions → hosted Supabase |Organizer's milestone persisted after reload; student's separate profile remained0/40; organizer marker then restored to zero and verified after reload/database read |
+| Actual200% zoom | Native Chrome, genuine student profile |Chrome200% label and responsive bottom navigation observed; remaining scroll/control inspection pending |
+| Outside-domain denial | Genuine Google flow |Owner attempting another already-signed-in account; campus-body Gmail2-step verification unavailable; no bypass |
+| Public opt-out/restore, bookmark persistence, full hosted cleanup | Genuine sessions |Still pending; no real retained account was deleted |
+| Private production-route budgets | Authenticated production application |Still pending; no sign-in redirect is counted as a dashboard benchmark |
+| Release | Existing Vercel project |Held; original alias/main unchanged, exact production acceptance not yet run |
+
+Hosted applied version for the final ranking repair is20261027172846. The source/ownership/email checks and reviewed import are genuine; routine adapter tests remain mocks and automated provider syncing remains disabled.

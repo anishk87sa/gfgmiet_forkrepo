@@ -39,3 +39,15 @@ Independent code review completed; all important findings fixed with delayed-res
 The first genuine GFG account's control and matching email were checked in the consented live settings view. Its26 score/17 complete solved entries are prepared for reviewed import; no trusted stats/rank is claimed until the authenticated organizer workflow passes. Automatic provider reads stay disabled. Real private learning persistence, visibility/opt-out, second-account isolation, private workspace performance and final200% zoom/release smoke evidence are still pending. Public mobile Lighthouse is96/100/CLS0; LCP~2.8s misses the2.5s target and is disclosed.
 
 User's latest hosting choice keeps this release on Hobby without ads. Ad monetization is deferred; no paid hosting was activated. No new application release has been promoted.
+
+## Current checkpoint —28 October2026
+
+The earlier baseline rows are historical, not current blockers. Support eligibility, Google configuration and the genuine MIET and private-organizer admission paths passed. The actual organizer approved the expressly authorized d1vyom connection and complete import through the application: score26, solved17, Basic11/Easy6, all17 problem records. The public opt-in is saved, both ranking modes and comparison publish the Verified import provenance, and the administrator is excluded from student ranks. No automated GFG request was enabled.
+
+The organizer's temporary learning milestone survived reload while the student's separate profile showed0/40. The temporary milestone was then unchecked through the genuine organizer session; a further reload and hosted read confirmed zero learning checkpoints for both accounts. Source score26/solved17 remained unchanged.
+
+Hosted Data API acceptance exposed pg-safeupdate error21000 in the derived ranking-cache rebuild. The opt-in HTTP regression failed before and passed after the explicit whole-cache predicate fix; no safeguard was disabled. Hosted migration version20261027172846 corresponds to local20261027172737_rank_cache_safeupdate.sql.
+
+Fresh checks on28 October:94 unit/SQL passed,2 deliberately opt-in tests skipped in the ordinary suite; hosted rank check passed separately;48 browser tests passed with1 production-only check skipped on development. Build/lint/types passed. Original production alias and main remain unchanged.
+
+Still pending: genuine outside-domain rejection (owner trying an available signed-in account), real privacy opt-out/restore, broader hosted learning/bookmark persistence, exact private-workspace performance measurements, completion of zoom/design QA, destructive-account checks only with a designated disposable identity, and staged Vercel acceptance. Full automatic syncing remains outside the approved reviewed-import alternative and is disabled. These are not silently marked passed by the local test suite.
