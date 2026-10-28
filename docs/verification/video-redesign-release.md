@@ -1,6 +1,6 @@
 # Release rollback and controlled-test record
 
-Status: reviewed-import redesign released and verified28 October2026 within the coverage below. Live alias: https://gfgmiet.vercel.app . Runtime merge commit: `85c4fc8c33e28c29d7f276e21a0c2a371269cb09`. Historical held-release checkpoints below predate promotion. Baseline/rollback app commit: `c408de14ea63526c281c3a132555d18335b7f441`.
+Status: reviewed-import redesign released and verified28 October2026, with the user-requested audio removal follow-up below. Live alias: https://gfgmiet.vercel.app . Current runtime merge commit: `37d960be1e2be2ee20b5867778cd979a2d0b5be6`. Historical held-release checkpoints predate promotion. Original baseline: `c408de14ea63526c281c3a132555d18335b7f441`; the current rollback point is the preceding verified redesign deployment `dpl_8Ha6aaGue9rryoBUMvZschtWLomN`.
 
 - Keep `AUTH_READY=false` in production until genuine identity acceptance. Keep `GFG_SYNC_ENABLED=false` unless supported provider access is established.
 - Reviewed imports are a separate provenance-labelled path; they require both profile-control and matching-email verification plus organizer review of the complete submitted data.
@@ -66,3 +66,13 @@ Post-release evidence documentation may advance `main` beyond the runtime merge 
 ## Execution decisions and limits
 
 Work used the requested branch in the existing checkout, preserving its configured runtime. Independent code review preceded hosted migrations; all important findings were fixed with regressions. Visual/video fidelity was checked by the builder, not independently certified, and source audio was not auditioned or copied. The launch uses approved organizer-reviewed imports with automatic provider fetching disabled. Hosting stays on the existing ad-free Hobby/Supabase Free services; monetization is deferred. Retained real accounts were preserved; destructive relink/deletion checks used local SQL/API fixtures because no disposable identity was designated. Homepage LCP~2.8s remains a disclosed soft-target miss after font/preload optimization, despite performance96/accessibility100 and passing payload budgets. Private Lighthouse scores use an authentic unlinked organizer with storage preserved, not cold/populated-student guarantees. Canonical OAuth/PKCE origins were preserved: staged public checks preceded promotion and real hosted identity acceptance followed on the canonical hostname. No deferred minor code-review finding remains; the false-zero item was regraded Important and fixed.
+
+## Follow-up: interface sounds removed
+
+The owner's direct request removed the audio feature entirely, superseding the earlier optional-sound requirement. Settings no longer has the empty Interface preferences panel, quick navigation has no sound toggle, and navigation/learning have no playback hooks. The utility/component, styles and3obsolete audio-unit cases were deleted; old browser opt-ins are inert.
+
+TDD evidence: the revised browser case first failed on the existing control and audio initialization during navigation and completion. After deletion,7targeted navigation/learning browser cases and91unit/SQL cases passed, with2deliberate opt-in skips; lint/types/build passed. Direct diff review confirmed only the intended feature removal. No new independent review is claimed for this small follow-up.
+
+Feature `ff7c122` on `codex/remove-interface-sounds` was merged into main as `37d960be1e2be2ee20b5867778cd979a2d0b5be6`. Exact existing-project deployment `dpl_55G3U1kv4zudwfnfedn46f9tezG3` (`https://gfgmiet-kpi3hm50f-team-divyom.vercel.app`) reached READY; project/SHA, staged homepage and real ranking were checked before promotion.2live browser cases then passed: no sound control or AudioContext attempt despite an old enabled preference, and working reduced-motion navigation. No member data, authentication configuration, service plan or database was changed.
+
+Current rollback command: `vercel rollback dpl_8Ha6aaGue9rryoBUMvZschtWLomN --scope team-divyom --yes`. This restores the preceding verified redesign build; it does not reset data. Raw RED/GREEN/build/live logs are retained under ignored `output/remove-sounds-*` paths.
