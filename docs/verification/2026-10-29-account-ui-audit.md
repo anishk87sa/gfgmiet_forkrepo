@@ -21,3 +21,9 @@ Tasks1–3 are implemented with RED/GREEN regressions for the findings above. A 
 Further reproduced issues: GFG lookup failures offered a new-link form; organizer accounts offered student onboarding; saved connected dialogs repeated verification instructions; tablet navigation disappeared; unloaded learning looked empty. These were corrected without relaxing admission/ownership/email checks. Off-page comparison selections can now be cleared.
 
 Local verification:135 unit/SQL passed,2 opt-in skips;58 browser passed,1 production-only skip. Fresh production build:24 browser passed,4 development-only skips; lint/types/build passed. Fifteen linked public routes returned200; home payload195.91KiB gzip JS/55.42KiB fonts. Mocked membership/cookie rotation is not a genuine hosted expiry or real Google admission test. Private sample routes must remain404 in production. No account-provider configuration, GFG automation, billing or service plan change is included.
+
+## Independent review and correction
+
+Independent read-only review of `b55210e..eea9f65` found one Important regression and no Critical issue: an unsuccessful membership deletion returned an active member to `/join?error=...`, where the new returning-member redirect discarded the error. Failed or unconfirmed deletion now returns to settings with its alert; successful deletion still goes to the public join page. Two regression cases failed before the correction, then the full suite passed138 tests (2 opt-in skips). No genuine deletion was performed. Existing account-deletion internals outside this redirect are unchanged.
+
+The reviewer set aside genuine Google/cookie-expiry/provider-outage acceptance (mocks cannot prove it), pixel fidelity (covered separately in design QA), and unchanged deletion internals. These are evidence limits, not relaxed admission rules. One review correction pass was completed; no recurring reviewer loop.
