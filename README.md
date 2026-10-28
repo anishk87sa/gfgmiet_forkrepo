@@ -15,7 +15,7 @@ The target is 3,000+ registered students, checked with a 5,000-profile local dat
 - College Google OAuth is configured and production uses `AUTH_READY=true` after real admission checks. New checkouts keep the safe `false` default until their provider/callback configuration is verified. Public support is `gfg.campus.body.miet@gmail.com`; it is separate from the private administrator.
 - GFG updates use complete student-submitted snapshots reviewed by an organizer. Independent profile-control and matching-college-email checks remain mandatory. Accepted totals/problems show **Verified import** provenance and review time; public usernames or unchecked browser totals are not proof.
 - `GFG_SYNC_ENABLED=false`: automatic provider requests remain disabled pending authorized GFG access. No passwords, session cookies or private account exports are collected. Public ranking compares participating opt-in students by GFG coding score or solved count, with equal primary metrics sharing ranks.
-- Courses link to original providers. The four roadmaps have 40 self-reported milestones in total; private progress/bookmarks never alter GFG scores or public ranks. Interface sounds are optional and off by default.
+- Courses link to original providers. The four roadmaps have 40 self-reported milestones in total; private progress/bookmarks never alter GFG scores or public ranks.
 - Team portraits and names are explicit preview slots awaiting approved content. No student scores, names, event photos or future event details are fabricated.
 
 ## Local development

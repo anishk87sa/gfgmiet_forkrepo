@@ -4,8 +4,6 @@ import Link from "next/link";
 import { Search, ArrowUpRight } from "lucide-react";
 import { roadmaps } from "@/content/roadmaps";
 import { Dialog } from "./dialog";
-import { SoundToggle } from "./preferences/sound-toggle";
-import { playInterfaceSound } from "@/lib/interface-sounds";
 const pages = [
   { title: "Community home", url: "/" },
   { title: "Your workspace", url: "/dashboard" },
@@ -25,7 +23,6 @@ export function QuickNavigation() {
   function show() {
     setQuery("");
     setOpen(true);
-    playInterfaceSound("select");
   }
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -39,7 +36,6 @@ export function QuickNavigation() {
       e.preventDefault();
       setQuery("");
       setOpen(true);
-      playInterfaceSound("select");
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
@@ -75,10 +71,7 @@ export function QuickNavigation() {
               <Link
                 key={p.url}
                 href={p.url}
-                onClick={() => {
-                  setOpen(false);
-                  playInterfaceSound("select");
-                }}
+                onClick={() => setOpen(false)}
               >
                 {p.title}
                 <ArrowUpRight size={17} />
@@ -88,7 +81,6 @@ export function QuickNavigation() {
         {!pages.some((p) =>
           p.title.toLowerCase().includes(query.toLowerCase()),
         ) && <p>No matching pages. Try another word.</p>}
-        <SoundToggle />
       </Dialog>
     </>
   );
