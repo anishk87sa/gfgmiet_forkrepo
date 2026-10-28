@@ -55,3 +55,18 @@ This section supersedes the historical pending states above; it does not certify
 | Release | Existing Vercel project |Held; original alias/main unchanged, exact production acceptance not yet run |
 
 Hosted applied version for the final ranking repair is20261027172846. The source/ownership/email checks and reviewed import are genuine; routine adapter tests remain mocks and automated provider syncing remains disabled.
+
+### Additional genuine checks
+
+- Public privacy: the owner delegated the test. The genuine student unchecked/saved public visibility. Both rank modes and comparison returned200/no-store with no d1vyom entry, while the private26/17 source snapshot remained. The same real UI then restored the approved opt-in; all three public responses returned26/17 and rank1. No administrator was ranked.
+- Bookmark persistence: the genuine organizer saved CS50x, reloaded and saw Unsave CS50x. Hosted counts were organizer1/student0. It was then unsaved and reloaded; final hosted bookmark/checkpoint counts were both zero. No temporary learning data remains.
+- Private-route asset budget: authentic unlinked organizer `/dashboard` on the optimized local production build loaded345.86KiB gzip-equivalent external JS and55.42KiB fonts, below450/120KiB. DOM-observed asset paths were measured from public static responses without exporting authentication material. This is a desktop asset measurement, not a mobile Lighthouse score or a populated-student rendering benchmark.
+- Reference-led design QA passed; root `design-qa.md` records both source frames, matched CSS viewports, actual screenshot density differences, content adaptations and mobile evidence. The original screenshot-led release record is historical and does not certify a new deployment.
+
+### Authenticated mobile Lighthouse
+
+Three successful native Chrome audits of the real organizer `/dashboard` on the optimized local production server: performance95/98/98, accessibility100/100/100, LCP1479.5/846.947/786.852ms, CLS0/0/0. Median performance98 and LCP846.947ms. No runtime audit error or redirect to sign-in. Evidence: ignored `output/video-redesign/lighthouse-private-{1,2,3}.json`, exported directly through Chrome's report UI; no cookies or credentials were exported.
+
+Lighthouse13.4.1, Chrome155, Windows/AMD Ryzen5 8645HS; mobile412×823/device scale1.75, simulated150msRTT/1638.4Kbps/4×CPU slowdown. Clear storage was off (`disableStorageReset=true`) to preserve the genuine session, so these are storage-preserving/warm-context measurements, not cold-browser scores. They are an unlinked organizer workspace, not a worst-case populated student benchmark. The prior controlled-tab attempt stalled at about:blank and is excluded. The public-home audit used Lighthouse13.5.0 with its separate default conditions; do not compare the two as identical cold-start measurements. No field INP claim is made.
+
+Actual200% native Chrome acceptance completed on the genuine student profile: layout reflowed to bottom navigation; More opened the readable Profile/Settings/Help/Sign out drawer, Escape closed it, and100% zoom was restored. The IAB viewport override was reset. No account deletion or relink was performed on retained real identities; local transactional SQL/API tests cover their destructive semantics, and a disposable-account hosted run remains unavailable rather than silently claimed.
