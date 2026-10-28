@@ -35,3 +35,7 @@ Follow-up polish: no P3 change is required for this visual pass. Team portraits 
 final result: passed
 
 This report supersedes the previous screenshot-led redesign QA. Its earlier release evidence remains available in `c408de1:design-qa.md` and is not evidence of deploying this video redesign.
+
+## Hosted visual acceptance
+
+Runtime merge85c4fc8 was staged/tested and promoted as `dpl_8Ha6aaGue9rryoBUMvZschtWLomN` on28 October2026. Public live Chromium PNG captures `output/video-redesign/live-desktop.png` (1440×1024), `live-mobile.png` (390×844) and `live-comparison.png` (1280×900) were opened and inspected. These formal application renders used reduced motion, actual hosted responses and no mocked metrics. The comparison shows the one genuine26/17Verified import, not invented additional students. Direct IAB captures are also retained as JPEG1425×1013 and375×811 at requested1440×1024/390×844CSSviewports; the PNGs provide the clearer density-normalized evidence.17hosted public browser checks passed with no serious/critical axe findings on checked routes. No actionable visual P0/P1/P2 finding remains.

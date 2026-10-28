@@ -75,3 +75,7 @@ The owner reported that the other genuine non-MIET Google account was refused. T
 | Vercel hosted application acceptance | Release-stage check; stage exact production build without public alias, test it, promote only if it passes |
 
 The approved26 October import amendment governs the GFG launch scope; this is not an automatic GFG integration launch. Staging without assigning the public domain is the necessary release verification step, not permission to skip hosted admission or smoke checks. Roll back/hold if staged critical checks fail.
+
+## Promotion checkpoint
+
+The exact tested merge85c4fc8 was staged as `dpl_8Ha6aaGue9rryoBUMvZschtWLomN`;25staged checks passed before promotion. Alias points to that same build.13canonical smoke checks and17hosted public browser tests passed. Real hosted organizer admission and private learning writes passed and were cleaned up; the owner confirmed real hosted MIET profile sign-in, corroborated by protected profile200 requests and a fresh student Auth session. Student direct UI capture was unavailable through the minimized-window helper and is not claimed. Genuine organizer logout passed through the fresh handed-over tab: `/admin` redirected to sign-in and organizer Auth sessions became0. No critical app defect was observed and the bounded runtime error scan was empty. Release coverage is complete within the explicitly documented destructive-test/provider/performance limits; rollback and precise evidence are recorded.
