@@ -2,6 +2,7 @@ import {expect,test} from "vitest";
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
 import {LeaderboardBoard} from "@/components/leaderboard/board";
+import {AccountNotice} from "@/components/leaderboard/account-notice";
 const result={items:[],nextCursor:null,oldestUpdatedAt:null,latestUpdatedAt:null};
 test.each([
  [{kind:"member",connection:"verified",publicVisible:false,hasSnapshot:true,rank:null},"Manage visibility"],
@@ -14,4 +15,7 @@ test.each([
  const html=renderToStaticMarkup(createElement(LeaderboardBoard,{result,order:"score",account}));
  expect(html).toContain(label);expect(html).not.toContain("Connect your GFG account");
  expect(html).not.toContain("Join the community");
+});
+test("guests can read ranking data without a redundant account-status panel",()=>{
+ expect(AccountNotice({account:{kind:"guest"}})).toBeNull();
 });

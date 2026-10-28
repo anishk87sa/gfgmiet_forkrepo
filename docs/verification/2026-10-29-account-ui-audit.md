@@ -13,3 +13,11 @@ Current audit:29 October2026, baseline `b55210e`. Private video decoded again (1
 Screenshots alone do not establish accessibility or authenticated behavior. Scope is an evidence-led pass over account/navigation, ranking, learning and responsive UI, not a promise that no unknown defect exists. Existing GFG automation remains disabled, sound stays removed, all real account data is preserved, and no billing/schema change is planned.
 
 Primary auth reference: https://supabase.com/docs/guides/auth/server-side/advanced-guide . The changelog was fetched; current hosted TLS notices do not require changes to this Node24 client. Existing private service-only RLS/index advisories are not a reason to relax policies or delete indexes.
+
+## Implementation evidence
+
+Tasks1–3 are implemented with RED/GREEN regressions for the findings above. A minimal private/no-store session probe updates public account actions; signed-in join/sign-in/start routes return to the requested safe destination without repeating OAuth. Temporary service failures retain retryable sessions and do not claim the student is unlinked. Public leaderboard guidance distinguishes organizers, visibility, verification and saved snapshots. Same-handle resubmissions preserve approval rather than restarting verification. No database change or real account mutation was required.
+
+Further reproduced issues: GFG lookup failures offered a new-link form; organizer accounts offered student onboarding; saved connected dialogs repeated verification instructions; tablet navigation disappeared; unloaded learning looked empty. These were corrected without relaxing admission/ownership/email checks. Off-page comparison selections can now be cleared.
+
+Local verification:135 unit/SQL passed,2 opt-in skips;58 browser passed,1 production-only skip. Fresh production build:24 browser passed,4 development-only skips; lint/types/build passed. Fifteen linked public routes returned200; home payload195.91KiB gzip JS/55.42KiB fonts. Mocked membership/cookie rotation is not a genuine hosted expiry or real Google admission test. Private sample routes must remain404 in production. No account-provider configuration, GFG automation, billing or service plan change is included.

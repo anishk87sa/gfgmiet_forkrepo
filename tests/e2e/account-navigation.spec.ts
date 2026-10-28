@@ -57,3 +57,9 @@ test("the connected-profile dialog explains the saved connection rather than sta
  await expect(dialog.getByText("Your GFG connection is verified.",{exact:true})).toBeVisible();
  await expect(dialog.getByText("Verify your profile",{exact:true})).toHaveCount(0);
 });
+test("unloaded workspace learning is not presented as an empty learning history",async({page})=>{
+ test.skip(!!process.env.BASE_URL);await page.goto('/preview/workspace');
+ const card=page.locator('.workspace-stat').filter({hasText:'LEARNING PROGRESS'});
+ await expect(card).toContainText('Not loaded');await expect(card).not.toContainText('Choose a path');
+ await expect(page.getByRole('link',{name:'Check saved learning',exact:true})).toHaveAttribute('href','/learning');
+});

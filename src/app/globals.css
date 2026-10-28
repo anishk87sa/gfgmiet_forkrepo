@@ -50,7 +50,7 @@ h2,
 h3,
 h4 {
   font-family: var(--heading);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.2;
 }
@@ -103,7 +103,7 @@ button {
   background: var(--green);
   color: #07140c;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.35;
   text-align: center;
 }
@@ -171,7 +171,7 @@ button {
   color: var(--muted);
   font-size: 11px;
   letter-spacing: 0.1em;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.6;
   margin-bottom: 14px;
 }

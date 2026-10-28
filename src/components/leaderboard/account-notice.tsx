@@ -1,9 +1,8 @@
 import Link from "next/link";
 import type {LeaderboardAccount} from "@/lib/types";
-import {MemberAction} from "../account-actions";
 
 export function AccountNotice({account}:{account:LeaderboardAccount}){
- if(account.kind==="guest")return <div className="own-rank account-notice"><p>Explore the board freely. Already a member? Open your workspace to view your saved profile.</p><MemberAction guestLabel="Join the community"/></div>;
+ if(account.kind==="guest")return null;
  let title:string,text:string,label:string,href:string;
  if(account.kind==="organizer"){
   title="Your private organizer account";text="Student GFG progress stays with your verified MIET student account. This account manages the community and is not ranked.";label="Manage community";href="/admin";

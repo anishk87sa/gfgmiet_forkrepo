@@ -22,17 +22,13 @@ export default async function Page({
   }
   const account=await getLeaderboardAccount(order);
   return (
-    <main id="main" className="container page-main">
+    <main id="main" className="container page-main leaderboard-page">
       <div className="page-heading">
         <div>
           <span className="eyebrow">THE CAMPUS PRACTICE BOARD</span>
-          <h1>
-            A little progress.
-            <br />A shared ambition.
-          </h1>
+          <h1>Campus leaderboard.</h1>
           <p>
-            Real practice, shared momentum. Compare saved GFG coding scores and
-            solved problems with verified MIET peers.
+            Saved GFG coding scores and solved problems from verified MIET students.
           </p>
         </div>
         <Link className="button secondary" prefetch={false} href={account.kind==="organizer"?"/admin":account.kind==="member"?"/profile":"/dashboard"}>

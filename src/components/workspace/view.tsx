@@ -171,12 +171,12 @@ export function WorkspaceView({
             label="CAMPUS RANK"
             value={
               data.myRank?.scoreRank ??
-              (member.public_visible ? "Not ranked" : "Private")
+              (member.public_visible ? "Not shown" : "Private")
             }
             note={
               data.myRank
                 ? "Ranked by GFG coding score"
-                : "Choose leaderboard visibility in Settings"
+                : member.public_visible ? "Open the board to check your saved rank." : "Public sharing is off. Your profile stays private."
             }
             icon={<Compass size={16} />}
           />
@@ -185,9 +185,9 @@ export function WorkspaceView({
             value={
               progress
                 ? `${progress.completed}/${progress.total}`
-                : "Choose a path"
+                : "Not loaded"
             }
-            note="Your self-reported roadmap checkpoints"
+            note={progress?"Your self-reported roadmap checkpoints":"Reload to check your saved learning."}
             icon={<BookOpen size={16} />}
           />
         </div>
@@ -237,14 +237,14 @@ export function WorkspaceView({
             <span className="micro-label">KEEP THE MOMENTUM</span>
             <h2>
               {progress?.nextTitle ||
-                "A little direction. A lot of possibility."}
+                "Your saved learning is not loaded."}
             </h2>
-            <Link href={progress?.nextHref || "/roadmaps"}>
+            <Link href={progress?.nextHref || "/learning"}>
               <span>
                 <BookOpen size={18} />
                 {progress
                   ? "Continue learning"
-                  : "Find your next learning path"}
+                  : "Check saved learning"}
               </span>
               <ArrowUpRight size={16} />
             </Link>

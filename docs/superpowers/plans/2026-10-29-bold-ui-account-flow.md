@@ -22,16 +22,16 @@ Preserve exact admission and verification, private admin identity, existing free
 - [x] RED/GREEN header/home/footer actions across member/guest/unavailable and delayed responses, using a minimal no-store membership endpoint/context.
 - [x] RED/GREEN leaderboard guidance/clear selection and separate organizer UI, without linking another account or weakening checks.
 - [x] Additional source findings reproduced and fixed: failed GFG lookup must not show a fresh-link form, approved status alone must not claim both checks, repeated same-handle requests must not reset verification, and connected dialogs must not restart onboarding. No database migration or actual account mutation used to verify them.
-- [ ] Commit verified account-flow changes.
+- [x] Commit verified account-flow changes (`0f97640`).
 
 ## Task 3 — Reference-led visual consistency
 
-- [ ] Strengthen shared graphite surfaces, type/numbers and selected states. One restrained featured gradient; no unrelated layout rebuild or new assets.
-- [ ] Compare current/source/updated captures at matched viewports, responsive/axe/keyboard/reduced-motion checks; fix meaningful visual issues and record design QA.
-- [ ] Commit visual refinement.
+- [x] Strengthen shared graphite surfaces, type/numbers and selected states. One restrained featured gradient; no unrelated layout rebuild or new assets.
+- [x] Compare current/source/updated captures at matched viewports, responsive/axe/keyboard/reduced-motion checks; fix meaningful visual issues and record design QA.
+- [x] Commit visual refinement with regression coverage for tablet navigation and unloaded learning.
 
 ## Task 4 — Review and release
 
-- [ ] Full tests/lint/types/build and browser journey audit; inspect broken public links, caching/privacy and errors.
+- [x] Full tests/lint/types/build and browser journey audit; inspect broken public links, caching/privacy and errors.
 - [ ] Independent whole-branch review, one TDD fix pass for important findings, then merge preserving history and verify attribution/parity.
 - [ ] Stage exact tested code on existing Vercel, verify before promotion, run live checks and record actual scope/rollback. Ask only for genuinely unavailable owner actions.
