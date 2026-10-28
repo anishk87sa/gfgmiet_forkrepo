@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight, Terminal } from "lucide-react";
 import { safeReturnPath } from "@/lib/auth/domain";
 import { authReady } from "@/lib/config";
+import { getMember } from "@/lib/auth/member";
+import { redirect } from "next/navigation";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Sign in" };
 export default async function Page({
@@ -10,6 +12,9 @@ export default async function Page({
   searchParams: Promise<{ error?: string; next?: string }>;
 }) {
   const { error, next } = await searchParams;
+  let member = null, unavailable = false;
+  try { member = await getMember(); } catch { unavailable = true; }
+  if (member) redirect(safeReturnPath(next || null));
   return (
     <main id="main" className="container page-main">
       <div className="auth-card">
@@ -21,12 +26,19 @@ export default async function Page({
         </p>
         {error && (
           <div className="notice" role="status">
-            {error === "setup"
+            {error === "unavailable"
+              ? "Your membership could not be checked right now. Please retry shortly."
+              : error === "setup"
               ? "College Google sign-in is still being configured."
               : "Sign-in was not completed. Please retry with your MIET Google account."}
           </div>
         )}
-        {authReady() ? (
+        {unavailable ? (
+          <div className="notice" role="status">
+            Your account could not be checked right now. You do not need to reconnect it.
+            <Link className="text-link" href={`/sign-in?next=${encodeURIComponent(safeReturnPath(next || null))}`}>Retry account check</Link>
+          </div>
+        ) : authReady() ? (
           <a className="button" href={`/auth/sign-in?next=${encodeURIComponent(safeReturnPath(next || null))}`}>
             Continue with college Google <ArrowUpRight size={17} />
           </a>
