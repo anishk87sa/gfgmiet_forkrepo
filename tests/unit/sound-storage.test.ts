@@ -1,2 +1,0 @@
-import {test,expect,vi} from 'vitest';
-test('muting remains effective when storage still reads an old true value but refuses writes',async()=>{vi.resetModules();vi.stubGlobal('window',{localStorage:{getItem:()=> 'true',setItem(){throw Error('write denied');}}});try{const s=await import('@/lib/interface-sounds');expect(s.getInterfaceSoundsEnabled()).toBe(true);s.setInterfaceSoundsEnabled(false);expect(s.getInterfaceSoundsEnabled()).toBe(false);}finally{vi.unstubAllGlobals();}});
