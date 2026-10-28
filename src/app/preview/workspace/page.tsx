@@ -1,3 +1,10 @@
+import { ImportPanel } from "@/components/workspace/import-panel";
+import {
+  LearningProvider,
+  LearningStatus,
+} from "@/components/learning/provider";
+import { ContinueLearning } from "@/components/learning/continue-learning";
+import { WorkspaceShell } from "@/components/workspace/shell";
 import { notFound } from "next/navigation";
 import { WorkspaceView } from "@/components/workspace/view";
 import type { WorkspaceData } from "@/lib/workspace-types";
@@ -10,6 +17,15 @@ export default async function Page({
   if (process.env.NODE_ENV !== "development") notFound();
   const params = await searchParams;
   const data: WorkspaceData = {
+    todayUtc: new Date().toISOString().slice(0, 10),
+    myRank: null,
+    learningSummary: null,
+    sync: {
+      status: "blocked",
+      lastSyncedAt: null,
+      nextAllowedAt: null,
+      message: "Development sample. No live student data.",
+    },
     member: {
       id: "development-preview",
       display_name: "Demo student",
@@ -84,6 +100,26 @@ export default async function Page({
             email_verified: false,
           };
   }
+  if (params.view === "learning")
+    return (
+      <WorkspaceShell member={data.member} active="learning" preview>
+        <main id="main" className="workspace-main">
+          <h1>Development learning sample</h1>
+          <LearningProvider>
+            <LearningStatus />
+            <ContinueLearning />
+          </LearningProvider>
+        </main>
+      </WorkspaceShell>
+    );
+  if (params.view === "import")
+    return (
+      <WorkspaceShell member={data.member} active="profile" preview>
+        <main id="main" className="workspace-main">
+          <ImportPanel username="demo_student" verified status={null} />
+        </main>
+      </WorkspaceShell>
+    );
   return (
     <WorkspaceView data={data} profile={params.view === "profile"} preview />
   );

@@ -1,97 +1,99 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
+  ArrowRight,
   Code2,
   Layers3,
   Users2,
-  ArrowRight,
-  Terminal,
   Trophy,
   BookOpen,
+  GitBranch,
+  GraduationCap,
+  Compass,
 } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import { Hero } from "@/components/hero";
 import { SectionTitle } from "@/components/section-title";
 import { EventCard } from "@/components/event-card";
+import { event } from "@/content/events";
+const paths = [
+  {
+    slug: "dsa-foundations",
+    title: "DSA foundations",
+    note: "From the basics to better problem solving.",
+    icon: Code2,
+    level: "Start here",
+  },
+  {
+    slug: "dsa-interview",
+    title: "DSA interview patterns",
+    note: "Turn familiar ideas into confident solutions.",
+    icon: GitBranch,
+    level: "Level up",
+  },
+  {
+    slug: "web-foundations",
+    title: "Web foundations",
+    note: "Learn the web. Build something that works.",
+    icon: Compass,
+    level: "Start here",
+  },
+  {
+    slug: "react-projects",
+    title: "React projects",
+    note: "Components, real projects and your next release.",
+    icon: Layers3,
+    level: "Build more",
+  },
+];
 export default function Page() {
   return (
     <main id="main">
       <Hero />
-      <div className="impact-strip">
-        <div className="container impact-inner">
-          <span className="impact-caption">
-            SMALL CAMPUS.
-            <br />
-            <strong>BIG POSSIBILITIES.</strong>
-          </span>
-          <div>
-            <strong>
-              2,250<span>+</span>
-            </strong>
-            <small>Geeks2Code registrations</small>
-          </div>
-          <div>
-            <strong>731</strong>
-            <small>Teams that showed up to build</small>
-          </div>
-          <span className="impact-note">
-            One community.
-            <br />
-            Countless next chapters. <ArrowUpRight size={24} />
-          </span>
-        </div>
-      </div>
-      <section className="section container" id="about">
+      <section id="about" className="section container">
         <div className="section-heading-row">
           <SectionTitle
-            label="THIS IS YOUR SPACE"
-            title="You don’t have to figure it out alone."
+            label="BETTER TOGETHER"
+            title="Find your rhythm. Find your people."
           />
           <p className="section-aside">
-            We&apos;re the GeeksforGeeks Campus Body at MIET. A student-led
-            space where questions are welcome, ideas get built, and growth is a
-            team sport.
+            A student-led community for asking questions, sharing the stuck
+            moments, and building what comes next.
           </p>
         </div>
         <Reveal className="feature-grid">
           {[
             {
-              n: "01",
               icon: Code2,
-              title: "Find your coding rhythm.",
-              text: "Make DSA a habit, take on new problems and turn small, consistent efforts into real progress.",
-              link: "/resources?track=dsa",
-              cta: "Start practicing",
-              cls: "feature-practice",
+              title: "Practice with purpose.",
+              text: "Work through DSA one idea at a time. Connect your GFG practice and see where your effort is taking you.",
+              href: "/roadmaps/dsa-foundations",
+              action: "Find your starting point",
             },
             {
-              n: "02",
               icon: Layers3,
-              title: "Build beyond the classroom.",
-              text: "Explore development, put your skills to work and turn “what if” into something people can use.",
-              link: "/resources?track=development",
-              cta: "Explore development",
-              cls: "feature-build",
+              title: "Build beyond the syllabus.",
+              text: "Take an idea from your notebook to the web, with useful resources and projects that make the concepts stick.",
+              href: "/courses?track=development",
+              action: "Explore development",
             },
             {
-              n: "03",
               icon: Users2,
-              title: "Find people who get it.",
-              text: "Learn alongside curious minds. Share the stuck moments, celebrate the breakthroughs and grow together.",
-              link: "/team",
-              cta: "Meet your community",
-              cls: "feature-community",
+              title: "Grow with your campus.",
+              text: "Meet curious people, learn from each other and make room for your next breakthrough.",
+              href: "/team",
+              action: "Meet the community",
             },
-          ].map((f) => (
-            <Link className={`feature-card ${f.cls}`} href={f.link} key={f.n}>
+          ].map((c, i) => (
+            <Link className="feature-card" key={c.title} href={c.href}>
               <div className="feature-card-top">
-                <span>{f.n} /</span>
-                <f.icon size={28} strokeWidth={1.4} />
+                <c.icon size={26} />
+                <span>0{i + 1}</span>
               </div>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
               <span className="card-link">
-                {f.cta}
+                {c.action}
                 <ArrowUpRight size={18} />
               </span>
             </Link>
@@ -102,70 +104,100 @@ export default function Page() {
         <div className="container">
           <div className="section-heading-row">
             <SectionTitle
-              label="MOMENTS THAT MADE US"
-              title="We don’t just talk code. We build."
+              label="A LITTLE DIRECTION GOES A LONG WAY"
+              title="Pick a path. Make it yours."
             />
-            <Link className="button secondary small" href="/events">
-              All events <ArrowUpRight size={16} />
+            <Link href="/roadmaps" className="text-link">
+              All roadmaps <ArrowRight size={17} />
             </Link>
           </div>
-          <Reveal>
-            <EventCard />
+          <Reveal className="home-roadmap-grid">
+            {paths.map((p, i) => (
+              <Link
+                href={`/roadmaps/${p.slug}`}
+                className="home-roadmap-card"
+                key={p.slug}
+              >
+                <div>
+                  <span className="square-icon">
+                    <p.icon size={23} />
+                  </span>
+                  <span className="pill neutral">{p.level}</span>
+                </div>
+                <span className="micro-label">PATH0{i + 1}</span>
+                <h3>{p.title}</h3>
+                <p>{p.note}</p>
+                <span className="card-link">
+                  Explore the path <ArrowUpRight size={18} />
+                </span>
+              </Link>
+            ))}
           </Reveal>
         </div>
       </section>
       <section className="section container">
         <div className="section-heading-row">
           <SectionTitle
-            label="A LITTLE HEALTHY COMPETITION"
-            title="Your progress deserves a place."
+            label="MOMENTS THAT MADE US"
+            title="We turn ideas into things that work."
           />
-          <p className="section-aside">
-            Connect your GFG profile, follow your practice and see how our
-            campus grows together.
+          <Link className="text-link" href="/events">
+            All events <ArrowRight size={18} />
+          </Link>
+        </div>
+        <Reveal>
+          <EventCard />
+        </Reveal>
+        <div className="event-impact">
+          <div>
+            <strong>{event.registrations}</strong>
+            <span>Geeks2Code 2026 registrations</span>
+          </div>
+          <div>
+            <strong>{event.teams}</strong>
+            <span>Registered hackathon teams</span>
+          </div>
+          <p>
+            One shared starting point.
+            <br />A lot of different possibilities.
           </p>
         </div>
-        <Reveal className="practice-grid">
-          <div className="practice-main">
-            <div className="square-icon">
-              <Trophy size={25} />
-            </div>
-            <span className="eyebrow">THE CAMPUS LEADERBOARD</span>
-            <h3>
-              Show up.
-              <br />
-              Solve. <span>Climb.</span>
-            </h3>
+      </section>
+      <section className="section section-rule">
+        <div className="container practice-grid">
+          <Reveal className="practice-main">
+            <span className="square-icon">
+              <Trophy size={24} />
+            </span>
+            <span className="micro-label">A LITTLE HEALTHY COMPETITION</span>
+            <h2>
+              Your effort deserves
+              <br />a place.
+            </h2>
             <p>
-              A shared space for verified MIET members and their GFG practice.
-              Your effort, made visible.
+              Compare GFG coding scores and solved counts with verified,
+              participating students from your campus.
             </p>
-            <Link className="button" href="/leaderboard">
-              Explore the leaderboard <ArrowUpRight size={17} />
+            <Link className="button secondary" href="/leaderboard">
+              Explore the leaderboard <ArrowUpRight size={18} />
             </Link>
-            <div className="podium-art" aria-hidden="true">
-              <div>
-                <span>02</span>
-              </div>
-              <div>
-                <Trophy size={30} />
-                <span>01</span>
-              </div>
-              <div>
-                <span>03</span>
-              </div>
-            </div>
-          </div>
-          <div className="practice-side">
-            <Terminal size={25} />
-            <h3>
-              Less waiting.
+            <small className="quiet-note">
+              Real participating profiles. Public visibility is your choice.
+            </small>
+          </Reveal>
+          <Reveal className="practice-side">
+            <span className="square-icon">
+              <Code2 size={24} />
+            </span>
+            <span className="micro-label">ONE PROBLEM AT A TIME</span>
+            <h2>
+              Make your next
               <br />
-              More problem solving.
-            </h3>
+              attempt count.
+            </h2>
             <p>
-              One good problem can change how you think. Head over to GFG and
-              find your next challenge.
+              Some days it clicks. Some days it takes another try. Keep going,
+              and take your practice back to GFG.
             </p>
             <a
               className="text-link"
@@ -173,61 +205,107 @@ export default function Page() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Practice on GeeksforGeeks <ArrowUpRight size={16} />
+              Practice on GeeksforGeeks <ArrowUpRight size={18} />
             </a>
-            <div className="terminal-note">
-              <span>$</span> keep_learning --every-day
-              <span className="cursor" />
-            </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
+      </section>
+      <section className="section container">
+        <div className="section-heading-row">
+          <SectionTitle
+            label="THE PEOPLE BEHIND THE POSSIBILITIES"
+            title="Built by students. For students."
+          />
+          <Link href="/team" className="text-link">
+            Meet our team <ArrowRight size={17} />
+          </Link>
+        </div>
+        <div className="home-team-grid">
+          {[
+            {
+              title: "Core team",
+              href: "/team#core-team",
+              text: "The people helping shape our next chapter.",
+              icon: Compass,
+            },
+            {
+              title: "Volunteers",
+              href: "/team#volunteers",
+              text: "The energy behind every little detail.",
+              icon: Users2,
+            },
+          ].map((t) => (
+            <Link className="home-team-card" href={t.href} key={t.title}>
+              <t.icon size={34} />
+              <div>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+                <small>Member details coming soon</small>
+              </div>
+              <ArrowUpRight size={23} />
+            </Link>
+          ))}
+        </div>
       </section>
       <section className="section section-rule">
-        <div className="container resource-preview">
+        <div className="container home-learning-teaser">
           <div>
+            <span className="square-icon">
+              <GraduationCap size={28} />
+            </span>
             <SectionTitle
               label="GOOD RESOURCES. ZERO PAYWALLS."
               title="A head start, on us."
-              description="Curated paths for DSA, development and everything you’re curious about. Free to explore. Yours to build on."
+              description="Free courses, clear learning paths and reliable resources. Less searching, more getting started."
             />
-            <Link className="text-link" href="/resources">
-              Find your next resource <ArrowRight size={18} />
+            <Link className="button" href="/courses">
+              Explore free learning <ArrowUpRight size={18} />
             </Link>
           </div>
-          <div className="resource-tiles">
-            <Link href="/resources?track=dsa">
-              <Code2 />
-              <span>
-                <strong>Data structures & algorithms</strong>
-                <small>Build the fundamentals. Practice with purpose.</small>
-              </span>
-              <ArrowUpRight size={20} />
-            </Link>
-            <Link href="/resources?track=development">
-              <BookOpen />
-              <span>
-                <strong>Development & projects</strong>
-                <small>From first principles to your next project.</small>
-              </span>
-              <ArrowUpRight size={20} />
-            </Link>
+          <div className="home-learning-links">
+            {[
+              {
+                href: "/courses",
+                title: "Courses worth your time",
+                text: "Learn from original, trusted providers.",
+                icon: GraduationCap,
+              },
+              {
+                href: "/roadmaps",
+                title: "Your next step, made clearer",
+                text: "Actionable paths for DSA and development.",
+                icon: GitBranch,
+              },
+              {
+                href: "/resources",
+                title: "Keep something useful close",
+                text: "Save the resources you want to return to.",
+                icon: BookOpen,
+              },
+            ].map((r) => (
+              <Link href={r.href} key={r.href}>
+                <r.icon size={23} />
+                <div>
+                  <h3>{r.title}</h3>
+                  <p>{r.text}</p>
+                </div>
+                <ArrowUpRight size={20} />
+              </Link>
+            ))}
           </div>
         </div>
       </section>
       <section className="container final-cta">
         <span className="eyebrow">THERE’S A PLACE FOR YOU HERE</span>
         <h2>
-          The next chapter?
+          Your next chapter?
           <br />
-          <span>Let’s build it together.</span>
+          Let’s build it together.
         </h2>
-        <p>Bring your curiosity. We&apos;ll bring the community.</p>
-        <Link className="button light" href="/join">
+        <p>Bring your curiosity. We’ll bring the community.</p>
+        <Link className="button" href="/join">
           Join with MIET email <ArrowUpRight size={18} />
         </Link>
-        <span className="cta-decoration" aria-hidden="true">
-          {"{ }"}
-        </span>
       </section>
     </main>
   );

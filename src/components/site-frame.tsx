@@ -2,6 +2,7 @@
 import { usePathname } from "next/navigation";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
+import { QuickNavigation } from "./quick-navigation";
 import { MotionProvider } from "./motion";
 export function SiteFrame({ children }: { children: React.ReactNode }) {
   const path = usePathname(),
@@ -10,10 +11,12 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       "/profile",
       "/settings",
       "/admin",
+      "/learning",
       "/preview/workspace",
-    ].includes(path);
+    ].some((root) => path === root || path.startsWith(root + "/"));
   return (
     <MotionProvider>
+      <QuickNavigation />
       {!workspace && <SiteHeader />}
       {children}
       {!workspace && <SiteFooter />}

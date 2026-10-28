@@ -15,6 +15,7 @@ export async function GET(request: Request) {
           await admitMember();
           return NextResponse.redirect(
             new URL(safeReturnPath(url.searchParams.get("next")), siteUrl()),
+            {headers:{"Cache-Control":"private, no-store"}},
           );
         } catch {
           await client.auth.signOut();
@@ -23,6 +24,7 @@ export async function GET(request: Request) {
     }
   }
   return NextResponse.redirect(
-    new URL("/sign-in?error=verification", siteUrl()),
+    new URL(`/sign-in?error=verification&next=${encodeURIComponent(safeReturnPath(url.searchParams.get("next")))}`, siteUrl()),
+    {headers:{"Cache-Control":"private, no-store"}},
   );
 }

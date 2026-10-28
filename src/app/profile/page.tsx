@@ -8,6 +8,6 @@ export default async function Page({
   searchParams: Promise<{ offset?: string; q?: string }>;
 }) {
   return (
-    <WorkspaceView data={await loadWorkspace(await searchParams)} profile />
+    <WorkspaceView data={await loadWorkspace(await searchParams, "/profile")} profile />
   );
 }

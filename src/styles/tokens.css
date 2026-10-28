@@ -1,0 +1,21 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0f0d;
+  --surface: #141b17;
+  --raised: #1a241e;
+  --hover: #202e25;
+  --line: #2b3a30;
+  --strong-line: #56705d;
+  --brand: #2f8d46;
+  --green: #4ade80;
+  --accent: #86efac;
+  --text: #f2f7f3;
+  --muted: #a4b8a9;
+  --secondary: #b9c7bd;
+  --warning: #f5c66a;
+  --error: #ff9a9a;
+  --font: var(--font-geist), Arial, sans-serif;
+  --heading: var(--font-jakarta), var(--font-geist), sans-serif;
+  --radius: 24px;
+  --shadow: 0 12px 32px #00000024;
+}

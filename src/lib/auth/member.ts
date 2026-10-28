@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { serverClient } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
+import { safeReturnPath } from "./domain";
 import { admittedIdentity } from "./policy";
 import type { Member } from "@/lib/types";
 export async function getMember(): Promise<Member | null> {
@@ -58,13 +59,13 @@ export async function admitMember() {
       throw new Error("Could not create your membership.");
   }
 }
-export async function requireMember(): Promise<Member> {
+export async function requireMember(returnTo = "/dashboard"): Promise<Member> {
   const member = await getMember();
-  if (!member) redirect("/sign-in");
+  if (!member) redirect(`/sign-in?next=${encodeURIComponent(safeReturnPath(returnTo))}`);
   return member;
 }
 export async function requireAdmin(): Promise<Member> {
-  const member = await requireMember();
+  const member = await requireMember("/admin");
   if (!member.is_admin) redirect("/dashboard");
   return member;
 }

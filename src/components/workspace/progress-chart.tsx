@@ -12,22 +12,21 @@ import {
 import { progressSummary, type DailyMetric } from "@/lib/progress";
 import { useState } from "react";
 import { useReducedMotion } from "motion/react";
-import { TrendingUp, BarChart3 } from "lucide-react";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { TrendingUp, TrendingDown, BarChart3 } from "lucide-react";
 export function ProgressChart({
   history,
   unavailable = false,
+  todayUtc,
 }: {
   history: DailyMetric[];
   unavailable?: boolean;
+  todayUtc: string;
 }) {
   const [range, setRange] = useState<7 | 30>(30),
     [metric, setMetric] = useState<"score" | "solved">("score"),
     reduced = useReducedMotion(),
-    summary = progressSummary(
-      history,
-      range,
-      new Date().toISOString().slice(0, 10),
-    ),
+    summary = progressSummary(history, range, todayUtc),
     latest = summary.points.filter((x) => x[metric] !== null).at(-1);
   return (
     <section className="workspace-panel progress-panel">
@@ -36,17 +35,15 @@ export function ProgressChart({
           <span className="micro-label">YOUR CONSISTENCY, MADE VISIBLE</span>
           <h2>Practice progress</h2>
         </div>
-        <div className="segmented" aria-label="Progress range">
-          {([7, 30] as const).map((n) => (
-            <button
-              key={n}
-              onClick={() => setRange(n)}
-              aria-pressed={range === n}
-            >
-              Last {n} days
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          label="Progress range"
+          value={String(range)}
+          onChange={(v) => setRange(v === "7" ? 7 : 30)}
+          options={[
+            { value: "7", label: "Last 7 days" },
+            { value: "30", label: "Last 30 days" },
+          ]}
+        />
       </div>
       <div className="chart-toolbar">
         <div className="chart-total">
@@ -56,7 +53,12 @@ export function ProgressChart({
           <span>{metric === "score" ? "coding score" : "problems solved"}</span>
           {summary.scoreGain !== null && (
             <span className="trend-badge">
-              <TrendingUp size={12} />
+              {(metric === "score" ? summary.scoreGain! : summary.solvedGain!) <
+              0 ? (
+                <TrendingDown size={12} />
+              ) : (
+                <TrendingUp size={12} />
+              )}
               {metric === "score" ? summary.scoreGain : summary.solvedGain} in
               this period
             </span>
@@ -114,21 +116,21 @@ export function ProgressChart({
                     timeZone: "UTC",
                   })
                 }
-                tick={{ fill: "#a2a99b", fontSize: 11 }}
+                tick={{ fill: "#a4b8a9", fontSize: 11 }}
                 tickLine={false}
                 axisLine={false}
                 minTickGap={38}
               />
               <YAxis
-                tick={{ fill: "#91998c", fontSize: 11 }}
+                tick={{ fill: "#a4b8a9", fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
               />
               <Tooltip
                 cursor={{ fill: "#ffffff05" }}
                 contentStyle={{
-                  background: "#23271f",
-                  border: "1px solid #454d3d",
+                  background: "#1a241e",
+                  border: "1px solid #56705d",
                   borderRadius: 9,
                   color: "#f7f7f3",
                   fontSize: 12,
@@ -150,7 +152,7 @@ export function ProgressChart({
                   <Cell
                     key={p.day}
                     fill={
-                      i === summary.points.length - 1 ? "#b0f43b" : "#495638"
+                      i === summary.points.length - 1 ? "#4ade80" : "#42664c"
                     }
                   />
                 ))}
@@ -158,6 +160,36 @@ export function ProgressChart({
             </BarChart>
           </ResponsiveContainer>
         </div>
+      )}
+      {summary.trackedDays > 0 && (
+        <details className="chart-data">
+          <summary>View saved values</summary>
+          <div className="table-wrap">
+            <table>
+              <caption className="sr-only">
+                Daily saved snapshots in UTC
+              </caption>
+              <thead>
+                <tr>
+                  <th>Date (UTC)</th>
+                  <th>GFG score</th>
+                  <th>Solved</th>
+                </tr>
+              </thead>
+              <tbody>
+                {summary.points
+                  .filter((p) => p.score !== null)
+                  .map((p) => (
+                    <tr key={p.day}>
+                      <td>{p.day}</td>
+                      <td>{p.score}</td>
+                      <td>{p.solved}</td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
       )}
       <div className="chart-footnote">
         <span>

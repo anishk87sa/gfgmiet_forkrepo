@@ -8,6 +8,9 @@ for (const width of [360, 390, 768, 1280, 1440])
       "/events/geeks2code-2026",
       "/team",
       "/resources",
+      "/courses",
+      "/roadmaps",
+      "/roadmaps/react-projects",
       "/leaderboard",
       "/join",
     ]) {
@@ -61,6 +64,9 @@ test("public routes have no serious accessibility violations", async ({
     "/events/geeks2code-2026",
     "/team",
     "/resources",
+    "/courses",
+    "/roadmaps",
+    "/roadmaps/react-projects",
     "/leaderboard",
     "/join",
     "/privacy",
@@ -92,29 +98,28 @@ test("homepage loads without console errors or failed local assets", async ({
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("response", (r) => {
-    if (r.url().startsWith(process.env.BASE_URL || "http://localhost:3100") && r.status() >= 400)
+    if (
+      r.url().startsWith(process.env.BASE_URL || "http://localhost:3100") &&
+      r.status() >= 400
+    )
       errors.push(`${r.status()} ${r.url()}`);
   });
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(errors).toEqual([]);
 });
-test("mobile practice illustration does not obscure the heading", async ({
+test("mobile hero keeps its title and join action clear of the path preview", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const overlaps = await page.locator(".practice-main").evaluate((el) => {
-    const a = el.querySelector("h3")!.getBoundingClientRect(),
-      art = el.querySelector(".podium-art")!,
-      b = art.getBoundingClientRect();
-    return (
-      getComputedStyle(art).display !== "none" &&
-      a.left < b.right &&
-      a.right > b.left &&
-      a.top < b.bottom &&
-      a.bottom > b.top
-    );
-  });
-  expect(overlaps).toBe(false);
+  const title = await page.getByRole("heading", { level: 1 }).boundingBox();
+  const action = await page
+    .locator(".hero-actions")
+    .getByRole("link", { name: "Join with MIET email", exact: true })
+    .boundingBox();
+  const preview = await page.locator(".path-preview").boundingBox();
+  expect(title!.y + title!.height).toBeLessThan(action!.y);
+  expect(action!.y + action!.height).toBeLessThan(844);
+  expect(preview!.y).toBeGreaterThan(action!.y + action!.height);
 });

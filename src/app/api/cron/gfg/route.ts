@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
 import { timingSafeEqual } from "node:crypto";
 import { adminClient } from "@/lib/supabase/admin";
+import { gfgSyncEnabled } from "@/lib/gfg/contracts";
 import { refreshMember } from "@/lib/gfg/store";
 import { budgetState, runBoundedBatch } from "@/lib/capacity";
 import type { Member } from "@/lib/types";
@@ -17,6 +18,9 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   try {
     const admin = adminClient();
+    const cleanup=await admin.rpc("cleanup_gfg_corrections");if(cleanup.error)throw cleanup.error;
+    const importCleanup=await admin.rpc("cleanup_gfg_imports");if(importCleanup.error)throw importCleanup.error;
+    if(!gfgSyncEnabled())return NextResponse.json({processed:0,reason:"GFG sync awaiting setup."});
     const usage = await admin.rpc("database_usage_bytes");
     if (usage.error) throw usage.error;
     const budget = budgetState(Number(usage.data));
@@ -43,7 +47,8 @@ export async function GET(request: Request) {
     const result = await runBoundedBatch(
       list,
       async (m) => {
-        await refreshMember({ ...m, id: m.member_id });
+        const outcome=await refreshMember({ ...m, id: m.member_id });
+        if(outcome.status==="unavailable"||outcome.status==="blocked")throw new Error(outcome.message);
       },
       Date.now() + 40000,
     );

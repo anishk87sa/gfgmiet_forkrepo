@@ -33,7 +33,13 @@ test("team has independent accessible core and volunteer rows", async ({
 });
 test("resources can be filtered to development", async ({ page }) => {
   await page.goto("/resources");
-  await page.getByRole("link", { name: "Development", exact: true }).click();
+  await page
+    .getByRole("combobox", { name: "Track", exact: true })
+    .selectOption("development");
+  await page
+    .getByRole("button", { name: "Apply filters", exact: true })
+    .click();
+  await expect(page).toHaveURL(/track=development/);
   await expect(
     page.getByRole("heading", { name: "MDN Web Docs", exact: true }),
   ).toBeVisible();

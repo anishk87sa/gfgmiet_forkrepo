@@ -6,6 +6,13 @@ Status: complete design proposal for user review. The user requested a plan and 
 
 Read with [reference evidence and audit](../../research/2026-10-25-redesign-evidence.md), the [implementation plan](../plans/2026-10-25-video-redesign.md), and [Sol handoff](../../handoffs/2026-10-25-sol-build.md).
 
+## Execution amendments — explicit user instructions on26 October2026
+
+- Public support is now `gfg.campus.body.miet@gmail.com`, replacing all earlier `gfg@miet.ac.in` requirements in this document. The private admin identity stays separate. Use the existing Google project after signing the support Gmail into the connected browser; do not expose the personal owner address.
+- The user has no confirmed GFG automated-integration authorization and asked for an alternative. Add an owner-submitted complete profile snapshot import: validate score/count/problem data, hold it in a bounded private review queue, and publish only after a current organizer verifies it against the student's GFG account. Label accepted data **Verified import** with its review timestamp, never Live sync. It does not replace the independent profile-control and same-email checks. Automatic adapter remains disabled pending authorized provider access.
+- Import body cap3MiB UTF-8 JSON, maximum20,000 problems, one pending import/member, global pending queue20, TTL48h and storage-growth checks. Reject oversize/incomplete/duplicate data rather than truncating. Student payload may contain only username/score/solved/problems; no email/password/cookies or private account export. No arbitrary browser totals go directly into trusted ranking rows.
+- Organizer approval is bound to immutable submission ID, link username/requested_at and the saved baseline revision (or first-snapshot absence). New syncs/relinks invalidate old submissions. Approval stores the exact reviewed candidate atomically, marks provenance, audits minimal totals/reason, and consumes it. These invariants apply to first import as well as reviewed decreases.
+
 ## 1. Product promise and priorities
 
 GFG MIET should feel like a well-crafted student community with a useful learning workspace: discover a path, practice on GFG, connect a verified profile, understand progress, and compare fairly with participating students.

@@ -1,7 +1,7 @@
 "use client";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { useReducedMotion } from "motion/react";
-const colors = ["#4c6441", "#758754", "#b0f43b", "#d0e587", "#879479"];
+const colors = ["#375b43", "#5f8b6c", "#4ade80", "#b8edc8", "#779e83"];
 export function Difficulty({
   values,
   total,
@@ -55,8 +55,8 @@ export function Difficulty({
               {!!total && (
                 <Tooltip
                   contentStyle={{
-                    background: "#23271f",
-                    border: "1px solid #454d3d",
+                    background: "#1a241e",
+                    border: "1px solid #56705d",
                     borderRadius: 8,
                     fontSize: 12,
                     color: "#f3f4ef",

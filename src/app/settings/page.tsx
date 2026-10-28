@@ -1,3 +1,6 @@
+import { SoundToggle } from "@/components/preferences/sound-toggle";
+import { ImportPanel } from "@/components/workspace/import-panel";
+import { getImportStatus } from "@/lib/gfg/imports";
 import { WorkspaceShell } from "@/components/workspace/shell";
 import { requireMember } from "@/lib/auth/member";
 import { serverClient } from "@/lib/supabase/server";
@@ -10,7 +13,7 @@ export default async function Page({
 }: {
   searchParams: Promise<{ saved?: string; error?: string }>;
 }) {
-  const member = await requireMember();
+  const member = await requireMember("/settings");
   const client = await serverClient();
   const { data: link } = await client!
     .from("gfg_links")
@@ -18,6 +21,13 @@ export default async function Page({
     .eq("member_id", member.id)
     .maybeSingle();
   const params = await searchParams;
+  let importStatus = null,
+    importUnavailable = false;
+  try {
+    importStatus = await getImportStatus(member);
+  } catch {
+    importUnavailable = true;
+  }
   return (
     <WorkspaceShell member={member} active="settings">
       <main id="main" className="container page-main workspace-settings">
@@ -45,6 +55,10 @@ export default async function Page({
             {params.error.slice(0, 180)}
           </div>
         )}
+        <section className="content-panel">
+          <h2>Interface preferences</h2>
+          <SoundToggle />
+        </section>
         <section className="content-panel">
           <h2>Profile and public visibility</h2>
           <p>
@@ -78,7 +92,7 @@ export default async function Page({
             </div>
           </form>
         </section>
-        <section className="content-panel">
+        <section className="content-panel" id="gfg-connection">
           <ShieldCheck color="var(--green)" />
           <h2 style={{ marginTop: 20 }}>Your GFG connection</h2>
           {link && (
@@ -127,6 +141,20 @@ export default async function Page({
             </div>
           )}
         </section>
+        {!member.is_admin && (
+          <ImportPanel
+            username={link?.username || "your_gfg_handle"}
+            verified={
+              !!(
+                link?.status === "approved" &&
+                link.control_verified &&
+                link.email_verified
+              )
+            }
+            status={importStatus}
+            unavailable={importUnavailable}
+          />
+        )}
         <section className="content-panel">
           <h2>Delete website membership</h2>
           <p>

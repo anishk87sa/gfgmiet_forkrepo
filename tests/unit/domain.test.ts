@@ -24,6 +24,9 @@ describe("college admission", () => {
     expect(safeReturnPath("https://evil.com")).toBe("/dashboard");
     expect(safeReturnPath("//evil.com")).toBe("/dashboard");
     expect(safeReturnPath("/settings")).toBe("/settings");
+    expect(safeReturnPath("/profile")).toBe("/profile");
+    expect(safeReturnPath("/learning")).toBe("/learning");
+    expect(safeReturnPath("/admin?next=https://evil.com")).toBe("/dashboard");
     expect(safeReturnPath("/\\evil.com")).toBe("/dashboard");
   });
   test("only GFG usernames or canonical profile URLs are accepted", () => {
