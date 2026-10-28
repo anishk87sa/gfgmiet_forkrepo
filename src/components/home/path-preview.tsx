@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import {MemberAction} from "../account-actions";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
@@ -179,9 +180,7 @@ export function PathPreview() {
               </p>
             </div>
           </div>
-          <Link href="/join" className="button">
-            Join with MIET email <ArrowRight size={17} />
-          </Link>
+          <MemberAction className="button" guestLabel="Join with MIET email"><ArrowRight size={17}/></MemberAction>
         </div>
       </Dialog>
     </>

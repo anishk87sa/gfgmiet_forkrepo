@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { authReady } from "@/lib/config";
+import { getMember } from "@/lib/auth/member";
+import { redirect } from "next/navigation";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Join the community" };
 export default async function Page({
@@ -10,6 +12,9 @@ export default async function Page({
 }) {
   const params = await searchParams;
   const ready = authReady();
+  let member = null, unavailable = false;
+  try { member = await getMember(); } catch { unavailable = true; }
+  if (member) redirect("/dashboard");
   return (
     <main id="main" className="container page-main">
       <div className="auth-card">
@@ -42,7 +47,12 @@ export default async function Page({
           accounts. Everyone is welcome to explore our public events and
           resources.
         </p>
-        {ready ? (
+        {unavailable ? (
+          <div className="notice" role="status">
+            Your account could not be checked right now. Your saved connection is retained.
+            <Link className="text-link" href="/join">Retry account check</Link>
+          </div>
+        ) : ready ? (
           <a className="button" href="/auth/sign-in">
             Continue with college Google <ArrowUpRight size={17} />
           </a>

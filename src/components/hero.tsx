@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, ShieldCheck } from "lucide-react";
 import { PathPreview } from "./home/path-preview";
+import {MemberAction} from "./account-actions";
 export function Hero() {
   return (
     <section className="hero container">
@@ -21,9 +22,7 @@ export function Hero() {
           Campus Body at MIET.
         </p>
         <div className="hero-actions">
-          <Link className="button" href="/join">
-            Join with MIET email <ArrowUpRight size={18} />
-          </Link>
+          <MemberAction className="button" guestLabel="Join with MIET email"><ArrowUpRight size={18}/></MemberAction>
           <Link className="text-link" href="/roadmaps">
             Explore learning paths <ArrowRight size={17} />
           </Link>

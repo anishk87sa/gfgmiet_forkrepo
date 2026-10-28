@@ -4,6 +4,7 @@ import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 import { QuickNavigation } from "./quick-navigation";
 import { MotionProvider } from "./motion";
+import { PublicMemberProvider } from "./account-actions";
 export function SiteFrame({ children }: { children: React.ReactNode }) {
   const path = usePathname(),
     workspace = [
@@ -17,9 +18,13 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
   return (
     <MotionProvider>
       <QuickNavigation />
-      {!workspace && <SiteHeader />}
-      {children}
-      {!workspace && <SiteFooter />}
+      {workspace ? children : (
+        <PublicMemberProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </PublicMemberProvider>
+      )}
     </MotionProvider>
   );
 }

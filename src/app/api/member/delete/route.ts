@@ -5,5 +5,5 @@ export async function POST(request: Request) {
     if (data.get("confirm") !== "on")
       throw new Error("Please confirm membership deletion.");
     await deleteMembership(member.id);
-  });
+  }, "/settings");
 }

@@ -16,6 +16,7 @@ import { Hero } from "@/components/hero";
 import { SectionTitle } from "@/components/section-title";
 import { EventCard } from "@/components/event-card";
 import { event } from "@/content/events";
+import {MemberAction} from "@/components/account-actions";
 const paths = [
   {
     slug: "dsa-foundations",
@@ -303,9 +304,7 @@ export default function Page() {
           Let’s build it together.
         </h2>
         <p>Bring your curiosity. We’ll bring the community.</p>
-        <Link className="button" href="/join">
-          Join with MIET email <ArrowUpRight size={18} />
-        </Link>
+        <MemberAction className="button" guestLabel="Join with MIET email"><ArrowUpRight size={18}/></MemberAction>
       </section>
     </main>
   );

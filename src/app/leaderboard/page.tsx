@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { getLeaderboard } from "@/lib/leaderboard";
-import { getMember } from "@/lib/auth/member";
-import { adminClient } from "@/lib/supabase/admin";
+import {getLeaderboardAccount} from "@/lib/leaderboard-account";
 import { LeaderboardBoard } from "@/components/leaderboard/board";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Campus leaderboard" };
@@ -12,10 +11,7 @@ export default async function Page({
 }) {
   const params = await searchParams,
     order = params.order === "solved" ? "solved" : "score";
-  let result,
-    error = "",
-    ownRank: null | number = null,
-    showOwn = false;
+  let result, error = "";
   try {
     result = await getLeaderboard(
       order,
@@ -24,53 +20,27 @@ export default async function Page({
   } catch {
     error = "The leaderboard is temporarily unavailable. Try again soon.";
   }
-  try {
-    const member = await getMember();
-    if (member && !member.is_admin) {
-      showOwn = true;
-      const { data } = await adminClient()
-        .from("leaderboard_entries")
-        .select("score_rank,solved_rank")
-        .eq("member_id", member.id)
-        .maybeSingle();
-      ownRank = data
-        ? Number(order === "score" ? data.score_rank : data.solved_rank)
-        : null;
-    }
-  } catch {
-    /* Public rankings remain useful during an account-service outage. */
-  }
+  const account=await getLeaderboardAccount(order);
   return (
-    <main id="main" className="container page-main">
+    <main id="main" className="container page-main leaderboard-page">
       <div className="page-heading">
         <div>
           <span className="eyebrow">THE CAMPUS PRACTICE BOARD</span>
-          <h1>
-            A little progress.
-            <br />A shared ambition.
-          </h1>
+          <h1>Campus leaderboard.</h1>
           <p>
-            Real practice, shared momentum. Compare saved GFG coding scores and
-            solved problems with verified MIET peers.
+            Saved GFG coding scores and solved problems from verified MIET students.
           </p>
         </div>
-        <Link className="button secondary" href="/profile">
-          Your GFG journey ↗
+        <Link className="button secondary" prefetch={false} href={account.kind==="organizer"?"/admin":account.kind==="member"?"/profile":"/dashboard"}>
+          {account.kind==="organizer"?"Manage community":account.kind==="member"?"View my profile":"Open workspace"} ↗
         </Link>
       </div>
-      {showOwn && (
-        <Link className="own-rank" href="/profile">
-          {ownRank
-            ? `Your rank: #${ownRank}`
-            : "Your profile is private or awaiting verification."}{" "}
-          View your profile ↗
-        </Link>
-      )}
       <LeaderboardBoard
         result={result}
         order={order}
         error={error}
         cursor={!!params.cursor}
+        account={account}
       />
     </main>
   );

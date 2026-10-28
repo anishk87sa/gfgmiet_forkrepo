@@ -100,6 +100,9 @@ export default async function Page({
             email_verified: false,
           };
   }
+  if(params.state==="connection-unavailable"){
+    data.link=null;data.dataError=true;
+  }
   if (params.view === "learning")
     return (
       <WorkspaceShell member={data.member} active="learning" preview>

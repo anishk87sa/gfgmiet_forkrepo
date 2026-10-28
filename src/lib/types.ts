@@ -35,3 +35,8 @@ export type Page<T> = {
   oldestUpdatedAt: string | null;
   latestUpdatedAt: string | null;
 };
+export type LeaderboardAccount =
+  | {kind:"guest"}
+  | {kind:"organizer"}
+  | {kind:"unavailable"}
+  | {kind:"member";connection:"unlinked"|"pending"|"rejected"|"verified";publicVisible:boolean;hasSnapshot:boolean;rank:number|null};

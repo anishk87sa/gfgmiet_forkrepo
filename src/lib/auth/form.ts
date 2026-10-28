@@ -8,6 +8,7 @@ export async function memberForm(
   request: Request,
   target: string,
   action: (member: Member, data: FormData) => Promise<void>,
+  errorTarget: string = target,
 ) {
   try {
     requireOrigin(request);
@@ -29,7 +30,7 @@ export async function memberForm(
         : "The request could not be completed. Please try again.";
     return NextResponse.redirect(
       new URL(
-        `${target}?error=${encodeURIComponent(known.slice(0, 180))}`,
+        `${errorTarget}?error=${encodeURIComponent(known.slice(0, 180))}`,
         siteUrl(),
       ),
       303,

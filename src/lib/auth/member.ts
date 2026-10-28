@@ -4,6 +4,7 @@ import { adminClient } from "@/lib/supabase/admin";
 import { safeReturnPath } from "./domain";
 import { admittedIdentity } from "./policy";
 import type { Member } from "@/lib/types";
+import { assertAuthServiceAvailable, MembershipUnavailableError } from "./errors";
 export async function getMember(): Promise<Member | null> {
   const client = await serverClient();
   if (!client) return null;
@@ -11,6 +12,7 @@ export async function getMember(): Promise<Member | null> {
     data: { user },
     error,
   } = await client.auth.getUser();
+  assertAuthServiceAvailable(error);
   if (error || !user || !admittedIdentity(user, process.env.ADMIN_EMAIL))
     return null;
   const { data: member, error: readError } = await client
@@ -19,7 +21,7 @@ export async function getMember(): Promise<Member | null> {
     .eq("id", user.id)
     .maybeSingle();
   if (readError)
-    throw new Error("Membership service is temporarily unavailable.");
+    throw new MembershipUnavailableError();
   return member?.active ? (member as Member) : null;
 }
 export async function admitMember() {
@@ -29,6 +31,7 @@ export async function admitMember() {
     data: { user },
     error,
   } = await client.auth.getUser();
+  assertAuthServiceAvailable(error);
   if (error || !user || !admittedIdentity(user, process.env.ADMIN_EMAIL))
     throw new Error("Use your verified MIET Google account.");
   const admin = adminClient();
@@ -37,7 +40,7 @@ export async function admitMember() {
     .select("id,active")
     .eq("id", user.id)
     .maybeSingle();
-  if (lookup) throw new Error("Membership service is unavailable.");
+  if (lookup) throw new MembershipUnavailableError();
   if (existing && !existing.active)
     throw new Error("This membership is inactive.");
   if (!existing) {
@@ -56,7 +59,7 @@ export async function admitMember() {
           user.email?.toLowerCase() === process.env.ADMIN_EMAIL.toLowerCase(),
       });
     if (insertError && insertError.code !== "23505")
-      throw new Error("Could not create your membership.");
+      throw new MembershipUnavailableError();
   }
 }
 export async function requireMember(returnTo = "/dashboard"): Promise<Member> {

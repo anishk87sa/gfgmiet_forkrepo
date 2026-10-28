@@ -10,6 +10,7 @@ const m = vi.hoisted(() => ({
 vi.mock("@/lib/supabase/server", () => ({ serverClient: m.server }));
 vi.mock("@/lib/supabase/admin", () => ({ adminClient: m.admin }));
 import { getMember, admitMember } from "@/lib/auth/member";
+import { AuthApiError, AuthRetryableFetchError, AuthSessionMissingError } from "@supabase/supabase-js";
 const identity = (email = "learner@miet.ac.in", verified = true) => ({
   id: "owner",
   email,
@@ -104,7 +105,27 @@ test("membership outages do not admit a replacement or expose database details",
     "Membership service is temporarily unavailable.",
   );
   await expect(admitMember()).rejects.toThrow(
-    "Membership service is unavailable.",
+    "Membership service is temporarily unavailable.",
   );
   expect(m.insert).not.toHaveBeenCalled();
+});
+
+test.each([
+  new AuthRetryableFetchError("private upstream diagnostic", 503),
+  new AuthApiError("private rate-limit diagnostic", 429, "over_request_rate_limit"),
+])("temporary Auth failures are unavailable, never false signed-out state: %s", async (error) => {
+  m.user.mockResolvedValue({ data: { user: null }, error });
+  await expect(getMember()).rejects.toThrow(/Membership service.*unavailable/);
+  await expect(admitMember()).rejects.toThrow(/Membership service.*unavailable/);
+  expect(m.read).not.toHaveBeenCalled();
+  expect(m.insert).not.toHaveBeenCalled();
+});
+
+test.each([
+  new AuthSessionMissingError(),
+  new AuthApiError("invalid token", 401, "bad_jwt"),
+])("missing or invalid sessions remain guests: %s", async (error) => {
+  m.user.mockResolvedValue({ data: { user: null }, error });
+  expect(await getMember()).toBeNull();
+  expect(m.read).not.toHaveBeenCalled();
 });

@@ -31,12 +31,12 @@
 .brand strong {
   font-family: var(--heading);
   display: block;
-  font-size: 15px;
+  font-size: 16px;
   letter-spacing: -0.04em;
 }
 .brand small {
   display: block;
-  font-size: 7px;
+  font-size: 8px;
   letter-spacing: 0.2em;
   color: var(--muted);
   margin-top: 7px;
@@ -50,6 +50,7 @@
   border-radius: 999px;
   gap: 4px;
   font-size: 14px;
+  font-weight: 600;
 }
 .desktop-nav > a,
 .nav-dropdown > summary {
@@ -110,7 +111,10 @@ summary::-webkit-details-marker {
   display: flex;
   align-items: center;
   gap: 18px;
+  min-width: 280px;
+  justify-content: flex-end;
 }
+.header-join { min-width: 190px; }
 .workspace-entry {
   display: inline-flex;
   align-items: center;
@@ -740,6 +744,7 @@ summary::-webkit-details-marker {
   margin-top: 20px;
 }
 @media (max-width: 1200px) {
+  .public-header-actions { min-width: 190px; }
   .public-header-actions .workspace-entry {
     display: none;
   }
@@ -757,6 +762,35 @@ summary::-webkit-details-marker {
   .desktop-nav {
     display: none;
   }
+  .mobile-nav { display: block; }
+  .mobile-nav > summary {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--raised);
+  }
+  .mobile-nav nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    max-height: calc(100dvh - 110px);
+    overflow: auto;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--strong-line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mobile-nav nav > a { min-height: 44px; padding: 10px 14px; border-radius: 10px; }
+  .mobile-nav nav > a:hover { background: var(--hover); }
+  .mobile-nav nav > .button { margin-top: 12px; }
   .hero {
     grid-template-columns: 1fr 1fr;
     gap: 28px;
@@ -792,45 +826,6 @@ summary::-webkit-details-marker {
   }
   .public-header-actions {
     display: none;
-  }
-  .mobile-nav {
-    display: block;
-  }
-  .mobile-nav > summary {
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: var(--raised);
-  }
-  .mobile-nav nav {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(100% + 8px);
-    max-height: calc(100dvh - 110px);
-    overflow: auto;
-    padding: 20px;
-    background: var(--surface);
-    border: 1px solid var(--strong-line);
-    border-radius: 22px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .mobile-nav nav > a {
-    min-height: 44px;
-    padding: 10px 14px;
-    border-radius: 10px;
-  }
-  .mobile-nav nav > a:hover {
-    background: var(--hover);
-  }
-  .mobile-nav nav > .button {
-    margin-top: 12px;
   }
   .hero {
     grid-template-columns: 1fr;
@@ -1427,8 +1422,9 @@ summary::-webkit-details-marker {
   min-width: 0;
 }
 .rank-highlight:first-child {
-  border-color: var(--brand);
-  background: #18261d;
+  border-color: var(--green);
+  background: var(--green);
+  color: #07140c;
 }
 .rank-highlight h2 {
   font-size: 22px;
@@ -1438,7 +1434,9 @@ summary::-webkit-details-marker {
   font-size: 40px;
   letter-spacing: -0.04em;
   color: var(--accent);
+  font-weight: 700;
 }
+.rank-highlight:first-child :is(.eyebrow,strong,span,small) { color: #173c24; }
 .rank-highlight > span:not(.eyebrow),
 .rank-highlight small {
   color: var(--muted);
@@ -1521,6 +1519,20 @@ summary::-webkit-details-marker {
   color: var(--accent);
   margin-top: 24px;
 }
+.account-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: var(--surface);
+  margin-block: 24px;
+}
+.account-notice > div { max-width: 76ch; min-width: 0; }
+.account-notice strong { color: var(--text); font-weight: 700; }
+.account-notice p { font-size: 14px; margin-top: 6px; }
+.account-notice a { min-height: 44px; display: inline-flex; align-items: center; }
+.leaderboard-page .page-heading h1 { font-size: clamp(36px,4vw,54px); }
 @media (max-width: 767px) {
   .rank-highlights {
     grid-template-columns: 1fr;

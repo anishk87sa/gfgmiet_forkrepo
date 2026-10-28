@@ -22,6 +22,7 @@ import { Dialog } from "../dialog";
 import { StatCard } from "../ui/stat-card";
 import { ConnectionPanel, connectionLabel } from "./connection-panel";
 import { SolvedProblems } from "./solved-problems";
+import {OrganizerView} from "./organizer-view";
 export function WorkspaceView({
   data,
   profile = false,
@@ -41,6 +42,8 @@ export function WorkspaceView({
     rejected = link?.status === "rejected",
     profileUrl = preview ? "/preview/workspace?view=profile" : "/profile";
   const progress = data.learningSummary;
+  const connectionUnavailable=!link&&data.dataError;
+  if(member.is_admin)return <OrganizerView data={data} profile={profile} preview={preview}/>;
   return (
     <WorkspaceShell
       member={member}
@@ -78,7 +81,7 @@ export function WorkspaceView({
               onClick={() => setConnection(true)}
             >
               <Link2 size={16} />
-              {connectionLabel(link)}
+              {connectionLabel(link,connectionUnavailable)}
             </button>
           </div>
         </div>
@@ -111,7 +114,7 @@ export function WorkspaceView({
                   {member.is_admin ? "Private account" : "MIET member"}
                 </span>
                 <span className="pill neutral">
-                  {verified
+                  {connectionUnavailable ? "Connection unavailable" : verified
                     ? "GFG verified"
                     : link
                       ? rejected
@@ -122,7 +125,7 @@ export function WorkspaceView({
               </div>
               <strong>{member.display_name}</strong>
               <p>
-                {link
+                {connectionUnavailable ? "Your saved connection could not be checked." : link
                   ? `@${link.username}`
                   : "Your GFG handle will appear here."}{" "}
                 <span>·</span> Your email stays private
@@ -168,12 +171,12 @@ export function WorkspaceView({
             label="CAMPUS RANK"
             value={
               data.myRank?.scoreRank ??
-              (member.public_visible ? "Not ranked" : "Private")
+              (member.public_visible ? "Not shown" : "Private")
             }
             note={
               data.myRank
                 ? "Ranked by GFG coding score"
-                : "Choose leaderboard visibility in Settings"
+                : member.public_visible ? "Open the board to check your saved rank." : "Public sharing is off. Your profile stays private."
             }
             icon={<Compass size={16} />}
           />
@@ -182,9 +185,9 @@ export function WorkspaceView({
             value={
               progress
                 ? `${progress.completed}/${progress.total}`
-                : "Choose a path"
+                : "Not loaded"
             }
-            note="Your self-reported roadmap checkpoints"
+            note={progress?"Your self-reported roadmap checkpoints":"Reload to check your saved learning."}
             icon={<BookOpen size={16} />}
           />
         </div>
@@ -234,14 +237,14 @@ export function WorkspaceView({
             <span className="micro-label">KEEP THE MOMENTUM</span>
             <h2>
               {progress?.nextTitle ||
-                "A little direction. A lot of possibility."}
+                "Your saved learning is not loaded."}
             </h2>
-            <Link href={progress?.nextHref || "/roadmaps"}>
+            <Link href={progress?.nextHref || "/learning"}>
               <span>
                 <BookOpen size={18} />
                 {progress
                   ? "Continue learning"
-                  : "Find your next learning path"}
+                  : "Check saved learning"}
               </span>
               <ArrowUpRight size={16} />
             </Link>
@@ -285,7 +288,7 @@ export function WorkspaceView({
             Use the GFG account made with your college email. Profile control
             and matching email are checked independently.
           </p>
-          {[
+          {connectionUnavailable ? <p role="status">Your GFG connection could not be checked. Its verification has not been reset. Retry from account settings.</p> : verified ? <div className="notice" role="status"><strong>Your GFG connection is verified.</strong><p>Profile control and matching email are complete. Your saved progress stays connected; you do not need to request another link.</p></div> : link ? <div className="notice" role="status"><strong>{rejected?"Your review was not approved.":"Your verification request is saved."}</strong><p>Check your account settings for its status. You do not need to reconnect your college Google account.</p></div> : [
             {
               title: "Verify your profile",
               text: "Request a link review. An organizer checks that this is your own GFG account.",
@@ -311,7 +314,7 @@ export function WorkspaceView({
             className="button"
             href={preview ? "/join" : "/settings#gfg-connection"}
           >
-            {link ? "Review account settings" : "Connect your GFG profile"}
+            {connectionUnavailable ? "Retry connection check" : link ? "Review account settings" : "Connect your GFG profile"}
             <ArrowRight size={17} />
           </Link>
           <small>
