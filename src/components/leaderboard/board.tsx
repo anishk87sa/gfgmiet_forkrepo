@@ -2,8 +2,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Trophy, ArrowUpRight } from "lucide-react";
-import type { PublicLeaderboardRow, Page } from "@/lib/types";
+import type { PublicLeaderboardRow, Page, LeaderboardAccount } from "@/lib/types";
 import { CompareDialog } from "./compare-dialog";
+import {AccountNotice} from "./account-notice";
 const when = (s: string) =>
   new Date(s).toLocaleString("en-IN", { timeZone: "UTC" });
 export function LeaderboardBoard({
@@ -11,11 +12,13 @@ export function LeaderboardBoard({
   order,
   error = "",
   cursor = false,
+  account = {kind:"guest"},
 }: {
   result?: Page<PublicLeaderboardRow>;
   order: "score" | "solved";
   error?: string;
   cursor?: boolean;
+  account?: LeaderboardAccount;
 }) {
   const [selected, setSelected] = useState<string[]>([]),
     [open, setOpen] = useState(false);
@@ -23,6 +26,7 @@ export function LeaderboardBoard({
     order === "score" ? r.score_rank : r.solved_rank;
   return (
     <>
+      <AccountNotice account={account}/>
       <div className="resource-toolbar">
         <nav className="filter-tabs" aria-label="Leaderboard order">
           <Link
@@ -38,6 +42,8 @@ export function LeaderboardBoard({
             Problems solved
           </Link>
         </nav>
+        <div className="button-row">
+        {selected.length>0 && <button className="button secondary" onClick={()=>setSelected([])}>Clear selection</button>}
         <button
           className="button secondary"
           disabled={!selected.length}
@@ -46,6 +52,7 @@ export function LeaderboardBoard({
           Compare {selected.length}{" "}
           {selected.length === 1 ? "student" : "students"}
         </button>
+        </div>
       </div>
       <p className="ranking-policy">
         {order === "score"
@@ -66,14 +73,13 @@ export function LeaderboardBoard({
       ) : !result?.items.length ? (
         <div className="empty-state">
           <Trophy size={36} />
-          <h2>Your next chapter could start here.</h2>
+          <h2>No public profiles yet.</h2>
           <p>
-            No verified public profiles yet. Connect your GFG account, complete
-            both verification checks and choose to join the board.
+            Only students who choose to share their verified profiles appear here. Your own connection and progress stay in your workspace.
           </p>
           <div className="button-row">
-            <Link className="button primary" href="/join">
-              Join the community
+            <Link className="button primary" href="/dashboard" prefetch={false}>
+              Open workspace
             </Link>
             <a
               className="button secondary"

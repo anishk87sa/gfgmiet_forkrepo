@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { ArrowUpRight, ChevronDown, Menu, ArrowRight } from "lucide-react";
 import { Brand } from "./brand";
+import {MemberAction,usePublicAccount} from "./account-actions";
 function CommunityLinks() {
   return (
     <>
@@ -25,6 +26,7 @@ function LearningLinks() {
 }
 export function SiteHeader() {
   const mobile = useRef<HTMLDetailsElement>(null);
+  const account=usePublicAccount();
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -66,12 +68,12 @@ export function SiteHeader() {
           <Link href="/leaderboard">Leaderboard</Link>
         </nav>
         <div className="public-header-actions">
-          <Link className="workspace-entry" href="/dashboard">
-            My workspace <ArrowRight size={15} />
-          </Link>
-          <Link className="button small header-join" href="/join">
-            Join the community <ArrowUpRight size={16} />
-          </Link>
+          {account==="guest" && <Link className="workspace-entry" href="/sign-in" prefetch={false}>
+            Sign in <ArrowRight size={15} />
+          </Link>}
+          <MemberAction className="button small header-join" guestLabel="Join the community">
+            <ArrowUpRight size={16}/>
+          </MemberAction>
         </div>
         <details
           ref={mobile}
@@ -98,10 +100,7 @@ export function SiteHeader() {
             <span className="nav-group-label">Learn</span>
             <LearningLinks />
             <Link href="/leaderboard">Leaderboard</Link>
-            <Link href="/dashboard">My workspace</Link>
-            <Link className="button" href="/join">
-              Join with MIET email <ArrowUpRight size={16} />
-            </Link>
+            <MemberAction className="button" guestLabel="Join with MIET email"><ArrowUpRight size={16}/></MemberAction>
           </nav>
         </details>
       </div>

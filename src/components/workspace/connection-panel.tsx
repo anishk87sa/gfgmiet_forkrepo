@@ -12,8 +12,8 @@ import {
 } from "lucide-react";
 import type { WorkspaceData } from "@/lib/workspace-types";
 import type { SyncResult } from "@/lib/gfg/contracts";
-export function connectionLabel(link: WorkspaceData["link"]) {
-  return link?.status === "approved" &&
+export function connectionLabel(link: WorkspaceData["link"], unavailable=false) {
+  return unavailable ? "Connection unavailable" : link?.status === "approved" &&
     link.control_verified &&
     link.email_verified
     ? "GFG connected"
@@ -144,6 +144,7 @@ export function ConnectionPanel({
   onManage: () => void;
 }) {
   const { link, stats } = data,
+    unavailable=!link&&data.dataError,
     verified =
       link?.status === "approved" &&
       link.control_verified &&
@@ -162,9 +163,9 @@ export function ConnectionPanel({
           <Code2 size={25} />
         </span>
         <div>
-          <strong>{link ? `@${link.username}` : "Make it yours."}</strong>
+          <strong>{unavailable?"Connection unavailable":link ? `@${link.username}` : "Make it yours."}</strong>
           <span>
-            {verified
+            {unavailable ? "Your saved verification has not been reset. Retry shortly." : verified
               ? "Profile connection verified"
               : link?.status === "rejected"
                 ? "Review not approved"
@@ -174,7 +175,7 @@ export function ConnectionPanel({
           </span>
         </div>
       </div>
-      <div className="connection-checks">
+      {!unavailable && <div className="connection-checks">
         <span>
           <ShieldCheck size={14} />
           {link?.control_verified
@@ -187,7 +188,7 @@ export function ConnectionPanel({
             ? "Matching email verified"
             : "Matching email check pending"}
         </span>
-      </div>
+      </div>}
       {stats && (
         <div className="snapshot-provenance">
           <span className="pill neutral">

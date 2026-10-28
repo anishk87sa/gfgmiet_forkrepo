@@ -68,11 +68,10 @@ export function ImportPanel({
       )}
       {unavailable && (
         <div className="notice">
-          The import service is awaiting database setup. Your saved progress is
-          safe.
+          The import service is temporarily unavailable. Your saved progress is retained. Retry shortly.
         </div>
       )}
-      {!verified && (
+      {!verified && !unavailable && (
         <div className="notice">
           Complete profile control and matching-email verification before
           submitting an import.

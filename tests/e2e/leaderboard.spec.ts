@@ -58,3 +58,12 @@ test("solved mode retains shared global ranks and source labels", async ({
   ).toBeVisible();
   await expect(page.getByText(/Oldest displayed snapshot/)).toBeVisible();
 });
+
+test("comparison selections can be cleared before choosing other profiles",async({page})=>{
+ test.skip(!!process.env.BASE_URL);await page.goto("/preview/leaderboard");
+ const checks=page.getByRole("checkbox");await checks.nth(0).check();await checks.nth(1).check();
+ await expect(checks.nth(2)).toBeDisabled();
+ await page.getByRole("button",{name:"Clear selection",exact:true}).click();
+ await expect(checks.nth(2)).toBeEnabled();await expect(checks.nth(0)).not.toBeChecked();
+ await expect(page.getByRole("button",{name:"Compare 0 students",exact:true})).toBeDisabled();
+});

@@ -13,19 +13,23 @@ export default async function Page({
   searchParams: Promise<{ saved?: string; error?: string }>;
 }) {
   const member = await requireMember("/settings");
-  const client = await serverClient();
-  const { data: link } = await client!
-    .from("gfg_links")
-    .select("username,status,control_verified,email_verified")
-    .eq("member_id", member.id)
-    .maybeSingle();
+  let link: {username:string;status:string;control_verified:boolean;email_verified:boolean}|null=null;
+  let connectionUnavailable=false;
+  if(!member.is_admin){
+    try{
+      const client=await serverClient();
+      if(!client)throw new Error();
+      const lookup=await client.from("gfg_links").select("username,status,control_verified,email_verified").eq("member_id",member.id).maybeSingle();
+      if(lookup.error)throw new Error();
+      link=lookup.data;
+    }catch{connectionUnavailable=true;}
+  }
   const params = await searchParams;
   let importStatus = null,
     importUnavailable = false;
-  try {
-    importStatus = await getImportStatus(member);
-  } catch {
-    importUnavailable = true;
+  if(!member.is_admin && !connectionUnavailable){
+    try { importStatus = await getImportStatus(member); }
+    catch { importUnavailable = true; }
   }
   return (
     <WorkspaceShell member={member} active="settings">
@@ -55,10 +59,9 @@ export default async function Page({
           </div>
         )}
         <section className="content-panel">
-          <h2>Profile and public visibility</h2>
+          <h2>{member.is_admin?"Private account profile":"Profile and public visibility"}</h2>
           <p>
-            Your college email stays private. Your name and verified GFG
-            statistics appear publicly only when you choose.
+            {member.is_admin?"This private organizer account is separate from student GFG profiles and public ranking.":"Your college email stays private. Your name and verified GFG statistics appear publicly only when you choose."}
           </p>
           <form action="/api/member/settings" method="post">
             <label htmlFor="displayName">Display name</label>
@@ -72,14 +75,14 @@ export default async function Page({
                 defaultValue={member.display_name}
               />
             </div>
-            <label className="checkbox-label">
+            {!member.is_admin && <label className="checkbox-label">
               <input
                 name="visible"
                 type="checkbox"
                 defaultChecked={member.public_visible}
               />{" "}
               Include my verified profile on the public leaderboard
-            </label>
+            </label>}
             <div style={{ marginTop: 25 }}>
               <button className="button">
                 Save settings <ArrowUpRight size={16} />
@@ -87,13 +90,14 @@ export default async function Page({
             </div>
           </form>
         </section>
-        <section className="content-panel" id="gfg-connection">
+        {!member.is_admin && <section className="content-panel" id="gfg-connection">
           <ShieldCheck color="var(--green)" />
           <h2 style={{ marginTop: 20 }}>Your GFG connection</h2>
+          {connectionUnavailable ? <div className="notice" role="status"><strong>Connection unavailable</strong><p>Your saved verification has not been reset. Reload to check your connection.</p><Link className="text-link" href="/settings">Retry connection check</Link></div> : <>
           {link && (
             <p>
               <strong>@{link.username}</strong> ·{" "}
-              {link.status === "approved"
+              {link.status === "approved" && link.control_verified && link.email_verified
                 ? "Verified connection"
                 : link.status === "rejected"
                   ? "Review not approved"
@@ -105,6 +109,8 @@ export default async function Page({
             verify profile control and the matching email separately. Never
             share passwords, cookies or one-time codes.
           </p>
+          <details className="connection-change" open={!link||link.status==="rejected"}>
+          <summary>{link?"Change GFG link or review request":"Connect your GFG profile"}</summary>
           <form action="/api/gfg/link" method="post">
             <label htmlFor="username">GFG username or profile URL</label>
             <div className="form-row">
@@ -117,7 +123,7 @@ export default async function Page({
                 defaultValue={link?.username || ""}
               />
               <button className="button">
-                {link ? "Request new link" : "Request verification"}{" "}
+                {link?.status==="rejected"?"Request new review":link ? "Request link change" : "Request verification"}{" "}
                 <ArrowUpRight size={16} />
               </button>
             </div>
@@ -127,6 +133,7 @@ export default async function Page({
               30 minutes.
             </small>
           </form>
+          </details>
           {link && (
             <div className="verification-status">
               <span>{link.control_verified ? "✓" : "○"} Profile control</span>
@@ -135,7 +142,8 @@ export default async function Page({
               </span>
             </div>
           )}
-        </section>
+          </>}
+        </section>}
         {!member.is_admin && (
           <ImportPanel
             username={link?.username || "your_gfg_handle"}
@@ -147,7 +155,7 @@ export default async function Page({
               )
             }
             status={importStatus}
-            unavailable={importUnavailable}
+            unavailable={importUnavailable||connectionUnavailable}
           />
         )}
         <section className="content-panel">

@@ -19,8 +19,9 @@ Preserve exact admission and verification, private admin identity, existing free
 
 ## Task 2 — Account-aware public and ranking flows
 
-- [ ] RED/GREEN header/home/footer actions across member/guest/unavailable and delayed responses, using a minimal no-store membership endpoint/context.
-- [ ] RED/GREEN leaderboard guidance/clear selection and separate organizer UI, without linking another account or weakening checks.
+- [x] RED/GREEN header/home/footer actions across member/guest/unavailable and delayed responses, using a minimal no-store membership endpoint/context.
+- [x] RED/GREEN leaderboard guidance/clear selection and separate organizer UI, without linking another account or weakening checks.
+- [x] Additional source findings reproduced and fixed: failed GFG lookup must not show a fresh-link form, approved status alone must not claim both checks, repeated same-handle requests must not reset verification, and connected dialogs must not restart onboarding. No database migration or actual account mutation used to verify them.
 - [ ] Commit verified account-flow changes.
 
 ## Task 3 — Reference-led visual consistency
