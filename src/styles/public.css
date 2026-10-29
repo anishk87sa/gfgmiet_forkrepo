@@ -824,6 +824,10 @@ summary::-webkit-details-marker {
   }
 }
 @media (max-width: 767px) {
+  .events-page h1,
+  .team-page h1 {
+    font-size: 30px;
+  }
   .site-header {
     width: calc(100% - 24px);
     margin-top: 12px;

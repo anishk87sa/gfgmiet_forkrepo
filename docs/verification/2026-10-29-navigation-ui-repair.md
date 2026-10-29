@@ -12,4 +12,6 @@ RED/GREEN: all six initial regressions failed behaviorally, then passed. They co
 
 Local verification:138 unit/SQL passed (2 opt-in hosted checks skipped);64 full development browser checks passed (1 production-only skip). After the heading correction,24 affected browser/accessibility/reduced-motion cases passed (1 development sample skipped in that targeted invocation). Lint and optimized production build including TypeScript passed. Captures and an11-width bounds audit were inspected. New tests exercise the actual app DOM without mocking disclosure state.
 
+Independent read-only review of `b4e193d..8ada9a6` found no Critical/Important issue. Its one Minor observation was a2px mobile heading-size difference after correcting h1 semantics; a scoped mobile rule restores the original30px size. The reviewer independently checked Escape focus restoration, same-path hash/back dismissal and no-JavaScript exclusivity on current-source3104. Privileged account/admission flows were set aside as unchanged; hosted acceptance remained a release check, not a reviewer claim.
+
 Verification/release evidence is appended after final checks. No provider, membership, verification, billing, schema or automatic GFG-access change is included. No genuine account mutation is needed for this UI repair.
