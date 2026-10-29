@@ -14,4 +14,6 @@ Local verification:138 unit/SQL passed (2 opt-in hosted checks skipped);64 full 
 
 Independent read-only review of `b4e193d..8ada9a6` found no Critical/Important issue. Its one Minor observation was a2px mobile heading-size difference after correcting h1 semantics; a scoped mobile rule restores the original30px size. The reviewer independently checked Escape focus restoration, same-path hash/back dismissal and no-JavaScript exclusivity on current-source3104. Privileged account/admission flows were set aside as unchanged; hosted acceptance remained a release check, not a reviewer claim.
 
+Final mobile capture also exposed the event-title arrow orphaned on its own line. A measured text/icon browser regression failed before correction; a bounded flex title keeps the icon alongside the title even when its text wraps. The initially staged merge514645b was deliberately not promoted; release uses the subsequent corrected merge instead.
+
 Verification/release evidence is appended after final checks. No provider, membership, verification, billing, schema or automatic GFG-access change is included. No genuine account mutation is needed for this UI repair.

@@ -344,6 +344,10 @@ summary::-webkit-details-marker {
 }
 .event-copy h3 {
   font-size: 36px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
 }
 .event-copy p {
   font-size: 15px;
