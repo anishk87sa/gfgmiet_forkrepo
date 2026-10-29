@@ -1,0 +1,15 @@
+# Public navigation and event UI repair
+
+User evidence: production `/events` screenshot with both desktop disclosures open, obscured menu items and concatenated event metrics. Source and a fresh1920×960 reproduction confirm these defects. Reference screenshot and captures remain local/ignored under `output/navigation-ui-repair/`.
+
+Root causes: independent native details had no shared disclosure group, outside/focus/navigation dismissal or breakpoint reset. The persistent public header therefore retained menus across client navigation. EventCard also concatenated strong values directly with text, without semantic whitespace or a visual gap. Existing checks exercised mobile menus/individual controls and responsive overflow, but not this desktop opening sequence; the earlier release claims did not cover it.
+
+Repair: native disclosure `name` permits one open header menu even without JavaScript. Shared header handlers dismiss on outside pointer, Escape, focus leaving, anchor activation, pathname change and resize; Escape restores trigger focus. Listener cleanup is scoped to the header. No new dependency or change to Settings disclosures. EventCard adds real text spacing plus a small baseline-aligned gap, fixing both homepage and events uses. Existing account-state logic, data and styles are preserved.
+
+Related accessibility finding: `/events` and `/team` used only h2 for their page title. Both now expose one h1; scoped sizing preserves their existing visual hierarchy. The regression failed before correction. An11-width layout audit (360–1920, including1001/1024/1100 breakpoints) found no document/header bounds overflow; no speculative layout rewrite was made.
+
+RED/GREEN: all six initial regressions failed behaviorally, then passed. They cover desktop exclusivity/outside dismissal, same-page/route/back navigation, keyboard focus/Escape, tablet outside/resize, semantic and measured metric spacing on both shared-card routes at390/1280/1920, and JavaScript-disabled native exclusivity. The seventh heading regression also failed before its fix. Fresh after-captures show one unobscured menu, separated metrics and usable mobile navigation with zero captured console/page errors. Dropdowns intentionally overlay page content while open; competing panels no longer overlap each other.
+
+Local verification:138 unit/SQL passed (2 opt-in hosted checks skipped);64 full development browser checks passed (1 production-only skip). After the heading correction,24 affected browser/accessibility/reduced-motion cases passed (1 development sample skipped in that targeted invocation). Lint and optimized production build including TypeScript passed. Captures and an11-width bounds audit were inspected. New tests exercise the actual app DOM without mocking disclosure state.
+
+Verification/release evidence is appended after final checks. No provider, membership, verification, billing, schema or automatic GFG-access change is included. No genuine account mutation is needed for this UI repair.

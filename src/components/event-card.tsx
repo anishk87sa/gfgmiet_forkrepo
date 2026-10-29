@@ -40,13 +40,13 @@ export function EventCard() {
         </p>
         <div className="event-card-stats">
           <span>
-            <strong>2,250</strong>registrations
+            <strong>2,250</strong>{" "}registrations
           </span>
           <span>
-            <strong>731</strong>registered teams
+            <strong>731</strong>{" "}registered teams
           </span>
           <span>
-            <strong>12–21 Sep</strong>2026
+            <strong>12–21 Sep</strong>{" "}2026
           </span>
         </div>
         <span className="text-link">
