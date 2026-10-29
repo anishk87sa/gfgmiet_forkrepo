@@ -65,3 +65,12 @@ test('events and team pages each expose one primary page heading',async({page})=
   await page.goto(path);await expect(page.getByRole('heading',{level:1})).toHaveCount(1);await expect(page.getByRole('heading',{level:1})).toBeVisible();
  }
 });
+
+test('the event title arrow does not wrap onto a line by itself on mobile',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/events');
+ const bounds=await page.locator('.event-copy h3').evaluate(heading=>{
+  const range=document.createRange();range.selectNodeContents(heading.firstChild!);
+  const textRows=[...range.getClientRects()];return{lastTextBottom:textRows.at(-1)!.bottom,iconTop:heading.querySelector('svg')!.getBoundingClientRect().top};
+ });
+ expect(bounds.iconTop).toBeLessThan(bounds.lastTextBottom);
+});
