@@ -1,0 +1,9 @@
+# Leaderboard workspace-frame repair
+
+User finding: the left workspace rail disappears after selecting Leaderboard. Source confirms that the sidebar linked to `/leaderboard`, while SiteFrame always classified it as public and its page returned only ranking content. This was a route-framing defect, not a CSS visibility or login failure.
+
+The leaderboard now selects its frame using the existing server-verified getMember result: active students and organizers receive WorkspaceShell with Leaderboard active, while visitors receive exactly one reused public header/footer. The root frame defers this route's framing to its page. The shell's breadcrumb and mobile Ranks state now support Leaderboard. No member data was added to the public session API. Temporary optional identity failures preserve readable public ranking and neutral account guidance rather than creating a fake workspace identity.
+
+RED/GREEN: initial server render tests reproduced missing student/organizer rails and incorrect breadcrumb. Subsequent cases cover both ordering modes and cursors, single public framing for guests, and safe lookup failure. Two browser regressions reproduced the sidebar loss in the labelled development workspace journey; the fixture route now keeps its own sidebar and active mobile Ranks/More navigation. This fixture is expressly a frame sample, not production ranking or authenticated acceptance, and remains excluded in production.
+
+Six final server-render regressions pass with trusted membership explicitly mocked. Three browser frame checks passed, including actual signed-out `/leaderboard` order changes. The full development browser suite passed69 cases with1 production-only skip. Production build/lint/typecheck and final review/release evidence follow below. No provider, admission, ownership, matching-email, schema, stored data, GFG automation or hosting-plan change is included.

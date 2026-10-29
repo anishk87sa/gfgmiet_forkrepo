@@ -24,15 +24,17 @@ export function WorkspaceShell({
   children,
 }: {
   member: Member;
-  active?: "dashboard" | "profile" | "settings" | "admin" | "learning";
+  active?: "dashboard" | "profile" | "settings" | "admin" | "learning" | "leaderboard";
   preview?: boolean;
   children: React.ReactNode;
 }) {
   const [panel, setPanel] = useState<"help" | "updates" | "more" | null>(null);
   const route = (name: string) =>
-    preview && (name === "dashboard" || name === "profile")
-      ? `/preview/workspace${name === "profile" ? "?view=profile" : ""}`
-      : `/${name}`;
+    preview && name === "leaderboard"
+      ? "/preview/workspace?view=leaderboard"
+      : preview && (name === "dashboard" || name === "profile")
+        ? `/preview/workspace${name === "profile" ? "?view=profile" : ""}`
+        : `/${name}`;
   const initials = member.display_name
     .split(" ")
     .filter(Boolean)
@@ -50,7 +52,7 @@ export function WorkspaceShell({
     { name: "Learn", path: "/learning", icon: BookOpen, key: "learning" },
     {
       name: "Leaderboard",
-      path: "/leaderboard",
+      path: route("leaderboard"),
       icon: Trophy,
       key: "leaderboard",
     },
@@ -131,6 +133,8 @@ export function WorkspaceShell({
                     ? "Organizer workspace"
                     : active === "learning"
                       ? "Your learning"
+                      : active === "leaderboard"
+                        ? "Leaderboard"
                       : "Overview"}
             </strong>
           </div>
