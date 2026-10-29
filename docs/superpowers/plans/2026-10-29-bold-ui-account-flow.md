@@ -33,5 +33,5 @@ Preserve exact admission and verification, private admin identity, existing free
 ## Task 4 — Review and release
 
 - [x] Full tests/lint/types/build and browser journey audit; inspect broken public links, caching/privacy and errors.
-- [ ] Independent whole-branch review, one TDD fix pass for important findings, then merge preserving history and verify attribution/parity.
-- [ ] Stage exact tested code on existing Vercel, verify before promotion, run live checks and record actual scope/rollback. Ask only for genuinely unavailable owner actions.
+- [x] Independent whole-branch review, one TDD fix pass for important findings, then merge preserving history and verify attribution/parity.
+- [x] Stage exact tested code on existing Vercel, verify before promotion, run live checks and record actual scope/rollback. Ask only for genuinely unavailable owner actions.
