@@ -2,6 +2,9 @@ import Link from "next/link";
 import { getLeaderboard } from "@/lib/leaderboard";
 import {getLeaderboardAccount} from "@/lib/leaderboard-account";
 import { LeaderboardBoard } from "@/components/leaderboard/board";
+import { getMember } from "@/lib/auth/member";
+import { WorkspaceShell } from "@/components/workspace/shell";
+import { PublicSiteFrame } from "@/components/site-frame";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Campus leaderboard" };
 export default async function Page({
@@ -21,7 +24,10 @@ export default async function Page({
     error = "The leaderboard is temporarily unavailable. Try again soon.";
   }
   const account=await getLeaderboardAccount(order);
-  return (
+  let member = null;
+  try { member = await getMember(); }
+  catch { /* Optional identity failure must not hide the public board. */ }
+  const content = (
     <main id="main" className="container page-main leaderboard-page">
       <div className="page-heading">
         <div>
@@ -44,4 +50,7 @@ export default async function Page({
       />
     </main>
   );
+  return member
+    ? <WorkspaceShell member={member} active="leaderboard">{content}</WorkspaceShell>
+    : <PublicSiteFrame>{content}</PublicSiteFrame>;
 }
