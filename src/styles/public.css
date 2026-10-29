@@ -191,6 +191,10 @@ summary::-webkit-details-marker {
   margin-top: 20px;
   max-width: 620px;
 }
+.events-page h1,
+.team-page h1 {
+  font-size: clamp(28px, 3vw, 40px);
+}
 .section-aside {
   max-width: 360px;
   font-size: 15px;
@@ -354,6 +358,11 @@ summary::-webkit-details-marker {
 .event-card-stats strong {
   color: var(--text);
   font-weight: 500;
+}
+.event-card-stats > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
 }
 .practice-grid {
   display: grid;
@@ -815,6 +824,10 @@ summary::-webkit-details-marker {
   }
 }
 @media (max-width: 767px) {
+  .events-page h1,
+  .team-page h1 {
+    font-size: 30px;
+  }
   .site-header {
     width: calc(100% - 24px);
     margin-top: 12px;

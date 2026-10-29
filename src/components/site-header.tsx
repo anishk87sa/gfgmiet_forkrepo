@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Menu, ArrowRight } from "lucide-react";
 import { Brand } from "./brand";
 import {MemberAction,usePublicAccount} from "./account-actions";
@@ -24,22 +25,49 @@ function LearningLinks() {
     </>
   );
 }
+function closeNavigation(header: HTMLElement | null) {
+  header?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(menu => { menu.open = false; });
+}
 export function SiteHeader() {
-  const mobile = useRef<HTMLDetailsElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const pathname = usePathname();
   const account=usePublicAccount();
+  useEffect(() => {
+    const dismissOutside = (event: PointerEvent) => {
+      header.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(menu => {
+        if (!menu.contains(event.target as Node)) menu.open = false;
+      });
+    };
+    const dismissOnResize = () => closeNavigation(header.current);
+    document.addEventListener("pointerdown", dismissOutside);
+    window.addEventListener("resize", dismissOnResize);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      window.removeEventListener("resize", dismissOnResize);
+    };
+  }, []);
+  useEffect(() => { closeNavigation(header.current); }, [pathname]);
   return (
-    <header className="site-header">
+    <header
+      ref={header}
+      className="site-header"
+      onClick={event => { if ((event.target as Element).closest("a")) closeNavigation(header.current); }}
+      onBlur={event => {
+        const menu = (event.target as Element).closest<HTMLDetailsElement>("details");
+        if (menu && !menu.contains(event.relatedTarget)) menu.open = false;
+      }}
+      onKeyDown={event => {
+        if (event.key !== "Escape") return;
+        const menu = (event.target as Element).closest<HTMLDetailsElement>("details[open]");
+        if (menu) { menu.open = false; menu.querySelector("summary")?.focus(); }
+      }}
+    >
       <div className="header-inner">
         <Brand />
         <nav className="desktop-nav" aria-label="Main navigation">
           <details
             className="nav-dropdown"
-            onKeyDown={(e) => {
-              if (e.key === "Escape") {
-                e.currentTarget.open = false;
-                e.currentTarget.querySelector("summary")?.focus();
-              }
-            }}
+            name="gfg-miet-navigation"
           >
             <summary>
               Community <ChevronDown size={14} />
@@ -50,12 +78,7 @@ export function SiteHeader() {
           </details>
           <details
             className="nav-dropdown"
-            onKeyDown={(e) => {
-              if (e.key === "Escape") {
-                e.currentTarget.open = false;
-                e.currentTarget.querySelector("summary")?.focus();
-              }
-            }}
+            name="gfg-miet-navigation"
           >
             <summary>
               Learn <ChevronDown size={14} />
@@ -76,24 +99,14 @@ export function SiteHeader() {
           </MemberAction>
         </div>
         <details
-          ref={mobile}
           className="mobile-nav"
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              e.currentTarget.open = false;
-              e.currentTarget.querySelector("summary")?.focus();
-            }
-          }}
+          name="gfg-miet-navigation"
         >
           <summary aria-label="Open navigation">
             <Menu size={23} />
           </summary>
           <nav
             aria-label="Mobile navigation"
-            onClick={(e) => {
-              if ((e.target as HTMLElement).closest("a") && mobile.current)
-                mobile.current.open = false;
-            }}
           >
             <span className="nav-group-label">Community</span>
             <CommunityLinks />
