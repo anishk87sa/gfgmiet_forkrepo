@@ -1,33 +1,43 @@
 import {test,expect} from '@playwright/test';
 
-test('desktop disclosures are exclusive and dismiss on an outside pointer',async({page})=>{
- await page.setViewportSize({width:1536,height:960});await page.goto('/events');
- const menus=page.locator('.desktop-nav details'),community=menus.nth(0),learn=menus.nth(1);
- await community.locator('summary').click();await expect(community).toHaveAttribute('open','');
- await learn.locator('summary').click();await expect(learn).toHaveAttribute('open','');
- await expect(community).not.toHaveAttribute('open','');
- await page.locator('main').click({position:{x:4,y:4}});
- await expect(learn).not.toHaveAttribute('open','');
+test('the Learn disclosure dismisses on an outside pointer', async ({ page }) => {
+  await page.setViewportSize({ width: 1536, height: 960 });
+  await page.goto('/events');
+  const learn = page.locator('.desktop-nav details');
+  await learn.locator('summary').click();
+  await expect(learn).toHaveAttribute('open', '');
+  await page.locator('main').click({ position: { x: 4, y: 4 } });
+  await expect(learn).not.toHaveAttribute('open', '');
 });
 
-test('navigation and browser back do not retain an open dropdown',async({page})=>{
- await page.setViewportSize({width:1280,height:900});await page.goto('/events');
- const menu=page.locator('.desktop-nav details').first();
- await menu.locator('summary').click();await menu.getByRole('link',{name:'Events',exact:true}).click();
- await expect(menu).not.toHaveAttribute('open','');
- await menu.locator('summary').click();await menu.getByRole('link',{name:'Core team',exact:true}).click();
- await expect(page).toHaveURL(/\/team#core-team$/);await expect(page.locator('.site-header details[open]')).toHaveCount(0);
- await page.goBack();await expect(page.locator('.site-header details[open]')).toHaveCount(0);
+test('navigation and browser back do not retain the Learn dropdown', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/events');
+  const learn = page.locator('.desktop-nav details');
+  await learn.locator('summary').click();
+  await learn.getByRole('link', { name: 'Courses', exact: true }).click();
+  await expect(page).toHaveURL(/\/courses$/);
+  await expect(learn).not.toHaveAttribute('open', '');
+  await page.goBack();
+  await expect(page).toHaveURL(/\/events$/);
+  await expect(learn).not.toHaveAttribute('open', '');
 });
 
-test('keyboard focus leaving a menu dismisses it and Escape returns to its trigger',async({page})=>{
- await page.setViewportSize({width:1280,height:900});await page.goto('/events');
- const menu=page.locator('.desktop-nav details').nth(1),summary=menu.locator('summary');
- await summary.focus();await summary.press('Enter');await page.keyboard.press('Tab');
- await expect(menu.getByRole('link',{name:'Courses',exact:true})).toBeFocused();
- await page.keyboard.press('Escape');await expect(menu).not.toHaveAttribute('open','');await expect(summary).toBeFocused();
- await summary.press('Enter');await page.locator('.desktop-nav').getByRole('link',{name:'Events',exact:true}).last().focus();
- await expect(menu).not.toHaveAttribute('open','');
+test('keyboard focus leaving Learn dismisses it and Escape returns to its trigger', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/events');
+  const learn = page.locator('.desktop-nav details');
+  const summary = learn.locator('summary');
+  await summary.focus();
+  await summary.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(learn.getByRole('link', { name: 'Courses', exact: true })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(learn).not.toHaveAttribute('open', '');
+  await expect(summary).toBeFocused();
+  await summary.press('Enter');
+  await page.locator('.desktop-nav').getByRole('link', { name: 'Events', exact: true }).focus();
+  await expect(learn).not.toHaveAttribute('open', '');
 });
 
 test('tablet menu dismisses outside and does not return open after changing layout',async({page})=>{
@@ -53,11 +63,15 @@ test('event metrics retain semantic and visible spacing on the shared card',asyn
  }
 });
 
-test('native desktop disclosure exclusivity works without JavaScript',async({browser})=>{
- const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:1280,height:900}});const page=await context.newPage();
- await page.goto('/events');const menus=page.locator('.desktop-nav details');
- await menus.nth(0).locator('summary').click();await menus.nth(1).locator('summary').click();
- await expect(menus.nth(0)).not.toHaveAttribute('open','');await expect(menus.nth(1)).toHaveAttribute('open','');await context.close();
+test('Learn exposes working links without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  await page.goto('/events');
+  const learn = page.locator('.desktop-nav details');
+  await learn.locator('summary').click();
+  await learn.getByRole('link', { name: 'Courses', exact: true }).click();
+  await expect(page).toHaveURL(/\/courses$/);
+  await context.close();
 });
 
 test('events and team pages each expose one primary page heading',async({page})=>{

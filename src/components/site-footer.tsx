@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Brand } from "./brand";
 export function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" id="contact">
       <div className="container">
         <div className="footer-top">
           <div>

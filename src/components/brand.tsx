@@ -18,7 +18,7 @@ export function Brand() {
       </svg>
       <span>
         <strong>GeeksforGeeks</strong>
-        <small>CAMPUS BODY · MIET</small>
+        <small>Campus Body · MIET</small>
       </span>
     </Link>
   );

@@ -2,15 +2,20 @@
   box-sizing: border-box;
 }
 html {
+  --site-header-height: 76px;
   scroll-behavior: smooth;
-  scroll-padding-top: 112px;
+  scroll-padding-top: calc(var(--site-header-height) + 12px);
   scrollbar-gutter: stable;
 }
 body {
   margin: 0;
+  padding-top: var(--site-header-height);
   background: var(--bg);
   color: var(--text);
   font: 16px/1.6 var(--font);
+}
+@media (max-width: 767px) {
+  html { --site-header-height: 64px; }
 }
 a {
   color: inherit;

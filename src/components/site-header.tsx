@@ -1,107 +1,116 @@
 "use client";
+
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu } from "lucide-react";
 import { Brand } from "./brand";
-function CommunityLinks() {
-  return (
-    <>
-      <Link href="/#about">About the community</Link>
-      <Link href="/events">Events</Link>
-      <span className="nav-group-label">Our team</span>
-      <Link href="/team#core-team">Core team</Link>
-      <Link href="/team#volunteers">Volunteers</Link>
-    </>
-  );
+
+const primaryLinks = [
+  { href: "/", label: "Home" },
+  { href: "/#about", label: "About" },
+  { href: "/events", label: "Events" },
+  { href: "/team", label: "Team" },
+];
+const learningLinks = [
+  { href: "/courses", label: "Courses" },
+  { href: "/roadmaps", label: "Roadmaps" },
+  { href: "/resources", label: "Resources" },
+  { href: "/learning", label: "Saved learning" },
+];
+
+function NavigationLinks({
+  links,
+  pathname,
+}: {
+  links: { href: string; label: string }[];
+  pathname: string;
+}) {
+  return links.map(({ href, label }) => (
+    <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
+      {label}
+    </Link>
+  ));
 }
-function LearningLinks() {
-  return (
-    <>
-      <Link href="/courses">Courses</Link>
-      <Link href="/roadmaps">Roadmaps</Link>
-      <Link href="/resources">Resources</Link>
-      <Link href="/learning">Saved learning</Link>
-    </>
-  );
-}
+
 function closeNavigation(header: HTMLElement | null) {
-  header?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(menu => { menu.open = false; });
+  header?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach((menu) => {
+    menu.open = false;
+  });
 }
+
 export function SiteHeader() {
   const header = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  const previousPath = useRef(pathname);
+  const learningPage = learningLinks.some(({ href }) =>
+    pathname === href || pathname.startsWith(href + "/"),
+  );
+
   useEffect(() => {
     const dismissOutside = (event: PointerEvent) => {
-      header.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(menu => {
-        if (!menu.contains(event.target as Node)) menu.open = false;
-      });
+      if (event.target instanceof Node && !header.current?.contains(event.target))
+        closeNavigation(header.current);
     };
-    const dismissOnResize = () => closeNavigation(header.current);
+    const dismiss = () => closeNavigation(header.current);
     document.addEventListener("pointerdown", dismissOutside);
-    window.addEventListener("resize", dismissOnResize);
+    window.addEventListener("resize", dismiss);
+    window.addEventListener("popstate", dismiss);
     return () => {
       document.removeEventListener("pointerdown", dismissOutside);
-      window.removeEventListener("resize", dismissOnResize);
+      window.removeEventListener("resize", dismiss);
+      window.removeEventListener("popstate", dismiss);
     };
   }, []);
-  useEffect(() => { closeNavigation(header.current); }, [pathname]);
+
+  useEffect(() => {
+    if (previousPath.current !== pathname) closeNavigation(header.current);
+    previousPath.current = pathname;
+  }, [pathname]);
+
   return (
     <header
-      ref={header}
       className="site-header"
-      onClick={event => { if ((event.target as Element).closest("a")) closeNavigation(header.current); }}
-      onBlur={event => {
+      ref={header}
+      onClick={(event) => {
+        if ((event.target as Element).closest("a")) closeNavigation(header.current);
+      }}
+      onBlur={(event) => {
         const menu = (event.target as Element).closest<HTMLDetailsElement>("details");
         if (menu && !menu.contains(event.relatedTarget)) menu.open = false;
       }}
-      onKeyDown={event => {
+      onKeyDown={(event) => {
         if (event.key !== "Escape") return;
         const menu = (event.target as Element).closest<HTMLDetailsElement>("details[open]");
-        if (menu) { menu.open = false; menu.querySelector("summary")?.focus(); }
+        if (menu) {
+          menu.open = false;
+          menu.querySelector("summary")?.focus();
+        }
       }}
     >
       <div className="header-inner">
         <Brand />
         <nav className="desktop-nav" aria-label="Main navigation">
-          <details
-            className="nav-dropdown"
-            name="gfg-miet-navigation"
-          >
-            <summary>
-              Community <ChevronDown size={14} />
+          <NavigationLinks links={primaryLinks} pathname={pathname} />
+          <details className="nav-dropdown">
+            <summary className={learningPage ? "nav-active" : undefined}>
+              Learn <ChevronDown size={14} aria-hidden="true" />
             </summary>
             <div className="submenu">
-              <CommunityLinks />
+              <NavigationLinks links={learningLinks} pathname={pathname} />
             </div>
           </details>
-          <details
-            className="nav-dropdown"
-            name="gfg-miet-navigation"
-          >
-            <summary>
-              Learn <ChevronDown size={14} />
-            </summary>
-            <div className="submenu">
-              <LearningLinks />
-            </div>
-          </details>
-          <Link href="/events">Events</Link>
+          <Link href="/#contact">Contact</Link>
         </nav>
-        <details
-          className="mobile-nav"
-          name="gfg-miet-navigation"
-        >
+        <details className="mobile-nav">
           <summary aria-label="Open navigation">
-            <Menu size={23} />
+            Menu <Menu size={20} aria-hidden="true" />
           </summary>
-          <nav
-            aria-label="Mobile navigation"
-          >
-            <span className="nav-group-label">Community</span>
-            <CommunityLinks />
+          <nav aria-label="Mobile navigation">
+            <NavigationLinks links={primaryLinks} pathname={pathname} />
             <span className="nav-group-label">Learn</span>
-            <LearningLinks />
+            <NavigationLinks links={learningLinks} pathname={pathname} />
+            <Link href="/#contact">Contact</Link>
           </nav>
         </details>
       </div>
