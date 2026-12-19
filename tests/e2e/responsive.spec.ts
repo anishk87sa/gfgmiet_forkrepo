@@ -11,7 +11,6 @@ for (const width of [360, 390, 768, 1280, 1440])
       "/courses",
       "/roadmaps",
       "/roadmaps/react-projects",
-      "/leaderboard",
       "/join",
     ]) {
       await page.goto(path);
@@ -67,7 +66,6 @@ test("public routes have no serious accessibility violations", async ({
     "/courses",
     "/roadmaps",
     "/roadmaps/react-projects",
-    "/leaderboard",
     "/join",
     "/privacy",
   ]) {
@@ -81,15 +79,9 @@ test("public routes have no serious accessibility violations", async ({
     ).toEqual([]);
   }
 });
-test("public APIs do not leak identity data and cron rejects unauthenticated work", async ({
+test("cron rejects unauthenticated work", async ({
   request,
 }) => {
-  const result = await request.get("/api/leaderboard");
-  expect(result.status()).toBe(200);
-  const text = await result.text();
-  expect(text).not.toMatch(
-    /@miet\.ac\.in|member_id|reviewer_id|service_role|SUPABASE_SECRET/,
-  );
   expect((await request.get("/api/cron/gfg")).status()).toBe(401);
 });
 test("homepage loads without console errors or failed local assets", async ({

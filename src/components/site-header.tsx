@@ -88,7 +88,6 @@ export function SiteHeader() {
             </div>
           </details>
           <Link href="/events">Events</Link>
-          <Link href="/leaderboard">Leaderboard</Link>
         </nav>
         <div className="public-header-actions">
           {account==="guest" && <Link className="workspace-entry" href="/sign-in" prefetch={false}>
@@ -112,7 +111,6 @@ export function SiteHeader() {
             <CommunityLinks />
             <span className="nav-group-label">Learn</span>
             <LearningLinks />
-            <Link href="/leaderboard">Leaderboard</Link>
             <MemberAction className="button" guestLabel="Join with MIET email"><ArrowUpRight size={16}/></MemberAction>
           </nav>
         </details>

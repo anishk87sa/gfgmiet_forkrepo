@@ -175,8 +175,7 @@ export function PathPreview() {
             <div>
               <strong>Keep learning with direction</strong>
               <p>
-                Follow roadmaps, save useful resources and choose whether to
-                join the campus leaderboard.
+                Follow roadmaps and save useful resources as you learn.
               </p>
             </div>
           </div>

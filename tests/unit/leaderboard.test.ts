@@ -1,3 +1,0 @@
-import {test,expect} from "vitest";import {decodeLeaderboardCursor}from"@/lib/leaderboard";
-const encode=(x:unknown)=>Buffer.from(JSON.stringify(x)).toString("base64url");
-test("pagination cursor belongs to its selected mode and has bounded canonical values",()=>{expect(decodeLeaderboardCursor(encode({order:"score",a:100,b:20,u:"student_1"}),"score")).toEqual({order:"score",a:100,b:20,u:"student_1"});expect(()=>decodeLeaderboardCursor(encode({order:"score",a:100,b:20,u:"student_1"}),"solved")).toThrow();for(const a of [-1,1.5,100000001])expect(()=>decodeLeaderboardCursor(encode({order:"score",a,b:1,u:"student_1"}),"score")).toThrow();expect(()=>decodeLeaderboardCursor("invalid","score")).toThrow();});

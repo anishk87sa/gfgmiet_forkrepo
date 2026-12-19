@@ -168,19 +168,19 @@ test("production never serves the sample student workspace", async ({
     !process.env.BASE_URL,
     "Verify against a production build or hosted site",
   );
-  for (const path of ["/preview/workspace", "/preview/leaderboard"]) {
+  for (const path of ["/preview/workspace"]) {
     const response = await request.get(path);
     expect(response.status()).toBe(404);
     expect(await response.text()).not.toMatch(/demo_student|sample_one/);
   }
 });
 
-test("workspace offers truthful rank and learning cards with accessible saved values", async ({
+test("workspace offers learning cards with accessible saved values", async ({
   page,
 }) => {
   test.skip(!!process.env.BASE_URL);
   await page.goto("/preview/workspace");
-  await expect(page.getByText("CAMPUS RANK", { exact: true })).toBeVisible();
+  await expect(page.getByText("CAMPUS RANK", { exact: true })).toHaveCount(0);
   await expect(
     page.getByText("LEARNING PROGRESS", { exact: true }),
   ).toBeVisible();

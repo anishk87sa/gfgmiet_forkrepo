@@ -26,7 +26,7 @@ test('keyboard focus leaving a menu dismisses it and Escape returns to its trigg
  await summary.focus();await summary.press('Enter');await page.keyboard.press('Tab');
  await expect(menu.getByRole('link',{name:'Courses',exact:true})).toBeFocused();
  await page.keyboard.press('Escape');await expect(menu).not.toHaveAttribute('open','');await expect(summary).toBeFocused();
- await summary.press('Enter');await page.locator('.desktop-nav').getByRole('link',{name:'Leaderboard',exact:true}).focus();
+ await summary.press('Enter');await page.locator('.desktop-nav').getByRole('link',{name:'Events',exact:true}).last().focus();
  await expect(menu).not.toHaveAttribute('open','');
 });
 

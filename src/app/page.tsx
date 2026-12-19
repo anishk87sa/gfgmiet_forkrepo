@@ -5,7 +5,6 @@ import {
   Code2,
   Layers3,
   Users2,
-  Trophy,
   BookOpen,
   GitBranch,
   GraduationCap,
@@ -165,27 +164,7 @@ export default function Page() {
         </div>
       </section>
       <section className="section section-rule">
-        <div className="container practice-grid">
-          <Reveal className="practice-main">
-            <span className="square-icon">
-              <Trophy size={24} />
-            </span>
-            <span className="micro-label">A LITTLE HEALTHY COMPETITION</span>
-            <h2>
-              Your effort deserves
-              <br />a place.
-            </h2>
-            <p>
-              Compare GFG coding scores and solved counts with verified,
-              participating students from your campus.
-            </p>
-            <Link className="button secondary" href="/leaderboard">
-              Explore the leaderboard <ArrowUpRight size={18} />
-            </Link>
-            <small className="quiet-note">
-              Real participating profiles. Public visibility is your choice.
-            </small>
-          </Reveal>
+        <div className="container">
           <Reveal className="practice-side">
             <span className="square-icon">
               <Code2 size={24} />

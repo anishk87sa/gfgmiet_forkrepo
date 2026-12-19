@@ -12,7 +12,7 @@ test("a returning member gets workspace actions across public navigation, not jo
  await expect(header.getByRole("link",{name:"Join the community",exact:true})).toHaveCount(0);
  await expect(page.locator("main").getByRole("link",{name:"Join with MIET email",exact:true})).toHaveCount(0);
  await expect(page.locator(".site-footer").getByRole("link",{name:"Become a member",exact:true})).toHaveCount(0);
- await header.getByRole("link",{name:"Leaderboard",exact:true}).click();
+ await header.locator(".desktop-nav").getByRole("link",{name:"Events",exact:true}).click();
  await expect(header.getByRole("link",{name:"My workspace",exact:true})).toBeVisible();
  await expect(header.getByRole("link",{name:"Join the community",exact:true})).toHaveCount(0);
 });
