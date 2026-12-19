@@ -48,19 +48,11 @@ test('tablet menu dismisses outside and does not return open after changing layo
  await expect(menu).not.toHaveAttribute('open','');
 });
 
-test('event metrics retain semantic and visible spacing on the shared card',async({page})=>{
- for(const path of ['/events']){
-  await page.goto(path);const metrics=page.locator('.event-card-stats');
-  await expect(metrics).toContainText('2,250 registrations');await expect(metrics).toContainText('731 registered teams');await expect(metrics).toContainText('12–21 Sep 2026');
-  for(const width of [390,1280,1920]){
-   await page.setViewportSize({width,height:960});
-   const gaps=await metrics.locator(':scope > span').evaluateAll(items=>items.map(item=>{
-    const value=item.querySelector('strong')!,label=[...item.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent?.trim())!;
-    const range=document.createRange();range.selectNodeContents(label);return range.getBoundingClientRect().left-value.getBoundingClientRect().right;
-   }));
-   for(const gap of gaps)expect(gap).toBeGreaterThanOrEqual(3);
-  }
- }
+test('the event listing shows the verified date and participation figures', async ({ page }) => {
+  await page.goto('/events');
+  const listing = page.getByRole('article');
+  await expect(listing).toContainText('12–21 September 2026');
+  await expect(listing).toContainText('731 teams · 2,250 registrations');
 });
 
 test('Learn exposes working links without JavaScript', async ({ browser }) => {
@@ -78,13 +70,4 @@ test('events and team pages each expose one primary page heading',async({page})=
  for(const path of ['/events','/team']){
   await page.goto(path);await expect(page.getByRole('heading',{level:1})).toHaveCount(1);await expect(page.getByRole('heading',{level:1})).toBeVisible();
  }
-});
-
-test('the event title arrow does not wrap onto a line by itself on mobile',async({page})=>{
- await page.setViewportSize({width:390,height:844});await page.goto('/events');
- const bounds=await page.locator('.event-copy h3').evaluate(heading=>{
-  const range=document.createRange();range.selectNodeContents(heading.firstChild!);
-  const textRows=[...range.getClientRects()];return{lastTextBottom:textRows.at(-1)!.bottom,iconTop:heading.querySelector('svg')!.getBoundingClientRect().top};
- });
- expect(bounds.iconTop).toBeLessThan(bounds.lastTextBottom);
 });

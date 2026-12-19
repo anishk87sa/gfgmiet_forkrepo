@@ -1,4 +1,18 @@
 import { test, expect } from "@playwright/test";
+
+test("the event archive links to results on mobile", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/events");
+  await expect(page.getByRole("heading", { name: "Events", level: 1 })).toBeVisible();
+  await page.getByRole("link", { name: "View event and results" }).click();
+  await expect(page).toHaveURL(/\/events\/geeks2code-2026$/);
+  await expect(page.getByRole("heading", { name: "Geeks2Code 2026", level: 1 })).toBeVisible();
+  await page.getByRole("link", { name: "View results", exact: true }).click();
+  await expect(page).toHaveURL(/#results$/);
+  await expect(page.getByRole("heading", { name: "Winning teams", exact: true })).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+});
 test("completed event contains confirmed participation and tied winners", async ({
   page,
 }) => {
