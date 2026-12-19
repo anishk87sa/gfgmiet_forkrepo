@@ -74,7 +74,7 @@ export function Catalog({
           Clear filters
         </Link>
       </form>
-      <LearningProvider browserOnly>
+      <LearningProvider>
         <LearningStatus />
         <div className="resource-grid">
           {items.map((r) => (

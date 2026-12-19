@@ -100,7 +100,7 @@ test("homepage loads without console errors or failed local assets", async ({
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   expect(errors).toEqual([]);
 });
-test("mobile hero keeps its title and join action clear of the path preview", async ({
+test("mobile hero keeps its title and events action clear of the path preview", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -108,7 +108,7 @@ test("mobile hero keeps its title and join action clear of the path preview", as
   const title = await page.getByRole("heading", { level: 1 }).boundingBox();
   const action = await page
     .locator(".hero-actions")
-    .getByRole("link", { name: "Join with MIET email", exact: true })
+    .getByRole("link", { name: "Explore events", exact: true })
     .boundingBox();
   const preview = await page.locator(".path-preview").boundingBox();
   expect(title!.y + title!.height).toBeLessThan(action!.y);

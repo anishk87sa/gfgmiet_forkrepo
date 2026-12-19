@@ -104,31 +104,15 @@ testPublic("unknown roadmap returns 404 and legacy resources keep query filters"
   expect(accountRequests).toEqual([]);
 });
 
-test("account learning only imports browser saves after an explicit action", async ({ page }) => {
-  await page.addInitScript(() =>
-    localStorage.setItem(
-      "gfgmiet:learning:v1",
-      JSON.stringify({ completedIds: [], bookmarkIds: ["cs50"] }),
-    ),
-  );
-  await page.route("**/api/learning/state", (route) =>
-    route.fulfill({
-      json: { authenticated: true, state: { completedIds: [], bookmarkIds: [] } },
-    }),
-  );
-  let imports = 0;
-  await page.route("**/api/learning/import", (route) => {
-    imports++;
-    return route.fulfill({
-      json: { authenticated: true, state: route.request().postDataJSON() },
-    });
+testPublic("denied storage reads keep roadmap content available", async ({ page, accountRequests }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.getItem = () => {
+      throw new Error("Storage access denied");
+    };
   });
-  await page.goto("/preview/workspace?view=learning");
-  const importButton = page.getByRole("button", { name: "Import this browser’s saved learning" });
-  await expect(importButton).toBeEnabled();
-  await expect(page.getByText("Import browser saves to see them in your account.")).toBeVisible();
-  expect(imports).toBe(0);
-  await importButton.click();
-  await expect(page.getByRole("heading", { name: "CS50x", exact: true })).toBeVisible();
-  expect(imports).toBe(1);
+  await page.goto("/roadmaps/dsa-foundations");
+  await expect(page.getByRole("status")).toContainText("Browser storage is unavailable");
+  await expect(page.getByRole("progressbar")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Choose your language" })).toBeVisible();
+  expect(accountRequests).toEqual([]);
 });

@@ -69,7 +69,7 @@ export function RoadmapProgress({ roadmap }: { roadmap: Roadmap }) {
               <input
                 type="checkbox"
                 checked={l.state.completedIds.includes(m.id)}
-                disabled={!l.ready || l.pending}
+                disabled={!l.ready}
                 onChange={(e) =>
                   void l.change("progress", m.id, e.target.checked)
                 }

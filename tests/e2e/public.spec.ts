@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("visitors can understand and join the community", async ({ page }) => {
+test("visitors can discover events and learning paths", async ({ page }) => {
   await page.goto("/");
   await expect(
     page.getByRole("heading", {
@@ -9,9 +9,9 @@ test("visitors can understand and join the community", async ({ page }) => {
   ).toBeVisible();
   await expect(
     page
-      .getByRole("link", { name: "Join with MIET email", exact: true })
+      .getByRole("link", { name: "Explore events", exact: true })
       .first(),
-  ).toHaveAttribute("href", "/join");
+  ).toHaveAttribute("href", "/events");
   await expect(
     page.getByRole("link", { name: "Explore learning paths", exact: true }),
   ).toHaveAttribute("href", "/roadmaps");

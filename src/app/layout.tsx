@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import "@/styles/tokens.css";
 import "./globals.css";
 import "@/styles/public.css";
-import "@/styles/workspace.css";
 import "@/styles/learning.css";
 import { SiteFrame } from "@/components/site-frame";
 

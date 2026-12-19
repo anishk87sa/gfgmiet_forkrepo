@@ -1,21 +1,17 @@
 "use client";
 import Link from "next/link";
-import {MemberAction} from "../account-actions";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
-  ArrowRight,
   Code2,
   Layers3,
   Users2,
   BookOpen,
-  ShieldCheck,
   Check,
   Compass,
 } from "lucide-react";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { Dialog } from "@/components/dialog";
 import { event } from "@/content/events";
 type Path = "practice" | "build" | "community";
 const content = {
@@ -53,13 +49,12 @@ const content = {
 };
 export function PathPreview() {
   const [path, setPath] = useState<Path>("practice"),
-    [open, setOpen] = useState(false),
     reduced = useReducedMotion(),
     item = content[path],
     Icon = path === "practice" ? Code2 : path === "build" ? Layers3 : Users2;
   return (
     <>
-      <div className="path-preview" aria-label="Explore your campus workspace">
+      <div className="path-preview" aria-label="Explore learning and events">
         <div className="path-preview-header">
           <span>
             <span className="status-dot" />
@@ -122,66 +117,16 @@ export function PathPreview() {
               Practice on GFG <ArrowUpRight size={15} />
             </span>
           </a>
-          <button className="path-support-card" onClick={() => setOpen(true)}>
-            <ShieldCheck size={20} />
-            <strong>Your effort, in focus.</strong>
-            <span>
-              Preview the workspace <ArrowUpRight size={15} />
-            </span>
-          </button>
+          <Link className="path-support-card" href="/courses">
+            <BookOpen size={20} />
+            <strong>Free courses</strong>
+            <span>Browse courses <ArrowUpRight size={15} /></span>
+          </Link>
         </div>
         <p className="path-preview-note">
           <BookOpen size={14} />A path for every starting point.
         </p>
       </div>
-      <Dialog
-        title="Your coding workspace"
-        open={open}
-        onClose={() => setOpen(false)}
-      >
-        <div className="product-tour">
-          <span className="pill">BUILT FOR MIET</span>
-          <h3>
-            Your practice.
-            <br />
-            Your next chapter.
-          </h3>
-          <p>
-            A private profile for your GFG coding score, solved problems and
-            saved learning.
-          </p>
-          <div className="tour-feature">
-            <Code2 size={22} />
-            <div>
-              <strong>Connect your own GFG profile</strong>
-              <p>
-                Profile control and matching college email are checked before
-                data is published.
-              </p>
-            </div>
-          </div>
-          <div className="tour-feature">
-            <ShieldCheck size={22} />
-            <div>
-              <strong>Real progress, clearly labeled</strong>
-              <p>
-                Verified imports or configured refreshes show when data was
-                reviewed or fetched. Blank history stays blank.
-              </p>
-            </div>
-          </div>
-          <div className="tour-feature">
-            <BookOpen size={22} />
-            <div>
-              <strong>Keep learning with direction</strong>
-              <p>
-                Follow roadmaps and save useful resources as you learn.
-              </p>
-            </div>
-          </div>
-          <MemberAction className="button" guestLabel="Join with MIET email"><ArrowRight size={17}/></MemberAction>
-        </div>
-      </Dialog>
     </>
   );
 }
