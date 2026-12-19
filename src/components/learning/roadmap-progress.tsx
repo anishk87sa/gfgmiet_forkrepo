@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Roadmap } from "@/lib/learning/types";
 import { summarizeRoadmap } from "@/lib/learning/progress";
@@ -82,9 +81,7 @@ export function RoadmapProgress({ roadmap }: { roadmap: Roadmap }) {
         ))}
       </ol>
       <p className="quiet-note">
-        These checkmarks track your own learning. They do not change your GFG
-        coding score or campus rank.{" "}
-        <Link href="/leaderboard">Explore the leaderboard</Link>
+        These checkmarks track your own learning at your pace.
       </p>
     </>
   );

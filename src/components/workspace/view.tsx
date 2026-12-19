@@ -11,7 +11,6 @@ import {
   ShieldCheck,
   Link2,
   ArrowRight,
-  Compass,
   ExternalLink,
 } from "lucide-react";
 import type { WorkspaceData } from "@/lib/workspace-types";
@@ -168,19 +167,6 @@ export function WorkspaceView({
             icon={<Code2 size={16} />}
           />
           <StatCard
-            label="CAMPUS RANK"
-            value={
-              data.myRank?.scoreRank ??
-              (member.public_visible ? "Not shown" : "Private")
-            }
-            note={
-              data.myRank
-                ? "Ranked by GFG coding score"
-                : member.public_visible ? "Open the board to check your saved rank." : "Public sharing is off. Your profile stays private."
-            }
-            icon={<Compass size={16} />}
-          />
-          <StatCard
             label="LEARNING PROGRESS"
             value={
               progress
@@ -252,13 +238,6 @@ export function WorkspaceView({
               <span>
                 <ShieldCheck size={18} />
                 Your saved learning
-              </span>
-              <ArrowUpRight size={16} />
-            </Link>
-            <Link href="/leaderboard">
-              <span>
-                <Trophy size={18} />
-                Campus leaderboard
               </span>
               <ArrowUpRight size={16} />
             </Link>

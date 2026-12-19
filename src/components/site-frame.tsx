@@ -16,7 +16,6 @@ export function SiteFrame({ children }: { children: React.ReactNode }) {
       "/settings",
       "/admin",
       "/learning",
-      "/leaderboard",
       "/preview/workspace",
     ].some((root) => path === root || path.startsWith(root + "/"));
   return (

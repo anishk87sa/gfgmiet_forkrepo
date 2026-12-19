@@ -11,7 +11,6 @@ const pages = [
   { title: "Your learning", url: "/learning" },
   { title: "Free courses", url: "/courses" },
   { title: "Roadmaps", url: "/roadmaps" },
-  { title: "Campus leaderboard", url: "/leaderboard" },
   { title: "Campus events", url: "/events" },
   { title: "Meet our team", url: "/team" },
   { title: "Settings", url: "/settings" },

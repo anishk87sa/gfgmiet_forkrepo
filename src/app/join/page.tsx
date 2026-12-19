@@ -71,7 +71,7 @@ export default async function Page({
           <Link className="text-link" href="/privacy">
             privacy information
           </Link>
-          . Public leaderboard visibility is your choice.
+          .
         </small>
         <Link className="text-link" href="/resources" style={{ marginTop: 25 }}>
           Explore free resources <ArrowUpRight size={15} />

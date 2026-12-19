@@ -20,18 +20,10 @@ export default function Page() {
           password, cookies or one-time codes, and do not accept account
           screenshots as uploads.
         </p>
-        <h2>What becomes public</h2>
-        <p>
-          When you choose public leaderboard visibility and your linking is
-          approved, your display name, GFG username, score, solved total, rank
-          and last-update time can appear publicly. College email addresses,
-          internal account IDs and review records are not included. Visibility
-          is off by default.
-        </p>
         <h2>Control your membership</h2>
         <p>
-          Use Settings to change your display name, hide your public ranking or
-          delete your website membership. Deletion removes website membership
+          Use Settings to change your display name or delete your website
+          membership. Deletion removes website membership
           and linked practice records; it does not delete your college Google
           account or GFG account. Locally saved resource bookmarks stay in your
           browser until you clear them.

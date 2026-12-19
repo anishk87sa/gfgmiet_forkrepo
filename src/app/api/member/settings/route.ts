@@ -8,7 +8,7 @@ export async function POST(request: Request) {
     const { error } = await adminClient().rpc("set_member_settings", {
       p_member: member.id,
       p_name: name,
-      p_visible: !member.is_admin && data.get("visible") === "on",
+      p_visible: false,
     });
     if (error) throw new Error("Could not save your settings.");
   });

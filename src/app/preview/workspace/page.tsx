@@ -16,6 +16,7 @@ export default async function Page({
 }) {
   if (process.env.NODE_ENV !== "development") notFound();
   const params = await searchParams;
+  if (params.view === "leaderboard") notFound();
   const data: WorkspaceData = {
     todayUtc: new Date().toISOString().slice(0, 10),
     myRank: null,
@@ -103,15 +104,6 @@ export default async function Page({
   if(params.state==="connection-unavailable"){
     data.link=null;data.dataError=true;
   }
-  if (params.view === "leaderboard")
-    return (
-      <WorkspaceShell member={data.member} active="leaderboard" preview>
-        <main id="main" className="workspace-main">
-          <h1>Development leaderboard frame</h1>
-          <p>This local sample checks workspace navigation. The public leaderboard contains the actual shared student rankings.</p>
-        </main>
-      </WorkspaceShell>
-    );
   if (params.view === "learning")
     return (
       <WorkspaceShell member={data.member} active="learning" preview>

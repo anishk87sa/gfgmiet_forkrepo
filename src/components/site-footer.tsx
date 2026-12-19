@@ -25,7 +25,6 @@ export function SiteFooter() {
           </div>
           <div>
             <span className="eyebrow">KEEP GROWING</span>
-            <Link href="/leaderboard">Campus leaderboard</Link>
             <a
               href="https://www.geeksforgeeks.org/explore"
               target="_blank"

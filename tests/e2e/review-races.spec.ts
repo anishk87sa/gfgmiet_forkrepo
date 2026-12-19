@@ -10,59 +10,6 @@ const flush = async (page: import("@playwright/test").Page) =>
         requestAnimationFrame(() => requestAnimationFrame(() => r())),
       ),
   );
-test("late comparison response cannot restore a profile removed by a newer public read", async ({
-  page,
-}) => {
-  let first: Route | undefined,
-    reads = 0;
-  await page.route("**/api/leaderboard/compare?*", async (r) => {
-    reads++;
-    if (reads === 1) first = r;
-    else
-      await r.fulfill({
-        json: {
-          items: [],
-          message: "Some selected profiles are not publicly available.",
-        },
-      });
-  });
-  await page.goto("/preview/leaderboard");
-  await page.getByRole("checkbox").first().check();
-  await page
-    .getByRole("button", { name: "Compare 1 student", exact: true })
-    .click();
-  await expect.poll(() => reads).toBe(1);
-  await page.evaluate(() =>
-    document.dispatchEvent(new Event("visibilitychange")),
-  );
-  const dialog = page.getByRole("dialog", { name: "Compare public profiles" });
-  await expect(dialog.getByRole("status")).toContainText(
-    "Some selected profiles",
-  );
-  await first!.fulfill({
-    json: {
-      items: [
-        {
-          username: "sample_one",
-          display_name: "No longer public",
-          score: 100,
-          solved: 40,
-          score_rank: 1,
-          solved_rank: 1,
-          updated_at: "2026-10-20T12:00:00Z",
-        },
-      ],
-      message: "",
-    },
-  });
-  await flush(page);
-  await expect(
-    dialog.getByRole("heading", { name: "No longer public", exact: true }),
-  ).toHaveCount(0);
-  await expect(dialog.getByRole("status")).toContainText(
-    "Some selected profiles",
-  );
-});
 test("obsolete failed learning read does not erase a newer successful read", async ({
   page,
 }) => {

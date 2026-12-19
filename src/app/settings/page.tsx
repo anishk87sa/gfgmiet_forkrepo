@@ -59,9 +59,9 @@ export default async function Page({
           </div>
         )}
         <section className="content-panel">
-          <h2>{member.is_admin?"Private account profile":"Profile and public visibility"}</h2>
+          <h2>Account profile</h2>
           <p>
-            {member.is_admin?"This private organizer account is separate from student GFG profiles and public ranking.":"Your college email stays private. Your name and verified GFG statistics appear publicly only when you choose."}
+            Update the name shown in your workspace.
           </p>
           <form action="/api/member/settings" method="post">
             <label htmlFor="displayName">Display name</label>
@@ -75,14 +75,6 @@ export default async function Page({
                 defaultValue={member.display_name}
               />
             </div>
-            {!member.is_admin && <label className="checkbox-label">
-              <input
-                name="visible"
-                type="checkbox"
-                defaultChecked={member.public_visible}
-              />{" "}
-              Include my verified profile on the public leaderboard
-            </label>}
             <div style={{ marginTop: 25 }}>
               <button className="button">
                 Save settings <ArrowUpRight size={16} />

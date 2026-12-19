@@ -4,7 +4,6 @@ import { useState } from "react";
 import {
   LayoutDashboard,
   UserRound,
-  Trophy,
   BookOpen,
   Settings2,
   LogOut,
@@ -24,15 +23,13 @@ export function WorkspaceShell({
   children,
 }: {
   member: Member;
-  active?: "dashboard" | "profile" | "settings" | "admin" | "learning" | "leaderboard";
+  active?: "dashboard" | "profile" | "settings" | "admin" | "learning";
   preview?: boolean;
   children: React.ReactNode;
 }) {
   const [panel, setPanel] = useState<"help" | "updates" | "more" | null>(null);
   const route = (name: string) =>
-    preview && name === "leaderboard"
-      ? "/preview/workspace?view=leaderboard"
-      : preview && (name === "dashboard" || name === "profile")
+    preview && (name === "dashboard" || name === "profile")
         ? `/preview/workspace${name === "profile" ? "?view=profile" : ""}`
         : `/${name}`;
   const initials = member.display_name
@@ -50,12 +47,6 @@ export function WorkspaceShell({
       key: "dashboard",
     },
     { name: "Learn", path: "/learning", icon: BookOpen, key: "learning" },
-    {
-      name: "Leaderboard",
-      path: route("leaderboard"),
-      icon: Trophy,
-      key: "leaderboard",
-    },
     {
       name: "Your profile",
       path: route("profile"),
@@ -133,8 +124,6 @@ export function WorkspaceShell({
                     ? "Organizer workspace"
                     : active === "learning"
                       ? "Your learning"
-                      : active === "leaderboard"
-                        ? "Leaderboard"
                       : "Overview"}
             </strong>
           </div>
@@ -189,7 +178,7 @@ export function WorkspaceShell({
             key={l.key}
           >
             <l.icon size={21} />
-            <span>{l.name === "Leaderboard" ? "Ranks" : l.name}</span>
+            <span>{l.name}</span>
           </Link>
         ))}
         <button onClick={() => setPanel("more")} aria-label="More">
@@ -251,7 +240,7 @@ export function WorkspaceShell({
             </p>
             <p>
               Profile control and matching college email are reviewed
-              independently. Public leaderboard visibility is your choice.
+              independently.
             </p>
             <div className="subtle-note">
               Automatic refreshes are limited to once every30 minutes when GFG

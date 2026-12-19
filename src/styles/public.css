@@ -1549,7 +1549,6 @@ summary::-webkit-details-marker {
 .account-notice strong { color: var(--text); font-weight: 700; }
 .account-notice p { font-size: 14px; margin-top: 6px; }
 .account-notice a { min-height: 44px; display: inline-flex; align-items: center; }
-.leaderboard-page .page-heading h1 { font-size: clamp(36px,4vw,54px); }
 @media (max-width: 767px) {
   .rank-highlights {
     grid-template-columns: 1fr;
