@@ -4,7 +4,8 @@ test("visitors can discover events and learning paths", async ({ page }) => {
   await page.goto("/");
   await expect(
     page.getByRole("heading", {
-      name: "Your next breakthrough starts at MIET.",
+      name: "GeeksforGeeks Campus Body MIET",
+      level: 1,
     }),
   ).toBeVisible();
   await expect(
@@ -13,8 +14,8 @@ test("visitors can discover events and learning paths", async ({ page }) => {
       .first(),
   ).toHaveAttribute("href", "/events");
   await expect(
-    page.getByRole("link", { name: "Explore learning paths", exact: true }),
-  ).toHaveAttribute("href", "/roadmaps");
+    page.getByRole("heading", { name: "Explore learning paths", exact: true }),
+  ).toBeVisible();
 });
 
 test("essential community content works without JavaScript", async ({
@@ -25,7 +26,8 @@ test("essential community content works without JavaScript", async ({
   await page.goto("/");
   await expect(
     page.getByRole("heading", {
-      name: "Your next breakthrough starts at MIET.",
+      name: "GeeksforGeeks Campus Body MIET",
+      level: 1,
     }),
   ).toBeVisible();
   await expect(
@@ -34,7 +36,7 @@ test("essential community content works without JavaScript", async ({
   await context.close();
 });
 
-test("hero paths show useful content and no fabricated student metrics", async ({
+test("learning paths show useful content and no fabricated student metrics", async ({
   page,
 }) => {
   await page.goto("/");

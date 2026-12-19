@@ -76,7 +76,7 @@ export default function Page() {
           </div>
         </div>
       </div>
-      <section className="section">
+      <section className="section" id="results">
         <span className="eyebrow">THE FINISH LINE</span>
         <h2>Meet the winning teams.</h2>
         <p className="muted">
