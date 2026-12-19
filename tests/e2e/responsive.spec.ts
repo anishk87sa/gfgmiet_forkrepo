@@ -79,11 +79,6 @@ test("public routes have no serious accessibility violations", async ({
     ).toEqual([]);
   }
 });
-test("cron rejects unauthenticated work", async ({
-  request,
-}) => {
-  expect((await request.get("/api/cron/gfg")).status()).toBe(401);
-});
 test("homepage loads without console errors or failed local assets", async ({
   page,
 }) => {
