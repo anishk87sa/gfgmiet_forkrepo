@@ -15,7 +15,7 @@ test("mobile community navigation exposes learning and team destinations", async
     nav.getByRole("link", { name: "Roadmaps", exact: true }),
   ).toBeVisible();
   await expect(
-    nav.getByRole("link", { name: "Core team", exact: true }),
+    nav.getByRole("link", { name: "Team", exact: true }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(nav).not.toBeVisible();
