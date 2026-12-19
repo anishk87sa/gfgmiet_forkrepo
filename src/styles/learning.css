@@ -28,7 +28,7 @@
 .filter-tabs a.active,
 .filter-tabs [aria-current="page"] {
   background: var(--green);
-  color: #07140c;
+  color: white;
 }
 .search-field {
   width: 320px;
@@ -93,7 +93,7 @@
 }
 .bookmark.saved {
   color: var(--accent);
-  background: #244330;
+  background: var(--hover);
 }
 .label-line {
   font-size: 11px;

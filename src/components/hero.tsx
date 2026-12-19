@@ -1,39 +1,35 @@
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight, ShieldCheck } from "lucide-react";
-import { PathPreview } from "./home/path-preview";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import { event } from "@/content/events";
+
 export function Hero() {
   return (
-    <section className="hero container">
-      <div className="hero-copy">
-        <div className="hero-kicker">
-          <span className="status-dot" />
-          GEEKSFORGEEKS CAMPUS BODY · MIET
-        </div>
-        <h1>
-          Your next
-          <br />
-          breakthrough
-          <br />
-          <span>starts at MIET.</span>
-        </h1>
-        <p>
-          Practice DSA, build real projects, and learn with the GeeksforGeeks
-          Campus Body at MIET.
-        </p>
-        <div className="hero-actions">
+    <>
+      <section className="mint-hero" aria-labelledby="home-title">
+        <div className="mint-hero-copy">
+          <h1 id="home-title">
+            GeeksforGeeks <span>Campus Body MIET</span>
+          </h1>
+          <p>Meet other coders at MIET, practice together and compete in campus coding events.</p>
           <Link className="button" href="/events">
-            Explore events <ArrowUpRight size={18} />
-          </Link>
-          <Link className="text-link" href="/roadmaps">
-            Explore learning paths <ArrowRight size={17} />
+            Explore events <ArrowDown size={16} aria-hidden="true" />
           </Link>
         </div>
-        <div className="hero-proof">
-          <ShieldCheck size={16} />
-          <span>MIET students. Free learning. Shared ambition.</span>
+      </section>
+      <section className="featured-event" aria-labelledby="featured-event-title">
+        <div>
+          <p>Past event · {event.period}</p>
+          <h2 id="featured-event-title">{event.name}</h2>
         </div>
-      </div>
-      <PathPreview />
-    </section>
+        <p className="featured-event-metrics">
+          <span>{event.teams} teams</span>
+          <span aria-hidden="true">·</span>
+          <span>{event.registrations} registrations</span>
+        </p>
+        <Link className="text-link" href="/events/geeks2code-2026#results">
+          View results <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </section>
+    </>
   );
 }

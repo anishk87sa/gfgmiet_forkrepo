@@ -12,9 +12,8 @@ import {
 } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import { Hero } from "@/components/hero";
+import { PathPreview } from "@/components/home/path-preview";
 import { SectionTitle } from "@/components/section-title";
-import { EventCard } from "@/components/event-card";
-import { event } from "@/content/events";
 const paths = [
   {
     slug: "dsa-foundations",
@@ -65,7 +64,7 @@ export default function Page() {
             {
               icon: Code2,
               title: "Practice with purpose.",
-              text: "Work through DSA one idea at a time. Connect your GFG practice and see where your effort is taking you.",
+              text: "Work through DSA one idea at a time and track roadmap milestones in your browser.",
               href: "/roadmaps/dsa-foundations",
               action: "Find your starting point",
             },
@@ -83,11 +82,10 @@ export default function Page() {
               href: "/team",
               action: "Meet the community",
             },
-          ].map((c, i) => (
+          ].map((c) => (
             <Link className="feature-card" key={c.title} href={c.href}>
               <div className="feature-card-top">
                 <c.icon size={26} />
-                <span>0{i + 1}</span>
               </div>
               <h3>{c.title}</h3>
               <p>{c.text}</p>
@@ -98,6 +96,10 @@ export default function Page() {
             </Link>
           ))}
         </Reveal>
+      </section>
+      <section className="section container home-paths" aria-labelledby="home-paths-heading">
+        <h2 id="home-paths-heading">Explore learning paths</h2>
+        <PathPreview />
       </section>
       <section className="section section-rule">
         <div className="container">
@@ -132,34 +134,6 @@ export default function Page() {
               </Link>
             ))}
           </Reveal>
-        </div>
-      </section>
-      <section className="section container">
-        <div className="section-heading-row">
-          <SectionTitle
-            label="MOMENTS THAT MADE US"
-            title="We turn ideas into things that work."
-          />
-          <Link className="text-link" href="/events">
-            All events <ArrowRight size={18} />
-          </Link>
-        </div>
-        <Reveal>
-          <EventCard />
-        </Reveal>
-        <div className="event-impact">
-          <div>
-            <strong>{event.registrations}</strong>
-            <span>Geeks2Code 2026 registrations</span>
-          </div>
-          <div>
-            <strong>{event.teams}</strong>
-            <span>Registered hackathon teams</span>
-          </div>
-          <p>
-            One shared starting point.
-            <br />A lot of different possibilities.
-          </p>
         </div>
       </section>
       <section className="section section-rule">

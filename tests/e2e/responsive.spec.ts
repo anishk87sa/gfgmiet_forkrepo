@@ -102,7 +102,7 @@ test("mobile hero keeps its title and events action clear of the path preview", 
   await page.goto("/");
   const title = await page.getByRole("heading", { level: 1 }).boundingBox();
   const action = await page
-    .locator(".hero-actions")
+    .locator(".mint-hero")
     .getByRole("link", { name: "Explore events", exact: true })
     .boundingBox();
   const preview = await page.locator(".path-preview").boundingBox();

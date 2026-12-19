@@ -49,7 +49,7 @@ test('tablet menu dismisses outside and does not return open after changing layo
 });
 
 test('event metrics retain semantic and visible spacing on the shared card',async({page})=>{
- for(const path of ['/','/events']){
+ for(const path of ['/events']){
   await page.goto(path);const metrics=page.locator('.event-card-stats');
   await expect(metrics).toContainText('2,250 registrations');await expect(metrics).toContainText('731 registered teams');await expect(metrics).toContainText('12–21 Sep 2026');
   for(const width of [390,1280,1920]){

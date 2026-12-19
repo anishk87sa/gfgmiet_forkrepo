@@ -106,15 +106,14 @@ button {
   border: 1px solid transparent;
   border-radius: 999px;
   background: var(--green);
-  color: #07140c;
+  color: white;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
   text-align: center;
 }
 .button:hover {
-  background: #86efac;
-  transform: translateY(-2px);
+  background: #075c39;
 }
 .button:active {
   transform: scale(0.98);
@@ -142,7 +141,7 @@ button {
   min-height: 44px;
 }
 .text-link:hover {
-  color: white;
+  color: var(--text);
 }
 .muted {
   color: var(--muted);
@@ -185,9 +184,9 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #213e2a;
+  background: var(--raised);
   color: var(--accent);
-  border: 1px solid #355b40;
+  border: 1px solid var(--line);
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 12px;
@@ -224,16 +223,16 @@ button {
   top: 12px;
   left: 12px;
   background: var(--green);
-  color: #07140c;
+  color: white;
   padding: 12px 20px;
   z-index: 200;
 }
 .notice,
 .workspace-notice,
 .subtle-note {
-  background: #192f21;
-  border: 1px solid #35533e;
-  color: #c2ebcb;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  color: var(--secondary);
   padding: 16px 20px;
   border-radius: 16px;
   font-size: 14px;
@@ -245,8 +244,8 @@ button {
 }
 .notice[role="alert"],
 .workspace-notice.warning {
-  border-color: #705e37;
-  background: #2a2519;
+  border-color: #a9854e;
+  background: #fff7e8;
   color: var(--warning);
 }
 .empty-state,
@@ -489,7 +488,7 @@ html:has(dialog[open]) {
   color: var(--muted);
 }
 .segmented button[aria-pressed="true"] {
-  color: #07140c;
+  color: white;
   background: var(--green);
 }
 .segment-active {
