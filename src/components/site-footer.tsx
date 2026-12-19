@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Brand } from "./brand";
-import {MemberAction} from "./account-actions";
 export function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -32,7 +31,6 @@ export function SiteFooter() {
             >
               Practice on GFG <ArrowUpRight size={13} />
             </a>
-            <MemberAction guestLabel="Become a member"/>
             <a href="mailto:gfg.campus.body.miet@gmail.com">gfg.campus.body.miet@gmail.com</a>
           </div>
         </div>

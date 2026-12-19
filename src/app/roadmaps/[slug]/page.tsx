@@ -42,7 +42,7 @@ export default async function Page({
         Before you start:{" "}
         {r.prerequisites.join(", ") || "No prior experience required"}
       </p>
-      <LearningProvider browserOnly>
+      <LearningProvider>
         <LearningStatus />
         <RoadmapProgress roadmap={r} />
       </LearningProvider>

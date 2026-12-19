@@ -6,14 +6,11 @@ import { roadmaps } from "@/content/roadmaps";
 import { Dialog } from "./dialog";
 const pages = [
   { title: "Community home", url: "/" },
-  { title: "Your workspace", url: "/dashboard" },
-  { title: "Your profile", url: "/profile" },
   { title: "Your learning", url: "/learning" },
   { title: "Free courses", url: "/courses" },
   { title: "Roadmaps", url: "/roadmaps" },
   { title: "Campus events", url: "/events" },
   { title: "Meet our team", url: "/team" },
-  { title: "Settings", url: "/settings" },
   ...roadmaps.map((r) => ({ title: r.title, url: `/roadmaps/${r.slug}` })),
 ];
 export function QuickNavigation() {
@@ -59,7 +56,7 @@ export function QuickNavigation() {
             autoComplete="off"
             value={query}
             maxLength={80}
-            placeholder="Try React, events or your profile"
+            placeholder="Try React or events"
             onChange={(e) => setQuery(e.target.value)}
           />
         </label>

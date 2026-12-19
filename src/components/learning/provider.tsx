@@ -1,243 +1,86 @@
 "use client";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+
+import { createContext, useContext, useEffect, useState } from "react";
 import {
   emptyLearning,
   readLocalLearning,
   writeLocalLearning,
 } from "@/lib/learning/local-state";
 import type { LearningState } from "@/lib/learning/types";
-type Value = {
+
+type LearningContextValue = {
   state: LearningState;
   ready: boolean;
-  authenticated: boolean;
-  pending: boolean;
   message: string;
-  local: LearningState;
-  change: (
-    kind: "progress" | "bookmarks",
-    id: string,
-    value: boolean,
-  ) => Promise<void>;
-  importLocal: () => Promise<void>;
+  change: (kind: "progress" | "bookmarks", id: string, value: boolean) => void;
 };
-const Context = createContext<Value | null>(null);
-export function LearningProvider({
-  children,
-  browserOnly = false,
-}: {
-  children: React.ReactNode;
-  browserOnly?: boolean;
-}) {
-  const [state, setState] = useState<LearningState>(emptyLearning),
-    [local, setLocal] = useState<LearningState>(emptyLearning),
-    [ready, setReady] = useState(false),
-    [authenticated, setAuthenticated] = useState(false),
-    [pending, setPending] = useState(false),
-    [message, setMessage] = useState("Loading your learning preferences…");
-  const revision = useRef(0),
-    busy = useRef(false),
-    recheckQueued = useRef(false),
-    reload = useRef<() => void>(() => {}),
-    alive = useRef(true);
+
+const LearningContext = createContext<LearningContextValue | null>(null);
+const storageUnavailable =
+  "Browser storage is unavailable. You can still explore every lesson.";
+
+export function LearningProvider({ children }: { children: React.ReactNode }) {
+  const [state, setState] = useState<LearningState>(emptyLearning);
+  const [ready, setReady] = useState(false);
+  const [message, setMessage] = useState("Loading your saved learning…");
+
   useEffect(() => {
-    alive.current = true;
-    const controller = new AbortController();
-    async function load() {
-      const version = ++revision.current;
-      setReady(false);
-      setState(emptyLearning());
-      setMessage("Checking your saved learning…");
-      if (busy.current) {
-        recheckQueued.current = true;
-        return;
-      }
-      recheckQueued.current = false;
+    function load() {
       try {
-        if (browserOnly) {
-          const browser = readLocalLearning(localStorage);
-          setState(browser);
-          setLocal(browser);
-          setReady(true);
-          setMessage("Saved learning stays in this browser.");
-          return;
-        }
-        const r = await fetch("/api/learning/state", {
-          cache: "no-store",
-          signal: controller.signal,
-        });
-        if (!r.ok) throw new Error();
-        const data = await r.json();
-        if (!alive.current || version !== revision.current) return;
-        let browser = emptyLearning();
-        try {
-          browser = readLocalLearning(localStorage);
-        } catch {}
-        setLocal(browser);
-        setAuthenticated(data.authenticated === true);
-        setState(data.authenticated ? data.state : browser);
+        setState(readLocalLearning(localStorage));
         setReady(true);
-        setMessage(
-          data.authenticated
-            ? "Account learning"
-            : "Learning stays in this browser until you choose to import it.",
-        );
+        setMessage("Saved learning stays in this browser.");
       } catch {
-        if (
-          alive.current &&
-          !controller.signal.aborted &&
-          version === revision.current
-        ) {
-          setReady(false);
-          setState(emptyLearning());
-          setMessage(
-            browserOnly
-              ? "Browser storage is unavailable. You can still explore every lesson."
-              : "Learning preferences are unavailable. Reload to retry; your saved data is retained.",
-          );
-        }
+        setReady(false);
+        setMessage(storageUnavailable);
       }
     }
-    reload.current = () => {
-      void load();
-    };
-    void load();
-    const visible = () => {
-      if (document.visibilityState === "visible") void load();
-    };
-    window.addEventListener("pageshow", load);
+    load();
     window.addEventListener("storage", load);
-    document.addEventListener("visibilitychange", visible);
+    window.addEventListener("pageshow", load);
     return () => {
-      alive.current = false;
-      reload.current = () => {};
-      controller.abort();
-      window.removeEventListener("pageshow", load);
       window.removeEventListener("storage", load);
-      document.removeEventListener("visibilitychange", visible);
+      window.removeEventListener("pageshow", load);
     };
-  }, [browserOnly]);
-  async function mutate(
-    path: string,
-    body: unknown,
-    next: LearningState,
-    importing = false,
-  ) {
-    if (!ready || busy.current) return;
-    busy.current = true;
-    setPending(true);
-    const version = ++revision.current;
-    const previous = state;
-    setState(next);
+  }, []);
+
+  function change(kind: "progress" | "bookmarks", id: string, value: boolean) {
+    if (!ready) return;
     try {
-      if (authenticated) {
-        const r = await fetch(`/api/learning/${path}`, {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify(body),
-          cache: "no-store",
-        });
-        const data = await r.json();
-        if (!r.ok) throw new Error(data.message || "Could not save. Retry.");
-        if (!alive.current || version !== revision.current) return;
-        setState(data.state);
-        setMessage("Saved to your account.");
-        if (importing) {
-          try {
-            writeLocalLearning(localStorage, emptyLearning());
-            setLocal(emptyLearning());
-          } catch {
-            setMessage(
-              "Saved to your account. Browser storage could not be cleared.",
-            );
-          }
-        }
-      } else {
-        writeLocalLearning(localStorage, next);
-        setLocal(next);
-        setMessage("Saved in this browser.");
-      }
-    } catch (e) {
-      if (alive.current && version === revision.current) {
-        setState(previous);
-        setMessage(
-          authenticated
-            ? e instanceof Error
-              ? e.message
-              : "Could not save. Retry."
-            : "Browser storage is unavailable. You can still explore every lesson; this change was not saved.",
-        );
-      }
-    } finally {
-      busy.current = false;
-      if (alive.current) {
-        setPending(false);
-        if (recheckQueued.current) reload.current();
-      }
+      const current = readLocalLearning(localStorage);
+      const key = kind === "progress" ? "completedIds" : "bookmarkIds";
+      const next = {
+        ...current,
+        [key]: value
+          ? [...new Set([...current[key], id])]
+          : current[key].filter((savedId) => savedId !== id),
+      };
+      writeLocalLearning(localStorage, next);
+      setState(next);
+      setMessage("Saved in this browser.");
+    } catch {
+      setMessage(storageUnavailable);
     }
   }
-  const change = (
-    kind: "progress" | "bookmarks",
-    id: string,
-    value: boolean,
-  ) => {
-    const key = kind === "progress" ? "completedIds" : "bookmarkIds";
-    const next = {
-      ...state,
-      [key]: value
-        ? [...new Set([...state[key], id])]
-        : state[key].filter((x) => x !== id),
-    };
-    return mutate(
-      kind,
-      kind === "progress"
-        ? { milestoneId: id, completed: value }
-        : { resourceId: id, saved: value },
-      next,
-    );
-  };
-  const importLocal = () => mutate("import", local, state, true);
+
   return (
-    <Context.Provider
-      value={{
-        state,
-        local,
-        ready,
-        authenticated,
-        pending,
-        message,
-        change,
-        importLocal,
-      }}
-    >
+    <LearningContext.Provider value={{ state, ready, message, change }}>
       {children}
-    </Context.Provider>
+    </LearningContext.Provider>
   );
 }
+
 export function useLearning() {
-  const value = useContext(Context);
-  if (!value) throw new Error("Learning widgets need their provider.");
-  return value;
+  const learning = useContext(LearningContext);
+  if (!learning) throw new Error("Learning widgets need their provider.");
+  return learning;
 }
+
 export function LearningStatus() {
-  const l = useLearning();
+  const { message } = useLearning();
   return (
     <div className="learning-status">
-      <span className="badge neutral">
-        {l.authenticated ? "Account learning" : "Browser learning"}
-      </span>
-      <p role="status" aria-live="polite">
-        {l.message}
-      </p>
-      {l.authenticated &&
-        l.local.completedIds.length + l.local.bookmarkIds.length > 0 && (
-          <button
-            className="button secondary"
-            disabled={!l.ready || l.pending}
-            onClick={() => void l.importLocal()}
-          >
-            Import this browser’s saved learning
-          </button>
-        )}
+      <p role="status" aria-live="polite">{message}</p>
     </div>
   );
 }

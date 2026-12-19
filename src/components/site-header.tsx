@@ -2,9 +2,8 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Menu, ArrowRight } from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
 import { Brand } from "./brand";
-import {MemberAction,usePublicAccount} from "./account-actions";
 function CommunityLinks() {
   return (
     <>
@@ -22,6 +21,7 @@ function LearningLinks() {
       <Link href="/courses">Courses</Link>
       <Link href="/roadmaps">Roadmaps</Link>
       <Link href="/resources">Resources</Link>
+      <Link href="/learning">Saved learning</Link>
     </>
   );
 }
@@ -31,7 +31,6 @@ function closeNavigation(header: HTMLElement | null) {
 export function SiteHeader() {
   const header = useRef<HTMLElement>(null);
   const pathname = usePathname();
-  const account=usePublicAccount();
   useEffect(() => {
     const dismissOutside = (event: PointerEvent) => {
       header.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(menu => {
@@ -89,14 +88,6 @@ export function SiteHeader() {
           </details>
           <Link href="/events">Events</Link>
         </nav>
-        <div className="public-header-actions">
-          {account==="guest" && <Link className="workspace-entry" href="/sign-in" prefetch={false}>
-            Sign in <ArrowRight size={15} />
-          </Link>}
-          <MemberAction className="button small header-join" guestLabel="Join the community">
-            <ArrowUpRight size={16}/>
-          </MemberAction>
-        </div>
         <details
           className="mobile-nav"
           name="gfg-miet-navigation"
@@ -111,7 +102,6 @@ export function SiteHeader() {
             <CommunityLinks />
             <span className="nav-group-label">Learn</span>
             <LearningLinks />
-            <MemberAction className="button" guestLabel="Join with MIET email"><ArrowUpRight size={16}/></MemberAction>
           </nav>
         </details>
       </div>
