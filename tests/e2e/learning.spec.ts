@@ -1,13 +1,18 @@
 import { test, expect } from "@playwright/test";
-const guest = {
-  authenticated: false,
-  state: { completedIds: [], bookmarkIds: [] },
-};
-test.beforeEach(async ({ page }) => {
-  await page.route("**/api/learning/state", (r) => r.fulfill({ json: guest }));
+const testPublic = test.extend<{ accountRequests: string[] }>({
+  accountRequests: async ({ page }, runTest) => {
+    const requests: string[] = [];
+    await page.route(/\/api\/(?:learning\/|member\/session)/, async (route) => {
+      requests.push(new URL(route.request().url()).pathname);
+      await route.abort();
+    });
+    await runTest(requests);
+    expect(requests).toEqual([]);
+  },
 });
-test("catalog filters share URL state and guest bookmarks survive reload", async ({
+testPublic("catalog filters share URL state and browser bookmarks survive reload", async ({
   page,
+  accountRequests,
 }) => {
   await page.goto("/courses?track=dsa&q=CS50x&kind=course");
   await expect(
@@ -22,6 +27,8 @@ test("catalog filters share URL state and guest bookmarks survive reload", async
       exact: true,
     }),
   ).toHaveCount(0);
+  await expect(page.getByRole("status")).toContainText("Saved learning stays in this browser");
+  expect(accountRequests).toEqual([]);
   await page
     .getByRole("button", {
       name: "Save CS50x",
@@ -37,10 +44,13 @@ test("catalog filters share URL state and guest bookmarks survive reload", async
     }),
   ).toHaveAttribute("aria-pressed", "true");
 });
-test("guest milestone completion is self-reported and storage refusal is explained", async ({
+testPublic("browser milestones survive reload and a refused write keeps the saved value", async ({
   page,
+  accountRequests,
 }) => {
   await page.goto("/roadmaps/dsa-foundations");
+  await expect(page.getByRole("status")).toContainText("Saved learning stays in this browser");
+  expect(accountRequests).toEqual([]);
   await page.getByRole("checkbox").first().check();
   await expect(
     page.getByText("1 of 10 milestones completed", { exact: true }),
@@ -58,94 +68,29 @@ test("guest milestone completion is self-reported and storage refusal is explain
   await expect(page.getByRole("status")).toContainText(
     "Browser storage is unavailable",
   );
+  await expect(page.getByRole("checkbox").first()).toBeChecked();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
-test("member progress uses confirmed API state, uncheck persists and failed save rolls back", async ({
+testPublic("existing browser bookmarks and progress stay available", async ({
   page,
+  accountRequests,
 }) => {
-  let ids: string[] = [];
-  await page.unroute("**/api/learning/state");
-  await page.route("**/api/learning/state", (r) =>
-    r.fulfill({
-      json: {
-        authenticated: true,
-        state: { completedIds: ids, bookmarkIds: [] },
-      },
-    }),
-  );
-  await page.route("**/api/learning/progress", async (r) => {
-    const b = r.request().postDataJSON();
-    ids = b.completed ? [b.milestoneId] : [];
-    await r.fulfill({
-      json: {
-        authenticated: true,
-        state: { completedIds: ids, bookmarkIds: [] },
-      },
-    });
-  });
-  await page.goto("/roadmaps/dsa-foundations");
-  await expect(
-    page.getByRole("status"),
-  ).toBeVisible();
-  await page.getByRole("checkbox").first().check();
-  await expect(page.getByRole("status")).toContainText("Saved to your account");
-  await page.reload();
-  await expect(page.getByRole("checkbox").first()).toBeChecked();
-  await expect(page.getByRole("checkbox").first()).toBeChecked();
-  await page.getByRole("checkbox").first().uncheck();
-  await page.reload();
-  await expect(page.getByRole("checkbox").first()).not.toBeChecked();
-  await page.route("**/api/learning/progress", (r) =>
-    r.fulfill({ status: 503, json: { message: "Try again later." } }),
-  );
-  await page.getByRole("checkbox").first().check();
-  await expect(page.getByRole("status")).toContainText("Try again later");
-  await expect(page.getByRole("checkbox").first()).not.toBeChecked();
-});
-test("browser import into an account requires explicit action", async ({
-  page,
-}) => {
-  await page.addInitScript(() =>
+  await page.addInitScript(() => {
+    localStorage.setItem("gfgmiet:cs50", "1");
     localStorage.setItem(
       "gfgmiet:learning:v1",
-      JSON.stringify({
-        completedIds: ["dsa-foundations-arrays"],
-        bookmarkIds: ["cs50"],
-      }),
-    ),
-  );
-  await page.unroute("**/api/learning/state");
-  await page.route("**/api/learning/state", (r) =>
-    r.fulfill({
-      json: {
-        authenticated: true,
-        state: { completedIds: [], bookmarkIds: [] },
-      },
-    }),
-  );
-  let imported = false;
-  await page.route("**/api/learning/import", async (r) => {
-    imported = true;
-    await r.fulfill({
-      json: { authenticated: true, state: r.request().postDataJSON() },
-    });
+      JSON.stringify({ completedIds: ["dsa-foundations-arrays"], bookmarkIds: [] }),
+    );
   });
+  await page.goto("/courses?q=CS50x");
+  await expect(page.getByRole("button", { name: "Unsave CS50x" })).toHaveAttribute("aria-pressed", "true");
   await page.goto("/roadmaps/dsa-foundations");
-  await expect(
-    page.getByRole("checkbox", { name: /Start with arrays/ }),
-  ).not.toBeChecked();
-  expect(imported).toBe(false);
-  await page
-    .getByRole("button", {
-      name: "Import this browser’s saved learning",
-      exact: true,
-    })
-    .click();
-  await expect(page.getByRole("status")).toContainText("Saved to your account");
-  expect(imported).toBe(true);
+  await expect(page.getByRole("checkbox", { name: /Start with arrays/ })).toBeChecked();
+  expect(accountRequests).toEqual([]);
 });
-test("unknown roadmap returns 404 and legacy resources keep query filters", async ({
+testPublic("unknown roadmap returns 404 and legacy resources keep query filters", async ({
   page,
+  accountRequests,
 }) => {
   expect((await page.goto("/roadmaps/no-such-roadmap"))?.status()).toBe(404);
   await page.goto("/resources?track=development&q=React");
@@ -155,4 +100,35 @@ test("unknown roadmap returns 404 and legacy resources keep query filters", asyn
   await expect(
     page.getByRole("heading", { name: "GFG DSA tutorials", exact: true }),
   ).toHaveCount(0);
+  await expect(page.getByRole("status")).toContainText("Saved learning stays in this browser");
+  expect(accountRequests).toEqual([]);
+});
+
+test("account learning only imports browser saves after an explicit action", async ({ page }) => {
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      "gfgmiet:learning:v1",
+      JSON.stringify({ completedIds: [], bookmarkIds: ["cs50"] }),
+    ),
+  );
+  await page.route("**/api/learning/state", (route) =>
+    route.fulfill({
+      json: { authenticated: true, state: { completedIds: [], bookmarkIds: [] } },
+    }),
+  );
+  let imports = 0;
+  await page.route("**/api/learning/import", (route) => {
+    imports++;
+    return route.fulfill({
+      json: { authenticated: true, state: route.request().postDataJSON() },
+    });
+  });
+  await page.goto("/preview/workspace?view=learning");
+  const importButton = page.getByRole("button", { name: "Import this browser’s saved learning" });
+  await expect(importButton).toBeEnabled();
+  await expect(page.getByText("Import browser saves to see them in your account.")).toBeVisible();
+  expect(imports).toBe(0);
+  await importButton.click();
+  await expect(page.getByRole("heading", { name: "CS50x", exact: true })).toBeVisible();
+  expect(imports).toBe(1);
 });

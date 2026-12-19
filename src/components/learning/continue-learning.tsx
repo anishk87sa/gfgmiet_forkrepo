@@ -83,7 +83,11 @@ export function ContinueLearning() {
       {l.ready && !l.state.bookmarkIds.length && (
         <div className="empty-state">
           <h3>Leave something for your future self.</h3>
-          <p>Save a course or resource and find it here when you’re ready.</p>
+          <p>
+            {l.authenticated
+              ? "Import browser saves to see them in your account."
+              : "Save a course or resource and find it here when you’re ready."}
+          </p>
         </div>
       )}
     </>
