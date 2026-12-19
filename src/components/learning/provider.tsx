@@ -21,7 +21,13 @@ type Value = {
   importLocal: () => Promise<void>;
 };
 const Context = createContext<Value | null>(null);
-export function LearningProvider({ children }: { children: React.ReactNode }) {
+export function LearningProvider({
+  children,
+  browserOnly = false,
+}: {
+  children: React.ReactNode;
+  browserOnly?: boolean;
+}) {
   const [state, setState] = useState<LearningState>(emptyLearning),
     [local, setLocal] = useState<LearningState>(emptyLearning),
     [ready, setReady] = useState(false),
@@ -47,6 +53,14 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
       }
       recheckQueued.current = false;
       try {
+        if (browserOnly) {
+          const browser = readLocalLearning(localStorage);
+          setState(browser);
+          setLocal(browser);
+          setReady(true);
+          setMessage("Saved learning stays in this browser.");
+          return;
+        }
         const r = await fetch("/api/learning/state", {
           cache: "no-store",
           signal: controller.signal,
@@ -76,7 +90,9 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
           setReady(false);
           setState(emptyLearning());
           setMessage(
-            "Learning preferences are unavailable. Reload to retry; your saved data is retained.",
+            browserOnly
+              ? "Browser storage is unavailable. You can still explore every lesson."
+              : "Learning preferences are unavailable. Reload to retry; your saved data is retained.",
           );
         }
       }
@@ -99,7 +115,7 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
       window.removeEventListener("storage", load);
       document.removeEventListener("visibilitychange", visible);
     };
-  }, []);
+  }, [browserOnly]);
   async function mutate(
     path: string,
     body: unknown,

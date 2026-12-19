@@ -1,7 +1,7 @@
 import { test, expect, type Route } from "@playwright/test";
-const state = (completedIds: string[]) => ({
+const state = (completedIds: string[], bookmarkIds: string[] = []) => ({
   authenticated: true,
-  state: { completedIds, bookmarkIds: [] },
+  state: { completedIds, bookmarkIds },
 });
 const flush = async (page: import("@playwright/test").Page) =>
   page.evaluate(
@@ -72,8 +72,9 @@ test("obsolete failed learning read does not erase a newer successful read", asy
     if (phase === 1) held = r;
     else await r.fulfill({ json: state(["dsa-foundations-language"]) });
   });
-  await page.goto("/roadmaps/dsa-foundations");
-  await expect(page.getByRole("checkbox").first()).toBeChecked();
+  await page.goto("/preview/workspace?view=learning");
+  const progress = page.getByRole("progressbar", { name: "DSA foundations completion" });
+  await expect(progress).toHaveAttribute("value", "1");
   phase = 1;
   await page.evaluate(() =>
     document.dispatchEvent(new Event("visibilitychange")),
@@ -83,14 +84,13 @@ test("obsolete failed learning read does not erase a newer successful read", asy
   await page.evaluate(() =>
     document.dispatchEvent(new Event("visibilitychange")),
   );
-  await expect(page.getByRole("checkbox").first()).toBeEnabled();
+  await expect(progress).toHaveAttribute("value", "1");
   await held!.fulfill({
     status: 503,
     json: { message: "Earlier request failed." },
   });
   await flush(page);
-  await expect(page.getByRole("checkbox").first()).toBeChecked();
-  await expect(page.getByRole("checkbox").first()).toBeEnabled();
+  await expect(progress).toHaveAttribute("value", "1");
 });
 for (const fail of [false, true])
   test(`account change during a ${fail ? "failed" : "successful"} save requires fresh current-session state`, async ({
@@ -103,18 +103,18 @@ for (const fail of [false, true])
       if (switched) afterSwitchReads++;
       return r.fulfill({
         json: state(
-          switched
-            ? ["dsa-foundations-complexity"]
-            : ["dsa-foundations-language"],
+          [],
+          switched ? ["react"] : ["cs50"],
         ),
       });
     });
-    await page.route("**/api/learning/progress", (r) => {
+    await page.route("**/api/learning/bookmarks", (r) => {
       pending = r;
     });
-    await page.goto("/roadmaps/dsa-foundations");
-    await expect(page.getByRole("checkbox").first()).toBeChecked();
-    await page.getByRole("checkbox").nth(2).check();
+    await page.goto("/preview/workspace?view=learning");
+    const unsave = page.getByRole("button", { name: "Unsave CS50x", exact: true });
+    await expect(unsave).toBeEnabled();
+    await unsave.click();
     await expect.poll(() => !!pending).toBe(true);
     switched = true;
     await page.evaluate(() =>
@@ -124,21 +124,21 @@ for (const fail of [false, true])
       fail
         ? { status: 503, json: { message: "Old account write failed." } }
         : {
-            json: state(["dsa-foundations-language", "dsa-foundations-arrays"]),
+            json: state([]),
           },
     );
     await expect.poll(() => afterSwitchReads).toBeGreaterThan(0);
-    await expect(page.getByRole("checkbox").nth(1)).toBeChecked();
-    await expect(page.getByRole("checkbox").first()).not.toBeChecked();
-    await expect(page.getByRole("checkbox").nth(2)).not.toBeChecked();
-    await expect(page.getByRole("checkbox").first()).toBeEnabled();
+    await expect(page.getByRole("button", { name: "Unsave React Learn", exact: true })).toBeEnabled();
+    await expect(unsave).toHaveCount(0);
   });
-test("unavailable learning never presents confirmed zero progress", async ({
+test("unavailable browser storage never presents confirmed zero progress", async ({
   page,
 }) => {
-  await page.route("**/api/learning/state", (r) =>
-    r.fulfill({ status: 503, json: { message: "Unavailable" } }),
-  );
+  await page.addInitScript(() => {
+    Storage.prototype.getItem = () => {
+      throw new Error("Storage access denied");
+    };
+  });
   await page.goto("/roadmaps/dsa-foundations");
   await expect(page.getByRole("status")).toContainText("unavailable");
   await expect(
